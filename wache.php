@@ -40,7 +40,8 @@ $schluessel = trim((string)(getenv('ANTHROPIC_API_KEY') ?: ''));
 if ($schluessel === '') $schluessel = schluesselAusDatei();
 $modell = getenv('WACHE_MODELL') ?: 'claude-opus-5-5';
 $aufwand = getenv('WACHE_AUFWAND') ?: 'medium';
-$limit = (int)(getenv('WACHE_LIMIT') ?: 60); // Anfragen pro Tag, schützt vor hohen Kosten
+$limitEnv = getenv('WACHE_LIMIT');
+$limit = ($limitEnv === false || trim($limitEnv) === '') ? 60 : max(0, (int)$limitEnv); // Anfragen pro Tag, schützt vor hohen Kosten; 0 = Wache pausiert
 $verzeichnis = getenv('RECHENHEFT_DATA') ?: (__DIR__ . '/data');
 
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -55,22 +56,6 @@ if (!is_array($in)) antwort(400, ['ok' => false, 'error' => 'kein JSON']);
 
 $modus = (string)($in['mode'] ?? '');
 if (!in_array($modus, ['hilfe', 'kontrolle', 'nach', 'frage'], true)) antwort(400, ['ok' => false, 'error' => 'unbekannter Einsatz']);
-
-// Tageszähler (nur eine Zahl pro Tag, keine Inhalte)
-if (is_dir($verzeichnis) || @mkdir($verzeichnis, 0770, true)) {
-    $zdatei = $verzeichnis . '/wache-zaehler.json';
-    $f = @fopen($zdatei, 'c+');
-    if ($f) {
-        flock($f, LOCK_EX);
-        $z = json_decode(stream_get_contents($f), true);
-        $heute = date('Y-m-d');
-        if (!is_array($z) || ($z['tag'] ?? '') !== $heute) $z = ['tag' => $heute, 'n' => 0];
-        if ($z['n'] >= $limit) { flock($f, LOCK_UN); fclose($f); antwort(429, ['ok' => false, 'error' => 'Paul hat für heute Feierabend']); }
-        $z['n']++;
-        ftruncate($f, 0); rewind($f); fwrite($f, json_encode($z));
-        flock($f, LOCK_UN); fclose($f);
-    }
-}
 
 function kurz($s, $n) { $s = trim(preg_replace('/\s+/u', ' ', (string)$s)); return mb_substr($s, 0, $n); }
 
@@ -201,6 +186,27 @@ if (preg_match('/^claude-(opus-5|fable-5|sonnet-5-5)/', $modell)) {
     $kopf[] = 'anthropic-beta: server-side-fallback-2026-07-01';
 }
 
+// Tageszähler (nur eine Zahl pro Tag, keine Inhalte). Erst hier, nach allen Prüfungen: Fehleingaben kosten kein Kontingent.
+// Scheitert die Anfrage an Paul (keine Verbindung, Schlüssel ungültig, Dienst überlastet), wird der Platz zurückgegeben.
+function zaehler($schritt) {
+    global $verzeichnis, $limit;
+    if (!is_dir($verzeichnis) && !@mkdir($verzeichnis, 0770, true)) return true;
+    $f = @fopen($verzeichnis . '/wache-zaehler.json', 'c+');
+    if (!$f) return true;
+    flock($f, LOCK_EX);
+    $z = json_decode(stream_get_contents($f), true);
+    $heute = date('Y-m-d');
+    if (!is_array($z) || ($z['tag'] ?? '') !== $heute) $z = ['tag' => $heute, 'n' => 0];
+    $ok = $schritt < 0 || $z['n'] < $limit;
+    if ($ok) {
+        $z['n'] = max(0, $z['n'] + $schritt);
+        ftruncate($f, 0); rewind($f); fwrite($f, json_encode($z));
+    }
+    flock($f, LOCK_UN); fclose($f);
+    return $ok;
+}
+if (!zaehler(1)) antwort(429, ['ok' => false, 'error' => 'Paul hat für heute Feierabend']);
+
 $body = json_encode($anfrage, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $url = getenv('WACHE_API_URL') ?: 'https://api.anthropic.com/v1/messages';
 $status = 0; $resp = false;
@@ -215,6 +221,7 @@ if (function_exists('curl_init')) {
     $resp = @file_get_contents($url, false, $ctx);
     if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $mm)) $status = (int)$mm[1];
 }
+if ($resp === false || $status === 0 || $status === 401 || $status === 429 || $status >= 500) zaehler(-1);
 if ($resp === false || $status === 0) antwort(502, ['ok' => false, 'error' => 'Paul ist gerade nicht erreichbar (keine Verbindung)']);
 $r = json_decode($resp, true);
 if ($status !== 200 || !is_array($r)) {

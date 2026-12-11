@@ -28,13 +28,22 @@ function json_antwort($status, $d) {
 }
 function aufraeumen() {
     global $ordner, $frist;
-    foreach (glob($ordner . '/*') ?: [] as $f) if (time() - filemtime($f) > $frist) @unlink($f);
+    foreach (glob($ordner . '/*') ?: [] as $f) if (basename($f) !== 'fehlversuche.json' && time() - filemtime($f) > $frist) @unlink($f);
 }
 function sitzung($code) {
     global $ordner;
     if (!preg_match('/^\d{4}$/', (string)$code)) return null;
     $j = json_decode((string)@file_get_contents($ordner . '/' . $code . '.json'), true);
     return is_array($j) ? $j : null;
+}
+// Bremse gegen Durchprobieren der 4-stelligen Codes: höchstens 20 falsche Codes in 10 Minuten (für alle zusammen)
+function fehlversuch($zaehlen) {
+    global $ordner, $frist;
+    $datei = $ordner . '/fehlversuche.json';
+    $z = json_decode((string)@file_get_contents($datei), true);
+    if (!is_array($z) || time() - (int)($z['t'] ?? 0) > $frist) $z = ['t' => time(), 'n' => 0];
+    if ($zaehlen) { $z['n']++; @file_put_contents($datei, json_encode($z), LOCK_EX); }
+    return $z['n'] >= 20;
 }
 function loeschen($code) {
     global $ordner;
@@ -48,6 +57,7 @@ $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // ---------- Tablet: neuen Code holen ----------
 if (isset($_GET['neu']) && $methode === 'POST') {
+    if (count(glob($ordner . '/*.json') ?: []) > 50) json_antwort(429, ['ok' => false, 'error' => 'Zu viele offene Codes. Bitte in ein paar Minuten nochmal.']);
     for ($i = 0; $i < 30; $i++) {
         $code = str_pad((string)random_int(0, 9999), 4, '0', STR_PAD_LEFT);
         if (!is_file($ordner . '/' . $code . '.json')) break;
@@ -79,8 +89,9 @@ if (isset($_GET['weg'])) {
 // ---------- Handy: Code prüfen oder Foto hochladen ----------
 if (isset($_GET['code'])) {
     $code = (string)$_GET['code'];
+    if (fehlversuch(false)) json_antwort(429, ['ok' => false, 'error' => 'Zu viele falsche Codes. Bitte in 10 Minuten nochmal versuchen.']);
     $s = sitzung($code);
-    if (!$s) json_antwort(404, ['ok' => false, 'error' => 'Diesen Code gibt es nicht (mehr). Auf dem Tablet nochmal „Foto mit dem Handy“ tippen.']);
+    if (!$s) { fehlversuch(true); json_antwort(404, ['ok' => false, 'error' => 'Diesen Code gibt es nicht (mehr). Auf dem Tablet nochmal „Foto mit dem Handy“ tippen.']); }
     if ($methode !== 'POST') json_antwort(200, ['ok' => true]);
     $roh = file_get_contents('php://input', false, null, 0, 8 * 1024 * 1024);
     $d = json_decode((string)$roh, true);
@@ -88,7 +99,9 @@ if (isset($_GET['code'])) {
     if (!preg_match('#^data:image/jpeg;base64,([A-Za-z0-9+/=]+)$#', $img, $m)) json_antwort(400, ['ok' => false, 'error' => 'Kein Foto empfangen.']);
     $bin = base64_decode($m[1], true);
     if ($bin === false || strlen($bin) < 1000 || substr($bin, 0, 3) !== "\xFF\xD8\xFF") json_antwort(400, ['ok' => false, 'error' => 'Das Foto ist beschädigt. Bitte nochmal versuchen.']);
-    file_put_contents($ordner . '/' . $code . '.jpg', $bin);
+    // Erst fertig schreiben, dann umbenennen: sonst kann das Tablet ein halbes Foto abholen
+    $tmp = $ordner . '/' . $code . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmp, $bin) === false || !rename($tmp, $ordner . '/' . $code . '.jpg')) { @unlink($tmp); json_antwort(500, ['ok' => false, 'error' => 'Das Foto ließ sich nicht speichern.']); }
     json_antwort(200, ['ok' => true]);
 }
 
