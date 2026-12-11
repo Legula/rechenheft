@@ -668,6 +668,70 @@ select, input[type=text], input[type=number] { font: inherit; padding: 8px 10px;
 .ppane[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .wdog.walk { animation: none; left: 50%; } .wpaul svg, .wpaws span { animation: none !important; opacity: 1; } }
 .speaktoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);background:#1f2937;color:#fff;padding:12px 18px;border-radius:14px;font-size:1.05rem;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
+/* Pauls Fälle: Karte bleibt hell (dunkle Schrift wie alle Spielkarten), Akte im Heft */
+.fall-card { flex-direction: row; align-items: center; gap: 16px; text-align: left; width: 100%; background: #fdf0d8; border-color: #c99a5b; box-shadow: 0 5px 0 #c99a5b; }
+.fall-card > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; align-items: flex-start; }
+.fall-card .badge { align-self: flex-start !important; }
+.fall-card.neu .badge { background: #c22b26 !important; color: #ffffff !important; border-color: #c22b26 !important; }
+.fall-ico { position: relative; flex: none; width: 84px; }
+.fall-ico svg { width: 100%; height: auto; display: block; }
+.fall-lupe { position: absolute; right: -6px; bottom: -2px; font-size: 1.9rem; line-height: 1; }
+.fall-bar { width: 100%; max-width: 320px; height: 12px; border-radius: 8px; background: rgba(255,255,255,.9); border: 1px solid rgba(31,42,68,.25); overflow: hidden; }
+.fall-bar i { display: block; height: 100%; background: #b9773f; border-radius: 8px; }
+.fall-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.fall-list button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; border-radius: 14px; background: var(--card); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); font-weight: 700; font-size: .95rem; }
+.fall-list button .fi { font-size: 1.6rem; line-height: 1.2; }
+.fall-list button.ok { border-color: var(--good); }
+.fall-list button.now { border-color: var(--star); }
+.fall-list button.on { background: var(--accent-soft); border-width: 3px; }
+.fall-list button:disabled { opacity: .55; }
+.fall-head { display: flex; flex-direction: column; gap: 6px; }
+.fall-head h2 { margin: 0; }
+.fall-kap { display: flex; gap: 8px; flex-wrap: wrap; }
+.fall-kap button { width: 46px; height: 46px; border-radius: 50%; font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; background: var(--card); color: var(--ink); border: 2px dashed var(--line); }
+.fall-kap button.read { border: 2px solid var(--accent); }
+.fall-kap button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.fall-kap button:disabled { font-size: 1rem; }
+.fall-scene { display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding: 10px; border-radius: 16px; background: var(--accent-soft); }
+.fall-pic { font-size: clamp(4rem, 16vw, 6rem); line-height: 1; }
+.fall-paul { width: clamp(96px, 24vw, 130px); }
+.fall-paul svg { width: 100%; height: auto; display: block; }
+.fall-page h3 { margin: 0; font-family: var(--f-display); font-size: 1.3rem; }
+.fall-text { font-size: 1.35rem; line-height: 1.6; margin: 0; }
+.fall-rz { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--star); background: var(--card); }
+.fall-rz p { margin: 0; font-size: 1.2rem; }
+.fall-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fall-opts button { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; padding: 12px 4px; border-radius: 14px; background: var(--card); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
+.fall-opts button.right { background: var(--good-soft); border-color: var(--good); opacity: 1; }
+.fall-opts button.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.fall-opts button:disabled:not(.right) { opacity: .5; }
+.fall-ok { color: var(--ink); font-weight: 700; }
+.fall-tip { font-weight: 700; color: var(--ink); background: var(--bad-soft); border-radius: 10px; padding: 8px 10px; }
+.fall-win { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--good-soft); border: 2px solid var(--good); }
+.fall-win b { font-family: var(--f-display); font-size: 1.4rem; }
+.fall-wait { margin: 0; font-size: 1.1rem; }
+.fall-next { align-items: center; }
+.res-fall { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); width: 100%; box-sizing: border-box; }
+.res-fall b { font-family: var(--f-display); font-size: 1.25rem; }
+.res-ehr { margin: 0; font-size: 1.1rem; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--star); }
+/* Ehrgeiz-Anzeige: nur Vergleich mit sich selbst */
+.ehrgeiz { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.eh-head { display: flex; align-items: center; gap: 12px; }
+.eh-head > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eh-ico { font-size: 2.4rem; line-height: 1; flex: none; }
+.eh-kick { font-size: .85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.eh-head b { font-family: var(--f-display); font-size: 1.25rem; line-height: 1.2; }
+.eh-head span:not(.eh-kick) { color: var(--muted); }
+.eh-bars { display: flex; flex-direction: column; gap: 6px; }
+.eh-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 2.6em; align-items: center; gap: 10px; font-size: .95rem; }
+.eh-row b { font-family: var(--f-display); font-size: 1.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+.eh-bar { height: 16px; border-radius: 10px; background: var(--grid); border: 1px solid var(--line); overflow: hidden; }
+.eh-bar i { display: block; height: 100%; border-radius: 10px; }
+.eh-row.last .eh-bar i { background: var(--muted); }
+.eh-row.now .eh-bar i { background: var(--good); }
+.eh-row.now span { font-weight: 700; }
+.eh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.eh-chips span { font-size: .9rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
 
 /* ===== Frischer Look (Dez. 2026) =====
    Gleiche Bausteine, moderner gezeichnet: weiche Schatten statt harter Kanten, rundere Ecken, sanfte Verläufe,
@@ -846,6 +910,16 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
 .wroad { border: 0; background: rgba(128,140,170,.2); }
 .wroad i { background: linear-gradient(90deg, #9cc3ff, #6aa0ff); }
 
+/* Pauls Fälle und Ehrgeiz-Anzeige im selben Stil */
+.fall-card { background: linear-gradient(120deg, #fff6e4, #fbe3bd); border-color: #ecd09f; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #b9773f; position: relative; }
+.fall-ico { filter: drop-shadow(0 6px 8px rgba(28,37,64,.18)); }
+.fall-bar { height: 10px; border: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(31,42,68,.12); }
+.fall-bar i { background: linear-gradient(90deg, #d9a062, #b9773f); border-radius: 999px; }
+.fall-list button { border-width: 1.5px; border-radius: 18px; box-shadow: 0 3px 0 var(--line), var(--sh-1); }
+.fall-scene { border-radius: 22px; }
+.fall-rz { border-width: 1.5px; border-radius: 18px; box-shadow: var(--sh-1); }
+.ehrgeiz { border-width: 1.5px; box-shadow: var(--sh-2); }
+
 /* Fenster und Hinweise */
 .popup { background: rgba(15, 22, 40, .5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
 .popcard { box-shadow: var(--sh-3); }
@@ -876,6 +950,8 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <button class="reward" id="rewardCard" hidden></button>
   <button class="topic wache-card" id="toWache"><span class="wpaul-ico" id="wacheIco"></span><div><h3>Hausaufgaben-Wache</h3><p class="level">Foto vom Heft machen: Polizeihund Paul hilft dir oder kontrolliert.</p><span class="badge" id="wacheBadge">Polizeischüler</span></div></button>
   <div class="cards" id="topicCards"></div>
+  <button class="topic play fall-card" id="toFall"><span class="fall-ico" id="fallIco" aria-hidden="true"></span><div><h3>Pauls Fälle</h3><p class="level" id="fallInfo">Löse Aufgaben, sammle Spuren und hilf Paul beim nächsten Fall.</p><div class="fall-bar" aria-hidden="true"><i id="fallBar"></i></div><span class="badge" id="fallBadge"></span></div></button>
+  <div class="ehrgeiz" id="ehrgeiz"></div>
   <button class="topic badges-link" id="toBadges"><div class="row" style="gap:10px;flex-wrap:nowrap"><span id="badgeMini"></span><div><h3>Abzeichen</h3><p class="level" id="badgeCount"></p></div></div></button>
   <h2>Spielzimmer</h2>
   <div class="cards">
@@ -939,6 +1015,8 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <div class="starrow" id="resStars"></div>
     <p class="earned" id="resEarned"></p>
     <p id="resLevel"></p>
+    <p class="res-ehr" id="resBest" hidden></p>
+    <div class="res-fall" id="resFall" hidden></div>
   </div>
   <div class="row" style="justify-content:center">
     <button class="btn" id="resAgain">Nochmal üben</button>
@@ -1060,6 +1138,13 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <div class="dstage" id="dStage"><div class="dbig" id="dBig"></div><p class="bubble dsay" id="dSay" aria-live="polite"></p><div class="dacts" id="dActs"></div></div>
     <div class="dlist" id="dList"></div>
   </div>
+</section>
+
+<!-- PAULS FÄLLE -->
+<section id="v-fall" hidden>
+  <div class="row" style="justify-content:space-between"><button class="back" data-go="home">← Zurück</button><span class="badge" id="fallSpur"></span></div>
+  <div class="fall-list" id="fallList" role="group" aria-label="Alle Fälle"></div>
+  <div class="sheet fall-page" id="fallPage"></div>
 </section>
 
 <section id="v-badges" hidden>
@@ -1185,7 +1270,7 @@ function ensure() {
   if (!S.mastered) S.mastered = {};
   if (!S.history) S.history = [];
   if (S.reward && S.reward.text && S.reward.ss == null) S.reward.ss = spentTotal(); // altes Sparziel: Ausgaben zählen ab jetzt
-  wEnsure(); dEnsure();
+  wEnsure(); dEnsure(); pfEnsure();
 }
 function stars() { var t = 0; for (var k in S.dev) t += (S.dev[k].e || 0) - (S.dev[k].s || 0); return Math.max(0, t); }
 function addStars(n) { S.dev[DEV].e += n; }
@@ -1211,6 +1296,7 @@ function mergeState(L, R) {
   if ((Ra.sky || 0) > (o.at.sky || 0) && R.sky) { o.sky = R.sky; o.at.sky = Ra.sky; }
   wMerge(o, R);
   dMerge(o, R); // Kleiderschrank: Gekauftes wird vereinigt, Angezogenes nach Zeitstempel
+  pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
   all.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
@@ -1297,7 +1383,7 @@ function syncNow() {
     })
     .then(function (r) { if (!r.ok) throw new Error('Fehler ' + r.status); SYNC.state = 'ok'; SYNC.last = Date.now(); SYNC.merken = false; })
     .catch(function (e) { SYNC.state = 'error'; SYNC.err = String((e && e.message) || e); })
-    .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); });
+    .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); if (!$('v-fall').hidden && !PF.busy) renderFall(); });
 }
 function scheduleSync() { if (!SYNC.code) return; clearTimeout(SYNC.timer); SYNC.timer = setTimeout(syncNow, 1200); }
 function showSync() {
@@ -1805,7 +1891,7 @@ var THEMES = {
 };
 
 /* ---------- Navigation ---------- */
-var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents'];
+var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall'];
 function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); window.scrollTo(0, 0); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-go]'); if (t) { stopGame(); go(t.getAttribute('data-go')); } });
 
@@ -1824,7 +1910,7 @@ function renderHome() {
   var td = roundsToday(), sk = dayStreak(), dots = '';
   for (var di = 0; di < DAILY; di++) dots += '<i class="' + (di < td ? 'on' : '') + '">' + (di < td ? '★' : '') + '</i>';
   $('dayGoal').innerHTML = '<div class="dg-dots">' + dots + '</div><div><b>' + (td >= DAILY ? 'Tagesziel geschafft!' : 'Tagesziel: ' + DAILY + ' Runden') + '</b><span>' + (td >= DAILY ? (td >= PAUSE_AT ? 'Super fleißig! Jetzt ist Zeit für eine Pause.' : 'Du kannst weiterüben oder spielen.') : 'Heute ' + td + ' von ' + DAILY + ' · danach gibt es 2 Extra-Sterne') + (sk >= 2 ? ' · ' + sk + ' Tage in Folge geübt' : '') + '</span></div>';
-  renderReward();
+  renderReward(); pfHome(); ehHome();
   var gb = earnedBadges();
   $('badgeCount').textContent = gb.length + ' von ' + BADGES.length + ' gesammelt';
   $('badgeMini').innerHTML = gb.length ? '<span style="display:inline-block;width:52px">' + badgeSVG(gb[gb.length - 1]) + '</span>' : '<span style="display:inline-block;width:52px;opacity:.35;filter:grayscale(1)">' + badgeSVG(BADGES[0]) + '</span>';
@@ -1868,7 +1954,7 @@ function openLearn(k, pickLv) {
     $('learnTitle').textContent = L.title;
     $('learnBody').innerHTML = L.explain;
   }
-  $('learnBody').innerHTML += starInfoHTML(k, lv, mix);
+  $('learnBody').innerHTML += starInfoHTML(k, lv, mix) + ehLearnHTML(k, mix ? 'Mix' : lv);
   go('learn');
 }
 function starInfoHTML(k, lv, mix) {
@@ -1885,7 +1971,7 @@ $('learnSpeak').addEventListener('click', function () {
 $('lvChips').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b && Q) { var v = b.getAttribute('data-lv'); openLearn(Q.theme, v === 'mix' ? 'mix' : +v); } });
 $('startQuiz').addEventListener('click', function () {
   Q.tasks = []; Q.seen = {}; Q.i = 0; Q.results = []; Q.wrong = []; Q.input = '';
-  Q.dyn = Q.level; Q.earned = 0; Q.streak = 0; Q.miss = 0;
+  Q.dyn = Q.level; Q.earned = 0; Q.streak = 0; Q.miss = 0; Q.t0 = Date.now();
   var sr = starRule(Q.theme, Q.level, Q.mix); Q.rep = sr.rep; Q.free = sr.free;
   go('quiz'); renderTask();
 });
@@ -2102,7 +2188,9 @@ function finish() {
     S.levels[Q.theme] = Q.level - 1; S.mastered[Q.theme] = false; touch(Q.theme);
     msg = 'Wir üben noch einmal <strong>' + T.levels[Q.level - 2].title + '</strong>. Dann klappt die nächste Stufe bestimmt!';
   } else msg = 'Für die nächste Stufe brauchst du ' + PASS + ' richtige Aufgaben. Du schaffst das!';
-  S.history.push({ d: new Date().toISOString(), theme: Q.theme, level: Q.mix ? 'Mix' : Q.level, score: correct, help: helped || undefined, rep: Q.rep ? 1 : undefined, free: Q.free ? 1 : undefined, wrong: Q.wrong });
+  var sec = Q.t0 ? Math.round((Date.now() - Q.t0) / 1000) : 0, ehPrev = ehBestTime(Q.theme, Q.mix ? 'Mix' : Q.level), ehW0 = ehWeek().now;
+  S.history.push({ d: new Date().toISOString(), theme: Q.theme, level: Q.mix ? 'Mix' : Q.level, score: correct, help: helped || undefined, rep: Q.rep ? 1 : undefined, free: Q.free ? 1 : undefined, sec: sec > 0 && sec <= EH_MAXSEC ? sec : undefined, wrong: Q.wrong });
+  var pfR = pfAdd(correct + helped);
   var today = roundsToday(), dayBonus = today === DAILY ? 2 : 0; if (dayBonus) { addStars(dayBonus); got += dayBonus; }
   if (S.history.length > 200) S.history = S.history.slice(-200);
   save();
@@ -2119,6 +2207,7 @@ function finish() {
   $('resMascot').innerHTML = owlSVG(correct >= PASS ? 'cheer' : correct >= 5 ? 'wink' : 'happy');
   $('resBubble').textContent = resultLine(correct) + (today >= PAUSE_AT ? ' Du hast heute schon ' + today + ' Runden geschafft. Zeit für eine Pause? Dein Kopf merkt sich mehr, wenn du ausruhst.' : '');
   var rw = rewardState(); if (rw && rw.done && rw.have - got < rw.goal) $('resBubble').textContent += ' Und: Du hast deine Belohnung erreicht!';
+  ehResult(correct, sec, ehPrev, ehW0); pfResult(pfR);
   go('result');
   checkBadges();
   if (correct === ROUND) celebrate();
@@ -2619,6 +2708,7 @@ function hello() {
   ];
   if (r && !r.done && r.goal - r.have <= 30) return 'Hallo ' + n + '! Nur noch ' + (r.goal - r.have) + ' Sterne bis zu deiner Belohnung!';
   if (r && r.done) return 'Juhu, ' + n + '! Du hast genug Sterne für deine Belohnung. Sag Mama oder Papa Bescheid!';
+  var pn = pfNext(); if (!pn.all && (pn.ready || pn.riddle) && pn.g > 0 && Math.random() < .5) return 'Psst, ' + n + '! Paul braucht dich. Bei „Pauls Fälle“ geht die Geschichte weiter!';
   if (!dEnsure().off && dUnseen().length) return 'Hallo ' + n + '! In meinem Kleiderschrank ist etwas Neues. Tipp auf mich oder auf den Kleiderschrank!';
   if (shootReady() && Math.random() < .35) return 'Psst, ' + n + '! Heute fliegt in meiner Sternwarte eine Sternschnuppe. Fang sie dir!';
   if (st >= COST && Math.random() < .4) return 'Du hast ' + st + ' Sterne, ' + n + '! Damit kannst du im Spielzimmer spielen oder auf der Baustelle bauen.';
@@ -4823,7 +4913,9 @@ var D_TITLE = {
   sammler: ['Sternensammler', '#1f2f6b', '#ffe27a', '#121c45'],
   spuernase: ['Spürnase', '#b0302b', '#ffffff', '#7a1f1c'],
   schlaukopf: ['Schlaukopf', '#1f7a45', '#ffffff', '#135030'],
-  superstar: ['Superstar', '#b8236a', '#ffffff', '#7e1648', 1]
+  superstar: ['Superstar', '#b8236a', '#ffffff', '#7e1648', 1],
+  detektiv: ['Detektiv', '#6b4423', '#ffffff', '#472c15'],
+  meisterdetektiv: ['Meisterdetektiv', '#1f2a44', '#ffe27a', '#121a2e', 1]
 };
 function dRibbon(T, y) {
   var w = T[0].length * 6.6, fit = w > 90 ? ' textLength="90" lengthAdjust="spacingAndGlyphs"' : '';
@@ -4879,7 +4971,11 @@ var D_NEW = [
   { id: 'dschungel', name: 'Dschungel', figs: 'op', slots: ['bg'], price: 18, bg: 'dschungel' },
   { id: 'schloss', name: 'Märchen­schloss', figs: 'op', slots: ['bg'], price: 18, bg: 'schloss' },
   { id: 'klasse', name: 'Klassen­zimmer', figs: 'op', slots: ['bg'], price: 15, bg: 'klasse' },
-  { id: 'nordlicht', name: 'Polarlicht', figs: 'op', slots: ['bg'], price: 50, rare: 1, bg: 'nordlicht' }
+  { id: 'nordlicht', name: 'Polarlicht', figs: 'op', slots: ['bg'], price: 50, rare: 1, bg: 'nordlicht' },
+  /* Belohnungen aus Pauls Fällen */
+  { id: 't-detektiv', name: 'Titel „Detektiv“', figs: 'op', slots: ['titel'], reward: 'fall1', title: 'detektiv' },
+  { id: 'spurcape', name: 'Spurensucher-Umhang', figs: 'op', slots: ['koerper'], reward: 'fall3', cape: '#8a5a2b' },
+  { id: 't-meisterdet', name: 'Titel „Meister­detektiv“', figs: 'op', slots: ['titel'], reward: 'fall6', rare: 1, title: 'meisterdetektiv' }
 ];
 D_NEW.forEach(function (it) { it.neu = 1; });
 /* Neue Teile vor den Jahreszeiten-Sachen einsortieren */
@@ -4911,7 +5007,10 @@ var D_REWARD = {
   rank15: ['Dienstgrad Polizeimeister bei Paul', dCases, 15],
   rank25: ['Dienstgrad Kommissar bei Paul', dCases, 25],
   rank40: ['Dienstgrad Hauptkommissar bei Paul', dCases, 40],
-  rank60: ['Dienstgrad Polizeichef bei Paul', dCases, 60]
+  rank60: ['Dienstgrad Polizeichef bei Paul', dCases, 60],
+  fall1: ['Pauls ersten Fall lösen', pfSolvedCount, 1],
+  fall3: ['3 Fälle mit Paul lösen', pfSolvedCount, 3],
+  fall6: ['Alle 6 Fälle mit Paul lösen', pfSolvedCount, 6]
 };
 function dRewOk(k) { var R = D_REWARD[k]; return R[1]() >= R[2]; }
 /* Text mit Fortschritt, z. B. „5 Runden mit 10 von 10 (schon 2)“ */
@@ -5249,6 +5348,254 @@ $('skinIn').addEventListener('change', function () { dEnsure().skinOff = !$('ski
 /* Ältere sync.php (json_decode mit assoc) macht aus leeren Objekten {} leere Listen [] und aus {"0":…} Listen.
    In einer Liste gehen später gesetzte Schlüssel (z. B. gekaufte Teile in Olafs Land) beim Speichern verloren.
    Darum alles, was keine echte Liste ist, wieder zum Objekt machen. */
+/* ---------- Pauls Fälle ----------
+   Eine Detektiv-Geschichte in Folgen. Jede gelöste Aufgabe (auch mit Tipp) ist eine Spur. Alle PF_STEP Spuren geht ein neues Kapitel auf.
+   Jeder Fall hat 5 Kapitel; im 4. Kapitel löst das Kind ein kleines Rechen-Rätsel, erst dann geht das letzte Kapitel auf.
+   Fall gelöst = PF_STAR Sterne (einmal) und Teile im Kleiderschrank (fall1, fall3, fall6). Gewaltfrei: Am Ende war es immer ein Missverständnis.
+   Speicher: S.pf = { sp: { Gerät: Spuren }, read: gelesene Kapitel (Zahl), rz: { Fall-id: 1 } Rätsel gelöst, ok: { Fall-id: 1 } Fall gelöst }.
+   Abgleich: Spuren je Gerät (höchster Wert), read höchster Wert, rz/ok werden vereinigt. Alles Objekte, keine Listen (fixShapes). */
+var PF_STEP = 8, PF_STAR = 10, PF_RZ = 3;
+var PF = { c: -1, k: -1, busy: false, tip: '', got: null };
+var PF_CASES = [
+  { id: 'brille', title: 'Olafs verschwundene Brille', ico: '👓', ch: [
+    ['🦉', 'Olaf ist ganz aufgeregt. „Meine Lese-Brille ist weg! Gestern lag sie noch auf meinem Pult.“ Paul wedelt mit dem Schwanz. „Keine Sorge, Olaf. {N} und ich finden sie!“'],
+    ['🪶', 'Auf dem Pult liegt eine kleine Feder. Sie ist schwarz und weiß. Das ist keine Eulen-Feder! Paul hält die Nase auf den Boden. Die Spur führt durch das Fenster in den Schulgarten.'],
+    ['✨', 'Im Gras glitzert etwas: ein Bonbon-Papier, eine Büroklammer und ein Knopf. Alles glänzt. Paul sagt: „Hier sammelt jemand glänzende Sachen.“'],
+    ['🪜', 'Hoch oben im Baum ist ein großes Nest. Hausmeister Herr Kunz holt die Leiter. Unten hat sie 8 Sprossen und oben noch 7.'],
+    ['🐦', 'Im Nest sitzt Elster Emma. Neben ihr funkelt Olafs Brille in der Sonne. „Oh“, sagt Emma, „ich dachte, die braucht keiner mehr.“ Olaf lacht. „Ich brauche sie zum Lesen! Aber dir schenke ich meinen Glitzer-Knopf.“ Emma freut sich. Fall gelöst!']
+  ], q: { ask: 'Wie viele Sprossen hat die Leiter? 8 + 7', opts: ['15', '51', '16'], ok: 0, tip: 'Rechne erst 8 + 2 = 10. Dann noch 5 dazu.' } },
+  { id: 'kuchen', title: 'Die Kuchen-Krümel', ico: '🎂', ch: [
+    ['🎂', 'Bäckerin Frau Mehl ruft an: „Mein Geburtstags-Kuchen ist weg! Nur Krümel sind noch da.“ Alle denken sofort an Waschbär Rudi. Aber Paul sagt: „Erst die Spuren ansehen. Dann entscheiden wir.“'],
+    ['🐾', 'Auf dem Boden der Bäckerei sind winzige Pfoten-Abdrücke. Paul misst nach. Rudis Pfote ist 5 Zentimeter groß. Diese Abdrücke sind nur 1 Zentimeter groß. Viel zu klein für Rudi!'],
+    ['🦝', 'Da kommt Rudi vorbei. „Ich war es nicht!“, sagt er. „Ich habe heute den Schulhof gefegt.“ Olaf nickt: „Stimmt, ich habe ihn gesehen.“ Paul glaubt ihm. Die Krümel-Spur führt zu einer Wand mit vielen kleinen Löchern.'],
+    ['🕳️', 'Hinter der Wand piepst es leise. Paul zählt die Löcher. In der ersten Reihe sind 4 Löcher. In der zweiten Reihe auch 4. In der dritten Reihe auch 4.'],
+    ['🐭', 'Aus einem Loch kommt Familie Piepser. „Unser Kleinster hat heute Geburtstag“, piepst Mama Maus leise. „Wir hatten so großen Hunger.“ Frau Mehl lächelt. „Dann feiern wir zusammen! Aber nächstes Mal fragt ihr vorher.“ Rudi hilft beim Backen. Fall gelöst!']
+  ], q: { ask: 'Wie viele Löcher sind es zusammen? 3 Reihen mit je 4', opts: ['7', '12', '16'], ok: 1, tip: 'Zähle in Vierer-Schritten: 4, 8, …' } },
+  { id: 'glocke', title: 'Die stumme Schulglocke', ico: '🔔', ch: [
+    ['🔔', 'Montagmorgen. Die Schulglocke klingelt nicht! Keiner weiß, wann die Pause anfängt. Direktorin Frau Sonne bittet Paul um Hilfe. „Kommt, {N}, wir untersuchen das!“, bellt Paul.'],
+    ['🔌', 'Ihr prüft das Kabel. Alles in Ordnung. Der Klingel-Knopf geht auch. Dann hört ihr etwas: Ganz leise piept es oben im Glockenturm.'],
+    ['🌿', 'Auf der Treppe zum Turm liegen Zweige und Moos. Jemand hat sie nach oben getragen. „Hier baut jemand etwas“, flüstert Paul.'],
+    ['🕤', 'Frau Sonne sagt: „Die große Pause beginnt um halb zehn. Bis dahin müssen wir eine Lösung finden!“'],
+    ['🐣', 'Oben in der Glocke ist ein Nest mit drei kleinen Meisen! Darum bleibt die Glocke still. Paul sagt: „Wir stören die Vogel-Familie nicht.“ Bis die Kleinen fliegen können, gibt Olaf mit einem Triangel das Pausen-Zeichen: Pling! Fall gelöst!']
+  ], q: { ask: 'Wann beginnt die große Pause? Halb zehn ist …', opts: ['10:30 Uhr', '9:00 Uhr', '9:30 Uhr'], ok: 2, tip: 'Halb zehn heißt: eine halbe Stunde, bevor es 10 Uhr ist.' } },
+  { id: 'schnee', title: 'Spuren im Schnee', ico: '❄️', ch: [
+    ['⛄', 'Es hat geschneit! Die Kinder haben einen Schneemann gebaut. Doch heute früh fehlt seine Karotten-Nase. Der Schneemann sieht ganz traurig aus.'],
+    ['👣', 'Im Schnee sind Spuren: zwei lange und zwei kleine Abdrücke, immer wieder. Paul schnuppert. „Das war kein Mensch und kein Hund“, sagt er.'],
+    ['🥕', 'Die Spur führt am Zaun entlang. Dort liegt ein Stück Karotte, ganz abgeknabbert. Daneben hängt ein weißes Fell-Büschel.'],
+    ['🌲', 'Paul zählt die Sprünge bis zum Busch: 10, 20, 30, 40 große Sprünge und dann noch 6 kleine Hopser.'],
+    ['🐰', 'Unter dem Busch sitzt Hase Hoppel und zittert. „Im Winter finde ich so wenig zu fressen“, flüstert er. Die Kinder bringen ihm Heu und Möhren. Der Schneemann bekommt eine neue Nase aus einem Tannen-Zapfen. Alle sind froh. Fall gelöst!']
+  ], q: { ask: 'Wie viele Sprünge sind es? 4 Zehner und 6 Einer', opts: ['64', '46', '40'], ok: 1, tip: 'Zuerst die Zehner: 40. Dann die 6 Einer dazu.' } },
+  { id: 'kiosk', title: 'Das Rätsel am Kiosk', ico: '🪙', ch: [
+    ['🏪', 'Herr Krause vom Kiosk ist traurig. „Heute Abend fehlt Geld in meiner Kasse!“, sagt er. „Hat mich jemand bestohlen?“ Paul sagt: „Wir schauen genau hin, bevor wir jemanden verdächtigen.“'],
+    ['🧾', 'Herr Krause hat einen Zettel. Darauf steht, was er heute verkauft hat. Paul liest den Zettel zweimal. Dann zählt er mit {N} die Münzen in der Kasse.'],
+    ['🔦', 'Auf dem Boden glänzt etwas, ganz hinten unter dem Regal. Paul kommt mit der Nase nicht hin. Das Regal ist zu niedrig.'],
+    ['💶', 'In der Kasse liegen eine 2-Euro-Münze, eine 50-Cent-Münze und eine 20-Cent-Münze.'],
+    ['🦝', 'Rudi hat kleine, flinke Pfoten. Er greift unter das Regal und holt eine Münze hervor: 1 Euro! Sie ist beim Wechseln heruntergerollt. Herr Krause zählt nach. Jetzt stimmt alles. „Niemand hat etwas gestohlen“, sagt Paul. Herr Krause schenkt allen ein Eis. Fall gelöst!']
+  ], q: { ask: 'Wie viel Geld ist in der Kasse? 2 € und 50 ct und 20 ct', opts: ['2,70 €', '2,07 €', '7,20 €'], ok: 0, tip: '50 Cent und 20 Cent sind 70 Cent. Dazu kommen 2 Euro.' } },
+  { id: 'hafen', title: 'Das Geheimnis am Leuchtturm', ico: '⛵', ch: [
+    ['⛵', 'Am Hafen ist die rote Fahne vom Segelboot „Möwe“ verschwunden. Morgen ist die große Boots-Parade. Ohne Fahne darf die Möwe nicht mitfahren! Kapitänin Jule ist ganz traurig.'],
+    ['💨', 'Paul hält die Nase in den Wind. „Heute Nacht war Sturm“, sagt Olaf. Am Mast hängt noch ein Stück Band. Es ist abgerissen, nicht abgeschnitten.'],
+    ['🐟', 'Ein Fischer erzählt: „Heute früh flog etwas Rotes zum Leuchtturm.“ {N} und Paul laufen am Strand entlang. Sie sehen viele Muscheln, aber keine Fahne.'],
+    ['🗼', 'Der Leuchtturm hat 100 Stufen. Ihr seid schon 60 Stufen hoch gestiegen. Paul hechelt ein bisschen.'],
+    ['🚩', 'Ganz oben am Geländer flattert die rote Fahne! Der Sturm hat sie hochgeweht. Leuchtturm-Wärter Herr Ahoi nimmt sie vorsichtig ab. Am nächsten Tag fährt die Möwe bei der Parade ganz vorne mit. Kapitänin Jule winkt euch zu. Fall gelöst!']
+  ], q: { ask: 'Wie viele Stufen fehlen noch bis oben? 100 − 60', opts: ['40', '30', '160'], ok: 0, tip: 'Rechne mit Zehnern: 10 Zehner minus 6 Zehner.' } }
+];
+var PF_N = PF_CASES.length * 5;
+function pfEnsure() {
+  var o = function (x) { return x && typeof x === 'object' && !Array.isArray(x); };
+  if (!o(S.pf)) S.pf = {};
+  ['sp', 'rz', 'ok'].forEach(function (k) { if (!o(S.pf[k])) S.pf[k] = {}; });
+  if (typeof S.pf.read !== 'number') S.pf.read = 0;
+  return S.pf;
+}
+function pfMerge(o, R) {
+  var r = R.pf; if (!r || typeof r !== 'object') return;
+  var keep = S; S = o; var p = pfEnsure(); S = keep;
+  var k; for (k in (r.sp || {})) p.sp[k] = Math.max(p.sp[k] || 0, +r.sp[k] || 0);
+  ['rz', 'ok'].forEach(function (x) { for (var id in (r[x] || {})) if (r[x][id]) p[x][id] = 1; });
+  p.read = Math.max(p.read || 0, +r.read || 0);
+}
+function pfSpuren() { var p = pfEnsure(), t = 0; for (var k in p.sp) t += +p.sp[k] || 0; return t; }
+function pfSolvedCount() { var p = pfEnsure(), n = 0; PF_CASES.forEach(function (c) { if (p.ok[c.id]) n++; }); return n; }
+/* Darf Kapitel g (0 … PF_N-1, über alle Fälle gezählt) geöffnet werden? */
+function pfOpen(g) {
+  var p = pfEnsure(), c = Math.floor(g / 5), k = g % 5;
+  if (g >= PF_N) return false;
+  if (g < p.read) return true;
+  if (g > p.read) return false;
+  if (pfSpuren() < g * PF_STEP) return false;
+  if (k === 4 && !p.rz[PF_CASES[c].id]) return false;
+  return true;
+}
+/* Wie geht es weiter? */
+function pfNext() {
+  var p = pfEnsure(), g = p.read, c = Math.floor(g / 5), k = g % 5;
+  if (g >= PF_N) return { all: true };
+  var need = Math.max(0, g * PF_STEP - pfSpuren()), riddle = k === 4 && !p.rz[PF_CASES[c].id];
+  return { g: g, c: c, k: k, need: need, riddle: riddle, ready: !need && !riddle, from: (g - 1) * PF_STEP };
+}
+function pfAdd(n) {
+  var before = pfNext(); if (n > 0) { var p = pfEnsure(); p.sp[DEV] = (p.sp[DEV] || 0) + n; save(); }
+  return { n: n, before: before, after: pfNext() };
+}
+function pfTxt(t) { t = t.replace(/\{N\}/g, S.name || 'du'); return S.silben !== false ? '<span class="silben">' + silbenHTML(t) + '</span>' : esc(t); }
+function pfSay(t) { return t.replace(/\{N\}/g, S.name || 'du').replace(/−/g, ' minus ').replace(/€/g, ' Euro').replace(/\bct\b/g, ' Cent'); }
+function pfHome() {
+  var n = pfNext(), C = n.all ? null : PF_CASES[n.c], pct;
+  $('fallIco').innerHTML = paulSVG('happy', null, true) + '<span class="fall-lupe">🔍</span>';
+  if (n.all) { $('fallInfo').textContent = 'Alle ' + PF_CASES.length + ' Fälle gelöst! Du bist ein echter Meister-Detektiv.'; $('fallBadge').textContent = 'Lies sie gern nochmal'; pct = 100; }
+  else {
+    $('fallInfo').textContent = 'Fall ' + (n.c + 1) + ': ' + C.title + ' · Kapitel ' + (n.k + 1) + ' von 5';
+    $('fallBadge').textContent = n.riddle ? '🔎 Paul braucht dich beim Rätsel!' : n.ready ? (n.g === 0 ? '📖 Der erste Fall wartet!' : '📖 Neues Kapitel wartet!') : '🐾 Noch ' + n.need + (n.need === 1 ? ' Spur' : ' Spuren') + (n.k ? ' bis Kapitel ' + (n.k + 1) : ' bis zum nächsten Fall');
+    pct = n.ready || n.riddle ? 100 : Math.round((pfSpuren() - n.from) / PF_STEP * 100);
+  }
+  $('fallBar').style.width = Math.max(4, Math.min(100, pct)) + '%';
+  $('toFall').classList.toggle('neu', !n.all && (n.ready || n.riddle));
+}
+/* Ohne c: dort weitermachen, wo es weitergeht (neues Kapitel öffnen). Mit c: diesen Fall zeigen (gelöste von vorn). */
+function openFall(c) {
+  var n = pfNext(), p = pfEnsure(), pick = c == null;
+  if (pick) c = n.all ? 0 : !n.ready && n.k === 0 && n.g > 0 ? n.c - 1 : n.c;
+  PF.c = c; PF.tip = '';
+  if (!n.all && c === n.c && n.ready) { pfRead(n.g); PF.k = n.k; }
+  else PF.k = !pick && p.ok[PF_CASES[c].id] ? 0 : Math.min(4, Math.max(0, p.read - 1 - c * 5));
+  stopSpeak(); if ($('v-fall').hidden) go('fall'); renderFall(); window.scrollTo(0, 0);
+}
+/* Kapitel als gelesen merken; letztes Kapitel = Fall gelöst */
+function pfRead(g) {
+  var p = pfEnsure(); if (g < p.read || !pfOpen(g)) return;
+  p.read = g + 1; PF.got = null;
+  var C = PF_CASES[Math.floor(g / 5)];
+  if (g % 5 === 4 && !p.ok[C.id]) { p.ok[C.id] = 1; addStars(PF_STAR); PF.got = { id: C.id, items: dUnlock() }; }
+  save();
+}
+function renderFall() {
+  var p = pfEnsure(), n = pfNext(), h = '';
+  $('fallSpur').textContent = '🐾 ' + pfSpuren() + ' Spuren';
+  PF_CASES.forEach(function (C, i) {
+    var st = p.ok[C.id] ? 'ok' : !n.all && i === n.c ? 'now' : i < (n.all ? 99 : n.c) ? 'ok' : 'lock';
+    h += '<button data-fall="' + i + '" class="' + st + (i === PF.c ? ' on' : '') + '"' + (st === 'lock' ? ' disabled' : '') + '><span class="fi">' + (st === 'lock' ? '🔒' : C.ico) + '</span><span>Fall ' + (i + 1) + (st === 'ok' ? ' ✓' : '') + '</span></button>';
+  });
+  $('fallList').innerHTML = h;
+  var C = PF_CASES[PF.c], base = PF.c * 5, k = PF.k, g = base + k, ch = C.ch[k], dots = '', shut = g >= p.read;
+  for (var i = 0; i < 5; i++) {
+    var gi = base + i, open = gi < p.read;
+    dots += '<button data-kap="' + i + '" class="' + (open ? 'read' : '') + (i === k ? ' on' : '') + '"' + (open ? '' : ' disabled') + ' aria-label="Kapitel ' + (i + 1) + '">' + (open ? i + 1 : '🔒') + '</button>';
+  }
+  h = '<div class="fall-head"><span class="badge">Fall ' + (PF.c + 1) + ' von ' + PF_CASES.length + '</span><h2>' + esc(C.title) + '</h2><div class="fall-kap" role="group" aria-label="Kapitel">' + dots + '</div></div>';
+  if (shut) { // noch verschlossen: nur zeigen, was fehlt
+    h += '<div class="fall-scene"><span class="fall-pic" aria-hidden="true">🔒</span><span class="fall-paul" aria-hidden="true">' + paulSVG('happy') + '</span></div><p class="fall-wait">' +
+      (n.riddle ? 'Löse zuerst das Rätsel im Kapitel 4.' : '🐾 Noch <b>' + n.need + (n.need === 1 ? ' Spur' : ' Spuren') + '</b>, dann geht Kapitel ' + (n.k + 1) + ' auf. Jede gelöste Aufgabe ist eine Spur!') + '</p><div class="row fall-next"><button class="btn ghost" data-go="home">Aufgaben lösen</button></div>';
+    $('fallPage').innerHTML = h; return;
+  }
+  h += '<div class="fall-scene"><span class="fall-pic" aria-hidden="true">' + ch[0] + '</span><span class="fall-paul" aria-hidden="true">' + paulSVG('happy') + '</span></div>';
+  h += '<h3>Kapitel ' + (k + 1) + '</h3><p class="fall-text">' + pfTxt(ch[1]) + '</p>';
+  h += '<div class="row"><button class="btn ghost small" id="fallSpeak">🔊 Vorlesen</button></div>';
+  if (k === 3) {
+    var solved = !!p.rz[C.id];
+    h += '<div class="fall-rz"><b>🔎 Rätsel: Hilf Paul!</b><p>' + esc(C.q.ask) + '</p><div class="fall-opts">' + C.q.opts.map(function (o, i) { return '<button data-rz="' + i + '"' + (solved && i === C.q.ok ? ' class="right"' : !solved && PF.tip && i === PF.bad ? ' class="wrong"' : '') + (solved ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
+      (solved ? '<p class="fall-ok">Richtig! Paul wedelt mit dem Schwanz. Die Spur ist klar.</p>' : PF.tip ? '<p class="fall-tip">Fast! ' + esc(PF.tip) + '</p>' : '') + '</div>';
+  }
+  if (k === 4 && PF.got && PF.got.id === C.id) {
+    var it = PF.got.items.map(function (x) { var d = D_BY[x.split('.')[1]]; return d ? (x[0] === 'o' ? 'Olaf: ' : 'Paul: ') + d.name.replace(/­/g, '') : ''; }).filter(Boolean);
+    h += '<div class="fall-win"><b>🏅 Fall gelöst! +' + PF_STAR + ' ★</b>' + (it.length ? '<span>Neu im Kleiderschrank: ' + esc(it.join(', ')) + '</span>' : '') + '</div>';
+  }
+  /* Weiter */
+  var nx = '';
+  if (g + 1 < p.read) nx = '<button class="btn" data-kap-go="' + (g + 1) + '">' + (k === 4 ? 'Zum nächsten Fall →' : 'Weiter: Kapitel ' + (k + 2) + ' →') + '</button>';
+  else if (!n.all && g + 1 === n.g) {
+    if (n.ready) nx = '<button class="btn" data-kap-go="' + n.g + '">' + (k === 4 ? 'Zum nächsten Fall →' : 'Weiter: Kapitel ' + (k + 2) + ' →') + '</button>';
+    else if (n.riddle) nx = '<p class="fall-wait">Löse oben das Rätsel, dann geht es weiter.</p>';
+    else nx = '<p class="fall-wait">🐾 Noch <b>' + n.need + (n.need === 1 ? ' Spur' : ' Spuren') + '</b> bis ' + (k === 4 ? 'zum nächsten Fall' : 'Kapitel ' + (k + 2)) + '. Jede gelöste Aufgabe ist eine Spur!</p><button class="btn ghost" data-go="home">Aufgaben lösen</button>';
+  } else if (n.all && g === PF_N - 1) nx = '<p class="fall-wait">Das war Pauls letzter Fall. Danke für deine Hilfe, Detektiv ' + esc(S.name) + '!</p>';
+  h += '<div class="row fall-next">' + nx + '</div>';
+  $('fallPage').innerHTML = h;
+}
+$('toFall').addEventListener('click', function () { openFall(); });
+$('fallList').addEventListener('click', function (e) { var b = e.target.closest('[data-fall]'); if (b) openFall(+b.getAttribute('data-fall')); });
+$('fallPage').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-kap],[data-kap-go],[data-rz],#fallSpeak'); if (!b) return;
+  var C = PF_CASES[PF.c];
+  if (b.id === 'fallSpeak') { var t = C.ch[PF.k][1]; if (PF.k === 3) t += ' Rätsel: ' + C.q.ask + '?'; speak(pfSay(t), true); return; }
+  stopSpeak();
+  if (b.hasAttribute('data-kap')) { PF.k = +b.getAttribute('data-kap'); PF.tip = ''; renderFall(); return; }
+  if (b.hasAttribute('data-kap-go')) { var g = +b.getAttribute('data-kap-go'); pfRead(g); PF.c = Math.floor(g / 5); PF.k = g % 5; PF.tip = ''; renderFall(); window.scrollTo(0, 0); return; }
+  if (b.hasAttribute('data-rz')) {
+    var i = +b.getAttribute('data-rz'), p = pfEnsure();
+    if (i === C.q.ok) { p.rz[C.id] = 1; PF.tip = ''; save(); } else { PF.tip = C.q.tip; PF.bad = i; }
+    renderFall();
+  }
+});
+function pfResult(r) {
+  var el = $('resFall'); if (!r || !r.n) { el.hidden = true; return; }
+  var a = r.after, b = r.before, t = '<b>🐾 +' + r.n + (r.n === 1 ? ' Spur' : ' Spuren') + ' für Pauls Fälle</b>';
+  if (a.all) t += '<span>Alle Fälle sind gelöst. Super Detektiv-Arbeit!</span>';
+  else if (a.ready) t += '<span>' + (b.ready ? 'Ein Kapitel wartet auf dich!' : 'Ein neues Kapitel ist aufgegangen!') + '</span><button class="btn ghost" id="resFallGo">📖 Kapitel lesen</button>';
+  else if (a.riddle) t += '<span>Paul braucht deine Hilfe beim Rätsel!</span><button class="btn ghost" id="resFallGo">🔎 Zum Rätsel</button>';
+  else t += '<span>Noch ' + a.need + (a.need === 1 ? ' Spur' : ' Spuren') + ' bis zum nächsten Kapitel.</span>';
+  el.innerHTML = t; el.hidden = false;
+  var go2 = $('resFallGo'); if (go2) go2.addEventListener('click', function () { openFall(); });
+}
+
+/* ---------- Ehrgeiz-Anzeige: du gegen dich selbst ----------
+   Vergleicht nur mit den eigenen Leistungen: diese Woche gegen letzte Woche (gelöste Aufgaben, auch mit Tipp), beste Woche, längste Serie,
+   Bestzeit je Thema und Stufe. Eine Bestzeit zählt nur, wenn mindestens PASS Aufgaben gleich richtig waren (Genauigkeit vor Tempo),
+   während der Runde läuft keine Uhr. Ist diese Woche (noch) weniger, steht nur, wie viele bis zum Überholen fehlen: nie „schlechter“.
+   Alles wird aus S.history berechnet (wird schon abgeglichen); neu ist nur das Feld sec (Sekunden) an jeder Runde. */
+var EH_MAXSEC = 1200;
+function ehMon(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+function ehRounds() { return S.history.filter(function (h) { return h && h.level !== 'test'; }); }
+function ehWeek() {
+  var ws = ehMon(Date.now()), lw = ehMon(ws - 864e5), wk = {}, now = 0, last = 0;
+  ehRounds().forEach(function (h) { var k = ehMon(Date.parse(h.d)), v = (h.score || 0) + (h.help || 0); wk[k] = (wk[k] || 0) + v; if (k === ws) now += v; else if (k === lw) last += v; });
+  var best = 0; for (var k in wk) if (+k < ws && wk[k] > best) best = wk[k];
+  return { now: now, last: last, best: best, any: Object.keys(wk).length > 0 };
+}
+function ehLongest() {
+  var days = {}; ehRounds().forEach(function (h) { var d = new Date(h.d); days[new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()] = 1; });
+  var ts = Object.keys(days).map(Number).sort(function (a, b) { return a - b; }), best = 0, run = 0, prev = 0;
+  ts.forEach(function (t) { run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; if (run > best) best = run; prev = t; });
+  return best;
+}
+function ehBestTime(theme, level) {
+  var b = 0; ehRounds().forEach(function (h) { if (h.theme === theme && String(h.level) === String(level) && h.sec && h.score >= PASS && (!b || h.sec < b)) b = h.sec; });
+  return b;
+}
+function ehBestCount() { var k = {}; ehRounds().forEach(function (h) { if (h.sec && h.score >= PASS) k[h.theme + h.level] = 1; }); return Object.keys(k).length; }
+function ehTime(s) { var m = Math.floor(s / 60), x = s % 60; return (m ? m + (m === 1 ? ' Minute' : ' Minuten') + (x ? ' ' : '') : '') + (x || !m ? x + (x === 1 ? ' Sekunde' : ' Sekunden') : ''); }
+function ehHome() {
+  var w = ehWeek(), el = $('ehrgeiz');
+  if (!w.any) { el.hidden = true; return; }
+  el.hidden = false;
+  var ico, msg, wd = (new Date().getDay() + 6) % 7; // 0 = Montag
+  if (w.now > w.last && w.last > 0) { ico = '🚀'; msg = '<b>Besser als letzte Woche!</b><span>Schon ' + w.now + ' gelöste Aufgaben. Letzte Woche waren es ' + w.last + '.' + (w.now > w.best ? ' Das ist deine beste Woche bisher!' : '') + '</span>'; }
+  else if (w.now > 0 && w.last === 0) { ico = '🚀'; msg = '<b>Diese Woche schon ' + w.now + ' gelöste Aufgaben!</b><span>' + (w.now > w.best ? 'Das ist deine beste Woche bisher!' : 'Jede Aufgabe zählt.') + '</span>'; }
+  else if (w.now === 0) { ico = '🌱'; msg = '<b>Neue Woche, neue Chance!</b><span>' + (w.last ? 'Letzte Woche hast du ' + w.last + ' Aufgaben gelöst. Schaffst du mehr?' : 'Jede gelöste Aufgabe zählt.') + '</span>'; }
+  else { var d = w.last - w.now + 1; ico = '🎯'; msg = '<b>Noch ' + d + (d === 1 ? ' Aufgabe' : ' Aufgaben') + ', dann überholst du dich selbst!</b><span>' + (wd <= 1 ? 'Die Woche hat gerade erst angefangen. ' : '') + 'Letzte Woche: ' + w.last + ' gelöste Aufgaben.</span>'; }
+  var mx = Math.max(w.now, w.last, 1);
+  function bar(lbl, v, cls) { return '<div class="eh-row ' + cls + '"><span>' + lbl + '</span><div class="eh-bar"><i style="width:' + Math.max(v ? 4 : 0, Math.round(v / mx * 100)) + '%"></i></div><b>' + v + '</b></div>'; }
+  var ls = ehLongest(), bc = ehBestCount(), chips = '';
+  if (w.best) chips += '<span>🏆 Beste Woche: ' + Math.max(w.best, w.now) + '</span>';
+  if (ls >= 2) chips += '<span>🔥 Längste Serie: ' + ls + ' Tage</span>';
+  if (bc) chips += '<span>⏱️ Bestzeiten: ' + bc + '</span>';
+  el.innerHTML = '<div class="eh-head"><span class="eh-ico" aria-hidden="true">' + ico + '</span><div><span class="eh-kick">Du gegen dich selbst</span>' + msg + '</div></div>' +
+    '<div class="eh-bars">' + bar('Letzte Woche', w.last, 'last') + bar('Diese Woche', w.now, 'now') + '</div>' + (chips ? '<div class="eh-chips">' + chips + '</div>' : '');
+}
+function ehLearnHTML(k, lv) {
+  var b = ehBestTime(k, lv);
+  return b ? '<p class="starinfo"><span class="ico">⏱️</span> Deine Bestzeit hier: <b>' + ehTime(b) + '</b>. Sie zählt nur, wenn mindestens ' + PASS + ' Aufgaben gleich richtig sind. Genau rechnen ist wichtiger als schnell!</p>' : '';
+}
+function ehResult(correct, sec, prev, w0) {
+  var t = [], w = ehWeek();
+  if (correct >= PASS && sec > 0 && sec <= EH_MAXSEC) {
+    if (!prev) t.push('⏱️ Deine erste Bestzeit hier: <b>' + ehTime(sec) + '</b>. Die kannst du knacken!');
+    else if (sec < prev) t.push('⏱️ <b>Neue Bestzeit: ' + ehTime(sec) + '</b> (vorher ' + ehTime(prev) + ')');
+  }
+  if (w.best && w0 <= w.best && w.now > w.best) t.push('🏆 <b>Deine beste Woche bisher!</b> Schon ' + w.now + ' gelöste Aufgaben.');
+  else if (w.last && w0 <= w.last && w.now > w.last) t.push('🚀 <b>Jetzt bist du besser als letzte Woche!</b>');
+  $('resBest').innerHTML = t.join('<br>'); $('resBest').hidden = !t.length;
+}
+
 var LISTS = { history: 1, wrong: 1, photos: 1, done: 1, cases: 1, fehler: 1, sessions: 1 };
 function fixShapes(x, key) {
   if (!x || typeof x !== 'object') return x;
