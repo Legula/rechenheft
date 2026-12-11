@@ -1377,7 +1377,11 @@ function syncNow() {
   if (SYNC.busy) { scheduleSync(); return; }
   SYNC.busy = true; SYNC.state = 'busy'; showSync();
   fetch('sync.php?code=' + encodeURIComponent(SYNC.code), { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('Fehler ' + r.status); return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error('Fehler ' + r.status);
+      if (!/json/i.test(r.headers.get('content-type') || '')) throw new Error(KEIN_PHP); // z. B. GitHub Pages: sync.php kommt als Text
+      return r.json();
+    })
     .then(function (res) {
       S = mergeState(S, fixShapes(res && res.state)); ensure(); save(true);
       return fetch('sync.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: SYNC.code, state: S, merken: SYNC.merken }) }); // merken: Code als Hauscode auf der Synology hinterlegen
@@ -1386,6 +1390,9 @@ function syncNow() {
     .catch(function (e) { SYNC.state = 'error'; SYNC.err = String((e && e.message) || e); })
     .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); if (!$('v-fall').hidden && !PF.busy) renderFall(); });
 }
+/* Läuft die Seite nicht von der Synology (etwa von GitHub Pages), wird sync.php nicht ausgeführt.
+   Dann statt eines JSON-Fehlers einen Hinweis mit Link zur Synology zeigen. */
+var KEIN_PHP = 'kein-php', SYNOLOGY_URL = 'http://192.168.0.109:8088/';
 function scheduleSync() { if (!SYNC.code) return; clearTimeout(SYNC.timer); SYNC.timer = setTimeout(syncNow, 1200); }
 function showSync() {
   var el = $('syncStatus'); if (!el) return;
@@ -1396,6 +1403,11 @@ function showSync() {
   var SRC = { cookie: 'aus dem Cookie', idb: 'aus der Geräte-Datenbank', synology: 'von der Synology (Hauscode)', link: 'aus dem Link' };
   if (SYNC.code && SRC[SYNC.src]) t += ' Der Browser hatte den Code vergessen; er wurde beim Start ' + SRC[SYNC.src] + ' wiederhergestellt.';
   el.textContent = t; el.className = SYNC.state === 'error' ? 'danger' : 'muted';
+  if (SYNC.state === 'error' && SYNC.err === KEIN_PHP) {
+    el.textContent = 'Diese Seite kommt nicht von der Synology, darum kann hier nichts abgeglichen werden. Der Lernstand bleibt auf diesem Gerät. Öffne die App bitte über ';
+    var a = document.createElement('a'); a.href = SYNOLOGY_URL; a.textContent = SYNOLOGY_URL.replace(/\/$/, '');
+    el.appendChild(a); el.appendChild(document.createTextNode(' und setze dort dein Lesezeichen.'));
+  }
 }
 window.addEventListener('online', syncNow);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) syncNow(); });
