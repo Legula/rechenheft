@@ -880,6 +880,14 @@ section:not([hidden]) > :nth-child(n+6) { animation-delay: .2s; }
 .ptabs { background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 8px 0; }
 .ptabs button { border: 1.5px solid var(--line); border-radius: 16px; box-shadow: var(--sh-1); }
 .ptabs button.on { box-shadow: 0 8px 16px -8px var(--accent); }
+.mchips { gap: 8px; }
+.mchips button, #mAmt button { box-shadow: none; border-width: 2px; }
+.mchips button.on, #mAmt button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.mconfirm { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--star-soft); color: var(--star-ink); border-radius: 14px; padding: 12px 14px; font-weight: 700; }
+.mlog td.plus { color: var(--good); font-weight: 800; white-space: nowrap; }
+.mlog td.minus { color: var(--bad); font-weight: 800; white-space: nowrap; }
+.mlog tr.undone td { text-decoration: line-through; opacity: .75; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .badge-item, .gallery figure, .photos figure, .mat, .zone, .bpick, .tray button, .bplan { border-width: 1.5px; box-shadow: var(--sh-1); border-radius: 18px; }
 .badge-item { transition: transform .2s var(--ease-bounce); }
 .badge-item:not(.locked) svg { filter: drop-shadow(0 4px 6px rgba(28,37,64,.18)); }
@@ -1176,6 +1184,17 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <button role="tab" data-ptab="allg">Allgemein</button>
   </div>
   <div class="ppane" data-pane="rechen">
+  <div class="sheet" id="mSheet">
+    <h3>Sterne schenken</h3>
+    <p class="muted">Für besondere Leistungen außerhalb des Rechenhefts, z. B. ein Lob aus der Schule, Vorlesen oder Hilfe im Haushalt. Philian sieht beim nächsten Blick auf die Startseite, wofür es die Sterne gab. Geschenkte Sterne zählen auch fürs Sparziel.</p>
+    <div class="row mchips" id="mWhy" role="group" aria-label="Anlass"></div>
+    <div class="row"><label for="mText">Grund</label><input type="text" id="mText" maxlength="60" placeholder="z. B. Zimmer aufgeräumt" style="flex:1;min-width:180px"></div>
+    <div class="row" id="mAmt" role="group" aria-label="Anzahl Sterne"><span class="muted">Sterne:</span><button class="btn ghost small" data-mn="1">1</button><button class="btn ghost small" data-mn="5">5</button><button class="btn ghost small" data-mn="10">10</button><button class="btn ghost small" data-mn="20">20</button><label for="mN" class="sr">Andere Anzahl</label><input type="number" id="mN" min="1" max="200" step="1" value="5" style="width:90px" inputmode="numeric"></div>
+    <div class="row" id="mBtns"><button class="btn" id="mGive">5 ★ schenken</button><button class="btn ghost small" id="mTake">Abziehen (Korrektur)</button></div>
+    <div class="mconfirm" id="mConfirm" hidden><span id="mAsk"></span><span class="row"><button class="btn" id="mYes">Ja</button><button class="btn ghost" id="mNo">Abbrechen</button></span></div>
+    <p id="mMsg" class="muted" aria-live="polite"></p>
+    <div id="mLog"></div>
+  </div>
   <div id="parentBody" style="display:flex;flex-direction:column;gap:16px"></div>
   <div class="sheet">
     <h3>Belohnung</h3>
@@ -1270,6 +1289,7 @@ function ensure() {
   if (!S.mastered) S.mastered = {};
   if (!S.history) S.history = [];
   if (S.reward && S.reward.text && S.reward.ss == null) S.reward.ss = spentTotal(); // altes Sparziel: Ausgaben zählen ab jetzt
+  if (!Array.isArray(S.manual)) S.manual = [];
   wEnsure(); dEnsure(); pfEnsure(); ehKeep();
 }
 function stars() { var t = 0; for (var k in S.dev) t += (S.dev[k].e || 0) - (S.dev[k].s || 0); return Math.max(0, t); }
@@ -1298,6 +1318,7 @@ function mergeState(L, R) {
   dMerge(o, R); // Kleiderschrank: Gekauftes wird vereinigt, Angezogenes nach Zeitstempel
   pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
   ehMerge(o, R); // Rekorde: kürzeste Bestzeit, beste Woche, längste Serie
+  mMerge(o, R); // Geschenkte Sterne: Protokoll vereinigen (die Sterne selbst stecken in den Gerätezählern)
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
   all.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
@@ -1921,7 +1942,7 @@ function renderHome() {
   $('dressBadge').textContent = dNeu.length ? (dNeu.length === 1 ? '1 neues Teil!' : dNeu.length + ' neue Teile!') : dShop.length ? '✨ Neue Sachen im Laden!' : dSeasons().length ? dSeasons()[0][2] + ' Jetzt mit ' + dSeasons()[0][1] : 'Outfits für Olaf und Paul';
   $('playDress').classList.toggle('neu', dNeu.length + dShop.length > 0);
   $('homeMascot').className = 'mascot bob';
-  $('homeBubble').textContent = hello();
+  $('homeBubble').textContent = hello(); mGiftHome();
   var td = roundsToday(), sk = dayStreak(), dots = '';
   for (var di = 0; di < DAILY; di++) dots += '<i class="' + (di < td ? 'on' : '') + '">' + (di < td ? '★' : '') + '</i>';
   $('dayGoal').innerHTML = '<div class="dg-dots">' + dots + '</div><div><b>' + (td >= DAILY ? 'Tagesziel geschafft!' : 'Tagesziel: ' + DAILY + ' Runden') + '</b><span>' + (td >= DAILY ? (td >= PAUSE_AT ? 'Super fleißig! Jetzt ist Zeit für eine Pause.' : 'Du kannst weiterüben oder spielen.') : 'Heute ' + td + ' von ' + DAILY + ' · danach gibt es 2 Extra-Sterne') + (sk >= 2 ? ' · ' + sk + ' Tage in Folge geübt' : '') + '</span></div>';
@@ -3855,6 +3876,7 @@ function renderParents() {
     h += '</div>';
   });
   $('parentBody').innerHTML = h;
+  renderManual();
   renderWacheParent();
 }
 $('parentBody').addEventListener('change', function (e) { var k = e.target.getAttribute('data-lv'); if (k) { S.levels[k] = +e.target.value; S.mastered[k] = false; touch(k); save(); renderParents(); } });
@@ -3909,6 +3931,91 @@ $('rewSave').addEventListener('click', function () {
 $('rewDone').addEventListener('click', function () { var rw = rewardState(); if (rw && rw.have) spendStars(rw.have); S.reward = null; S.at.reward = Date.now(); save(); renderParents(); }); // gesparte Sterne werden beim Einlösen verbraucht
 $('bremseIn').addEventListener('change', function () { S.bremse = { n: parseInt($('bremseIn').value, 10) }; S.at.bremse = Date.now(); save(); renderParents(); });
 $('silbenIn').addEventListener('change', function () { S.silben = $('silbenIn').checked; S.at.silben = Date.now(); save(); });
+
+/* ---------- Sterne schenken (Elternbereich) ----------
+   Eltern vergeben Sterne für besondere Leistungen außerhalb des Hefts. Sync-sicher: Die Sterne laufen über die
+   Gerätezähler, die beim Abgleich nur wachsen (geschenkt → S.dev[DEV].e, abgezogen/zurückgenommen → S.dev[DEV].s).
+   So kann nichts doppelt kommen oder verloren gehen. S.manual ist nur das Protokoll {id, d, n, why, ref?}, beim
+   Abgleich vereinigt nach id. Zurücknehmen legt einen Minus-Eintrag mit ref auf den alten an (nichts wird verändert). */
+var M_WHY = ['Lob aus der Schule', 'Gut vorgelesen', 'Im Haushalt geholfen', 'Hausaufgaben toll gemacht', 'Mutig gewesen', 'Anderen geholfen'];
+var M = { why: '', ask: null };
+var M_SEEN = KEY + '-gift-seen';
+function mMerge(o, R) {
+  var byId = {}, all = [];
+  (Array.isArray(o.manual) ? o.manual : []).concat(Array.isArray(R.manual) ? R.manual : []).forEach(function (x) { if (x && x.id && !byId[x.id]) { byId[x.id] = 1; all.push(x); } });
+  all.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
+  o.manual = all.slice(-150);
+}
+function mUndone(id) { return S.manual.some(function (x) { return x.ref === id; }); }
+function mBook(n, why, ref) {
+  var e = { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d: new Date().toISOString(), n: n, why: why };
+  if (ref) e.ref = ref;
+  if (n > 0) addStars(n); else spendStars(-n);
+  S.manual.push(e); if (S.manual.length > 150) S.manual = S.manual.slice(-150);
+  save(); return e;
+}
+function mAmount() { var n = parseInt($('mN').value, 10); return n >= 1 ? Math.min(n, 200) : 0; }
+function mReason() { return ($('mText').value.trim() || M.why).slice(0, 60); }
+function renderManual() {
+  $('mWhy').innerHTML = M_WHY.map(function (w) { var on = w === M.why && !$('mText').value.trim(); return '<button class="btn ghost small' + (on ? ' on' : '') + '" data-mw="' + esc(w) + '" aria-pressed="' + on + '">' + esc(w) + '</button>'; }).join('');
+  var n = mAmount();
+  document.querySelectorAll('[data-mn]').forEach(function (b) { var on = +b.getAttribute('data-mn') === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $('mGive').textContent = n ? n + ' ★ schenken' : 'Sterne schenken'; $('mGive').disabled = !n;
+  $('mConfirm').hidden = !M.ask; $('mBtns').hidden = !!M.ask;
+  if (M.ask) $('mAsk').textContent = M.ask.text;
+  var list = S.manual.slice().reverse().filter(function (x) { return !x.ref; }).slice(0, 10), h = '';
+  if (list.length) {
+    h = '<p class="muted">Zuletzt (Konto jetzt: <b>' + stars() + ' ★</b>):</p><div class="table-wrap"><table class="mlog"><thead><tr><th>Wann</th><th>Sterne</th><th>Grund</th><th></th></tr></thead><tbody>';
+    list.forEach(function (x) {
+      var un = mUndone(x.id);
+      h += '<tr' + (un ? ' class="undone"' : '') + '><td>' + fmtDate(x.d) + '</td><td class="' + (x.n > 0 ? 'plus' : 'minus') + '">' + (x.n > 0 ? '+' : '−') + Math.abs(x.n) + ' ★</td><td>' + esc(x.why || '–') + (un ? ' <span class="muted">(zurückgenommen)</span>' : '') + '</td><td>' + (!un && x.n > 0 ? '<button class="btn ghost small" data-mundo="' + esc(x.id) + '">Zurücknehmen</button>' : '') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  } else h = '<p class="muted">Noch keine Sterne geschenkt. Konto jetzt: <b>' + stars() + ' ★</b>.</p>';
+  $('mLog').innerHTML = h;
+}
+function mMsg(t) { $('mMsg').textContent = t; }
+$('mWhy').addEventListener('click', function (e) { var b = e.target.closest('[data-mw]'); if (!b) return; var w = b.getAttribute('data-mw'); M.why = M.why === w ? '' : w; $('mText').value = ''; renderManual(); });
+$('mText').addEventListener('input', function () { if ($('mText').value.trim()) { M.why = ''; document.querySelectorAll('[data-mw]').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); } });
+$('mAmt').addEventListener('click', function (e) { var b = e.target.closest('[data-mn]'); if (b) { $('mN').value = b.getAttribute('data-mn'); renderManual(); } });
+$('mN').addEventListener('input', renderManual);
+$('mGive').addEventListener('click', function () {
+  var n = mAmount(), w = mReason(); if (!n) return;
+  M.ask = { n: n, why: w, text: S.name + ' ' + n + (n === 1 ? ' Stern' : ' Sterne') + ' schenken' + (w ? ' für „' + w + '“' : '') + '?' }; mMsg(''); renderManual();
+});
+$('mTake').addEventListener('click', function () {
+  var n = Math.min(mAmount(), stars()), w = mReason();
+  if (!n) { mMsg(stars() ? 'Bitte eine Anzahl eintragen.' : 'Das Konto ist schon bei 0 Sternen.'); return; }
+  M.ask = { n: -n, why: w || 'Korrektur', text: n + (n === 1 ? ' Stern' : ' Sterne') + ' abziehen' + (w ? ' („' + w + '“)' : '') + '? Das Konto sinkt auf ' + (stars() - n) + ' ★.' }; mMsg(''); renderManual();
+});
+$('mNo').addEventListener('click', function () { M.ask = null; renderManual(); });
+$('mYes').addEventListener('click', function () {
+  var a = M.ask; M.ask = null; if (!a) return; // einmal tippen = einmal buchen
+  if (a.n < 0) a.n = -Math.min(-a.n, stars());
+  if (a.n) { mBook(a.n, a.why || (a.n > 0 ? '' : 'Korrektur')); mMsg(a.n > 0 ? 'Geschenkt: +' + a.n + ' ★. ' + S.name + ' sieht es auf der Startseite.' : 'Abgezogen: ' + (-a.n) + ' ★.'); }
+  if (a.n > 0) { M.why = ''; $('mText').value = ''; }
+  renderManual(); $('starCount').textContent = stars();
+});
+$('mLog').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-mundo]'); if (!b) return;
+  var id = b.getAttribute('data-mundo'), x = S.manual.filter(function (y) { return y.id === id; })[0]; if (!x || mUndone(id)) return;
+  var n = Math.min(x.n, stars());
+  M.ask = null; mBook(-n, 'Zurückgenommen: ' + (x.why || '+' + x.n + ' ★'), id);
+  mMsg(n < x.n ? 'Zurückgenommen. Es waren nur noch ' + n + ' ★ auf dem Konto, mehr wurde nicht abgezogen.' : 'Zurückgenommen: −' + n + ' ★.');
+  renderManual();
+});
+/* Auf der Startseite einmal pro Gerät zeigen, wofür es Sterne gab (nur die letzten 7 Tage, Zurückgenommenes nicht) */
+function mGiftHome() {
+  var seen; try { seen = JSON.parse(lsGet(M_SEEN) || '[]'); } catch (e) { seen = []; } if (!Array.isArray(seen)) seen = [];
+  var lim = new Date(Date.now() - 7 * 864e5).toISOString();
+  var neu = S.manual.filter(function (x) { return x.n > 0 && !x.ref && x.d > lim && seen.indexOf(x.id) < 0 && !mUndone(x.id); });
+  if (!neu.length) return;
+  var n = neu.reduce(function (t, x) { return t + x.n; }, 0), why = neu.map(function (x) { return x.why; }).filter(Boolean);
+  $('homeBubble').textContent = 'Juhu, ' + S.name + '! Du hast ' + n + (n === 1 ? ' Stern' : ' Sterne') + ' geschenkt bekommen' + (why.length ? ': ' + why.join(', ') : '') + '. Das hast du super gemacht!';
+  $('homeMascot').innerHTML = owlSVG('happy');
+  lsSet(M_SEEN, JSON.stringify(seen.concat(neu.map(function (x) { return x.id; })).slice(-60)));
+  chime();
+}
 
 /* ---------- Hausaufgaben-Wache mit Polizeihund Paul ----------
    Phili fotografiert eine Aufgabe aus dem Papierheft. wache.php auf der Synology fragt Claude (API-Schlüssel nur dort).
@@ -5636,7 +5743,7 @@ function ehResult(correct, sec, prev, w0) {
   $('resBest').innerHTML = t.join('<br>'); $('resBest').hidden = !t.length;
 }
 
-var LISTS = { history: 1, wrong: 1, photos: 1, done: 1, cases: 1, fehler: 1, sessions: 1 };
+var LISTS = { history: 1, wrong: 1, photos: 1, done: 1, cases: 1, fehler: 1, sessions: 1, manual: 1 };
 function fixShapes(x, key) {
   if (!x || typeof x !== 'object') return x;
   var i, k;
