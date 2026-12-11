@@ -1270,7 +1270,7 @@ function ensure() {
   if (!S.mastered) S.mastered = {};
   if (!S.history) S.history = [];
   if (S.reward && S.reward.text && S.reward.ss == null) S.reward.ss = spentTotal(); // altes Sparziel: Ausgaben zählen ab jetzt
-  wEnsure(); dEnsure(); pfEnsure();
+  wEnsure(); dEnsure(); pfEnsure(); ehKeep();
 }
 function stars() { var t = 0; for (var k in S.dev) t += (S.dev[k].e || 0) - (S.dev[k].s || 0); return Math.max(0, t); }
 function addStars(n) { S.dev[DEV].e += n; }
@@ -1297,6 +1297,7 @@ function mergeState(L, R) {
   wMerge(o, R);
   dMerge(o, R); // Kleiderschrank: Gekauftes wird vereinigt, Angezogenes nach Zeitstempel
   pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
+  ehMerge(o, R); // Rekorde: kürzeste Bestzeit, beste Woche, längste Serie
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
   all.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
@@ -1667,7 +1668,9 @@ function ttsChunks(text) {
 }
 /* Tonhöhe: der Server spricht entsprechend langsamer, das Tablet spielt schneller ab, ohne die Tonhöhe zu halten. Das Tempo bleibt gleich. */
 function ttsPitch() { return Math.max(.85, Math.min(1.25, +VOICE.p || 1)); }
-function ttsURL(t) { return 'sprich.php?r=' + Math.round((VOICE.r || .9) / ttsPitch() * 100) / 100 + (VOICE.sv ? '&v=' + encodeURIComponent(VOICE.sv) : '') + '&t=' + encodeURIComponent(t); }
+// Stimme immer in die Adresse: sonst spielt der Browser nach einem Wechsel der Standardstimme (SPRICH_STIMME) noch lange die alte aus dem Zwischenspeicher
+function ttsVoice() { return VOICE.sv || (TTS.srv && TTS.srv.default) || ''; }
+function ttsURL(t) { return 'sprich.php?r=' + Math.round((VOICE.r || .9) / ttsPitch() * 100) / 100 + (ttsVoice() ? '&v=' + encodeURIComponent(ttsVoice()) : '') + '&t=' + encodeURIComponent(t); }
 /* Ein einziges Audio-Element für die ganze App. Beim ersten Tipp wird es mit Stille "freigeschaltet",
    damit Browser mit Autoplay-Sperre (z. B. Amazon Kids) später auch automatisch vorlesen dürfen. */
 var SILENCE = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
@@ -2192,6 +2195,7 @@ function finish() {
   S.history.push({ d: new Date().toISOString(), theme: Q.theme, level: Q.mix ? 'Mix' : Q.level, score: correct, help: helped || undefined, rep: Q.rep ? 1 : undefined, free: Q.free ? 1 : undefined, sec: sec > 0 && sec <= EH_MAXSEC ? sec : undefined, wrong: Q.wrong });
   var pfR = pfAdd(correct + helped);
   var today = roundsToday(), dayBonus = today === DAILY ? 2 : 0; if (dayBonus) { addStars(dayBonus); got += dayBonus; }
+  ehKeep(); // Rekorde sichern, bevor alte Runden aus dem Verlauf fallen
   if (S.history.length > 200) S.history = S.history.slice(-200);
   save();
   $('resTrophy').hidden = true; $('resScore').classList.remove('perfect');
@@ -5548,20 +5552,44 @@ function ehRounds() { return S.history.filter(function (h) { return h && h.level
 function ehWeek() {
   var ws = ehMon(Date.now()), lw = ehMon(ws - 864e5), wk = {}, now = 0, last = 0;
   ehRounds().forEach(function (h) { var k = ehMon(Date.parse(h.d)), v = (h.score || 0) + (h.help || 0); wk[k] = (wk[k] || 0) + v; if (k === ws) now += v; else if (k === lw) last += v; });
-  var best = 0; for (var k in wk) if (+k < ws && wk[k] > best) best = wk[k];
+  var best = ehEnsure().bw; for (var k in wk) if (+k < ws && wk[k] > best) best = wk[k];
   return { now: now, last: last, best: best, any: Object.keys(wk).length > 0 };
 }
-function ehLongest() {
+function ehLongest() { return Math.max(ehEnsure().ls, ehLongestRaw()); }
+function ehLongestRaw() {
   var days = {}; ehRounds().forEach(function (h) { var d = new Date(h.d); days[new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()] = 1; });
   var ts = Object.keys(days).map(Number).sort(function (a, b) { return a - b; }), best = 0, run = 0, prev = 0;
   ts.forEach(function (t) { run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; if (run > best) best = run; prev = t; });
   return best;
 }
 function ehBestTime(theme, level) {
-  var b = 0; ehRounds().forEach(function (h) { if (h.theme === theme && String(h.level) === String(level) && h.sec && h.score >= PASS && (!b || h.sec < b)) b = h.sec; });
+  var b = +ehEnsure().bt[theme + '|' + level] || 0; ehRounds().forEach(function (h) { if (h.theme === theme && String(h.level) === String(level) && h.sec && h.score >= PASS && (!b || h.sec < b)) b = h.sec; });
   return b;
 }
-function ehBestCount() { var k = {}; ehRounds().forEach(function (h) { if (h.sec && h.score >= PASS) k[h.theme + h.level] = 1; }); return Object.keys(k).length; }
+function ehBestCount() { var k = {}, x; for (x in ehEnsure().bt) k[x] = 1; ehRounds().forEach(function (h) { if (h.sec && h.score >= PASS) k[h.theme + '|' + h.level] = 1; }); return Object.keys(k).length; }
+/* Rekorde dauerhaft merken: S.history behält nur die letzten 200 Runden, ein Rekord darf aber nie kleiner werden oder verschwinden.
+   S.eh = { bt: { 'Thema|Stufe': Sekunden }, bw: beste abgeschlossene Woche, ls: längste Serie }; beim Abgleich gewinnt jeweils der bessere Wert. */
+function ehEnsure() {
+  var e = S.eh; if (!e || typeof e !== 'object' || Array.isArray(e)) e = S.eh = {};
+  if (!e.bt || typeof e.bt !== 'object' || Array.isArray(e.bt)) e.bt = {};
+  e.bw = +e.bw || 0; e.ls = +e.ls || 0;
+  return e;
+}
+function ehKeep() {
+  var e = ehEnsure(), ws = ehMon(Date.now()), wk = {}, m;
+  ehRounds().forEach(function (h) {
+    if (h.sec && h.score >= PASS) { var k = h.theme + '|' + h.level; if (!e.bt[k] || h.sec < e.bt[k]) e.bt[k] = h.sec; }
+    m = ehMon(Date.parse(h.d)); if (m < ws) wk[m] = (wk[m] || 0) + (h.score || 0) + (h.help || 0);
+  });
+  for (m in wk) if (wk[m] > e.bw) e.bw = wk[m];
+  e.ls = Math.max(e.ls, ehLongestRaw());
+}
+function ehMerge(o, R) {
+  var r = R.eh; if (!r || typeof r !== 'object') return;
+  var keep = S; S = o; var e = ehEnsure(); S = keep;
+  for (var k in (r.bt || {})) { var v = +r.bt[k] || 0; if (v > 0 && (!e.bt[k] || v < e.bt[k])) e.bt[k] = v; }
+  e.bw = Math.max(e.bw, +r.bw || 0); e.ls = Math.max(e.ls, +r.ls || 0);
+}
 function ehTime(s) { var m = Math.floor(s / 60), x = s % 60; return (m ? m + (m === 1 ? ' Minute' : ' Minuten') + (x ? ' ' : '') : '') + (x || !m ? x + (x === 1 ? ' Sekunde' : ' Sekunden') : ''); }
 function ehHome() {
   var w = ehWeek(), el = $('ehrgeiz');

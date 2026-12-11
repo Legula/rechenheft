@@ -198,7 +198,7 @@ $datei = $cache . '/' . $schluessel . '.wav';
 if (!is_file($datei)) {
     if (!is_dir($cache)) @mkdir($cache, 0775, true);
     @set_time_limit(60);
-    $tmp = $datei . '.' . getmypid() . '.tmp.wav';
+    $tmp = $cache . '/' . $schluessel . '.' . getmypid() . '.tmp';
     $befehl = escapeshellarg($bin) . ' --model ' . escapeshellarg($modell) . ' --length_scale ' . escapeshellarg((string)$laenge)
         . ($sprecher !== '' ? ' --speaker ' . escapeshellarg($sprecher) : '') . ' --output_file ' . escapeshellarg($tmp);
     $umgebung = ['LD_LIBRARY_PATH' => dirname($bin), 'PATH' => '/usr/local/bin:/usr/bin:/bin'];
@@ -214,7 +214,7 @@ if (!is_file($datei)) {
         @unlink($tmp);
         json_antwort(500, ['ok' => false, 'error' => 'Piper konnte den Satz nicht sprechen.', 'log' => mb_substr((string)$log, -300)]);
     }
-    @rename($tmp, $datei);
+    if (!@rename($tmp, $datei)) { @unlink($tmp); json_antwort(500, ['ok' => false, 'error' => 'Der Satz ließ sich nicht zwischenspeichern (Platz oder Rechte im Datenordner?).']); }
     // Zwischenspeicher klein halten: ab 3000 Sätzen die ältesten 500 löschen
     if (mt_rand(1, 50) === 1) {
         $alle = glob($cache . '/*.wav') ?: [];

@@ -43,7 +43,8 @@ if ($quelle !== 'aus' && ($alt > $intervall || $sofort) && is_dir($verzeichnis))
         if (@file_put_contents($tmp, $neu) !== false && @rename($tmp, $cache)) $ergebnis['changed'] = $vorher !== md5($neu);
         else $ergebnis = ['ok' => false, 'changed' => false, 'error' => 'Die neue Version ließ sich nicht speichern (Schreibrechte im Datenordner?).'];
     } else {
-        if (is_file($cache)) @touch($cache); // nicht bei jedem Aufruf erneut versuchen
+        // nicht bei jedem Aufruf erneut versuchen: Zeitstempel erneuern, beim allerersten Mal die mitgelieferte Version als Zwischenstand ablegen
+        if (is_file($cache)) @touch($cache); else @copy(__DIR__ . '/index.html', $cache);
         $ergebnis = ['ok' => false, 'changed' => false, 'error' => 'GitHub war nicht erreichbar' . ($fehler ? ' (' . $fehler . ')' : '') . '. Die bisherige Version läuft weiter.'];
     }
 }
