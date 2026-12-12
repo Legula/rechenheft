@@ -496,6 +496,33 @@ body.testing .wrap { padding-bottom: 90px; }
 .chopt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: 0 0 0 2px var(--accent) inset; }
 .chase-intro .rudi svg { width: 150px; height: auto; }
 .hud { display: flex; justify-content: space-between; font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+/* Fahrrad-Rallye */
+#playBike { background: linear-gradient(160deg, #eefaf8, #d2efea); border-color: #b5e0d8; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #3fa99a; }
+#playBike.locked { background: linear-gradient(160deg, #f4f6f9, #e3e7ee); border: 1.5px dashed #a9b3c2; box-shadow: var(--sh-1); }
+.bk-cv { height: min(66vh, 560px); background: #8fd3ff; }
+@media (orientation: portrait) { .bk-cv { height: min(54vh, 520px); } }
+.bk-duo { display: flex; gap: 8px; justify-content: center; align-items: flex-end; }
+.bk-duo svg { width: 110px; height: auto; }
+.bk-face svg { width: 54px; height: 54px; }
+.chopt.bk-tr canvas { width: 96px; height: 54px; }
+.chopt.bk-col { flex: 1 1 84px; }
+.chopt.bk-col canvas { width: 60px; height: 36px; }
+.chopt:disabled { opacity: .6; }
+.bk-cups { display: flex; gap: 4px; font-size: 1rem; }
+.bk-cups i { font-style: normal; filter: grayscale(1); opacity: .35; }
+.bk-cups i.on { filter: none; opacity: 1; }
+.bk-prog { position: relative; height: 14px; margin: 4px 8px 6px; border-radius: 999px; background: var(--line); }
+.bk-prog i { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid var(--card); }
+.bk-prog i.me { background: var(--accent); z-index: 1; }
+.bk-prog i.ru { background: #8a8a8a; }
+.bk-goals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 420px; }
+.bk-goals li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); text-align: left; }
+.bk-goals li b { font-size: 1.3rem; filter: grayscale(1); opacity: .45; }
+.bk-goals li.on { border-color: var(--accent); }
+.bk-goals li.on b { filter: none; opacity: 1; }
+.bk-goals li span { flex: 1; font-weight: 700; }
+.bk-goals li em { font-style: normal; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--star-soft, #fff3cf); color: var(--star-ink, #5a4300); }
+.bk-goals li em.ok { background: transparent; color: var(--accent); }
 
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
@@ -1063,6 +1090,12 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
       <p class="level" id="skyInfo">Bau eine Sternwarte, kauf Planeten und entdecke Sternbilder</p>
       <span class="badge" id="skyBadge"></span>
     </button>
+    <button class="topic play" id="playBike">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#8fd3ff"/><path d="M0 46Q16 34 32 42T64 38V64H0Z" fill="#6fb552"/><path d="M38 46L56 34V46Z" fill="#c08a55" stroke="#8a5a34" stroke-width="1.5"/><circle cx="14" cy="44" r="7" fill="none" stroke="#26282d" stroke-width="2.5"/><circle cx="32" cy="44" r="7" fill="none" stroke="#26282d" stroke-width="2.5"/><path d="M14 44h8l-3-11M22 44l8-11h-11M32 44l-2-11-1-4" fill="none" stroke="#d64541" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="16" r="5" fill="#fff"/><circle cx="50" cy="16" r="2" fill="#ffc61a"/></svg>
+      <h3>Fahrrad-Rallye</h3>
+      <p class="level" id="bikeInfo">8 ★ für 3 Fahrten</p>
+      <span class="badge" id="bikeBadge">Fahr gegen Rudi</span>
+    </button>
   </div>
   <h2>Kleiderschrank</h2>
   <button class="topic play dress-card" id="playDress"><span class="dress-mini" id="dressMini" aria-hidden="true"></span><div><h3>Olafs und Pauls Kleiderschrank</h3><p class="level">Outfits für Olaf und Paul, neue Farben fürs Heft</p><span class="badge" id="dressBadge"></span></div></button>
@@ -1204,6 +1237,33 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <div class="cats" id="skCats"></div>
   <p class="muted" id="skInfo"></p>
   <div class="mats" id="skItems"></div>
+</section>
+
+<!-- FAHRRAD-RALLYE -->
+<section id="v-bike" hidden>
+  <div class="row" style="justify-content:space-between"><button class="back" data-go="home">← Zurück</button><span class="badge">Fahrrad-Rallye</span></div>
+  <div class="sheet chase-intro" id="bkIntro">
+    <div class="bk-duo" id="bkIntroPic"></div>
+    <h2>Fahrrad-Rallye</h2>
+    <p>Fahr mit dem Rad über Hügel und Schanzen, sammle Blumen und versuch, schneller als Waschbär <b>Rudi</b> im Ziel zu sein!</p>
+    <p id="bkGoal"></p>
+    <div class="chopts" id="bkOpts"></div>
+    <p class="muted">Finger aufs Bild legen und halten: Du trittst in die Pedale. In der Luft einmal tippen: Salto! Ein geschaffter Salto und die gelben <b>Pfeile</b> geben Schwung. Hinfallen kann man nicht.</p>
+    <p id="bkTickets"></p>
+    <div class="row" style="justify-content:center"><button class="btn" id="bkGo">Losfahren!</button></div>
+  </div>
+  <div id="bkWrap" hidden>
+    <div class="hud"><span>🌼 <span id="bkFl">0</span>/<span id="bkFlN">0</span></span><span id="bkDist">Noch 0 m</span><span><span id="bkTime">0,0</span> s</span></div>
+    <div class="bk-prog" aria-hidden="true"><i class="ru" id="bkPr"></i><i class="me" id="bkPme"></i></div>
+    <canvas id="bkCanvas" class="chase-cv bk-cv"></canvas>
+  </div>
+  <div class="sheet chase-intro" id="bkEnd" hidden>
+    <div class="bk-duo" id="bkEndPic"></div>
+    <h2 id="bkEndTitle"></h2>
+    <ul class="bk-goals" id="bkEndCups"></ul>
+    <p id="bkEndText"></p>
+    <div class="row" style="justify-content:center"><button class="btn" id="bkAgain">Nochmal</button><button class="btn ghost" id="bkMenu">Andere Strecke</button><button class="btn ghost" data-go="home">Zur Startseite</button></div>
+  </div>
 </section>
 
 <!-- ABZEICHEN -->
@@ -1394,6 +1454,7 @@ function mergeState(L, R) {
   dMerge(o, R); // Kleiderschrank: Gekauftes wird vereinigt, Angezogenes nach Zeitstempel
   pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
   ehMerge(o, R); // Rekorde: kürzeste Bestzeit, beste Woche, längste Serie
+  bkMerge(o, R); // Fahrrad-Rallye: Bestzeit, Pokale, Blumen
   mMerge(o, R); // Geschenkte Sterne: Protokoll vereinigen (die Sterne selbst stecken in den Gerätezählern)
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
@@ -2003,7 +2064,7 @@ var THEMES = {
 };
 
 /* ---------- Navigation ---------- */
-var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall'];
+var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike'];
 function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); window.scrollTo(0, 0); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-go]'); if (t) { stopGame(); go(t.getAttribute('data-go')); } });
 
@@ -2045,6 +2106,7 @@ function renderHome() {
   $('skyBadge').textContent = shr ? 'Heute fliegt eine Sternschnuppe!' : 'Sternschnuppen-Serie: ' + (S.sky.shoot.streak || 0) + (S.sky.shoot.streak === 1 ? ' Tag' : ' Tage');
   $('skyInfo').textContent = skb < SKY_BUILD.length ? 'Bau eine Sternwarte auf dem Berg: ' + skb + ' von ' + SKY_BUILD.length + ' Teilen' : 'Kauf Planeten und entdecke Sternbilder: ' + skyCount(SKY_CON, S.sky.con) + ' von ' + SKY_CON.length;
   $('buildBadge').textContent = bp.idx ? bp.idx + (bp.idx === 1 ? ' Bauwerk fertig' : ' Bauwerke fertig') : 'Bau dein erstes Haus';
+  bkHome();
 }
 $('topicCards').addEventListener('click', function (e) { var b = e.target.closest('[data-topic]'); if (b) openLearn(b.getAttribute('data-topic')); });
 
@@ -2787,7 +2849,7 @@ function chEndRekord() {
   setTimeout(function () { checkBadges(); }, 400);
 }
 function chAgainBtn() { $('chAgain').hidden = stars() < COST; }
-function stopGame() { if (CH) { cancelAnimationFrame(CH.raf); CH = null; } }
+function stopGame() { if (CH) { cancelAnimationFrame(CH.raf); CH = null; } bkStop(); }
 
 /* ---------- Maskottchen: Eule Olaf ---------- */
 function owlSVG(mood, look, noBg) {
@@ -3900,6 +3962,513 @@ $('kGo').addEventListener('click', kStart);
   var at = ids.indexOf('stadtplaner') + 1 || BADGES.length;
   BADGES.splice.apply(BADGES, [at, 0].concat(add));
 })();
+
+/* ---------- Fahrrad-Rallye ---------- */
+/* Seitenansicht: Olaf oder Paul fährt Rad über Hügel und Schanzen, sammelt Blumen und fährt gegen Waschbär Rudi.
+   Finger aufs Bild = treten, in der Luft tippen = Salto (gibt Schwung). Niemand stürzt: ein halber Salto wackelt nur.
+   Pro Strecke drei Pokale: Ziel erreicht, schneller als Rudi, genug Blumen. 8 Sterne = 3 Fahrten (pro Gerät gemerkt).
+   Speicher: S.bike.tr = { strecke: { t: Bestzeit in Zehntelsekunden, c: Pokale (1 Ziel, 2 Rudi, 4 Blumen), f: meiste Blumen } }.
+   Abgleich (bkMerge): kürzeste Zeit, Pokale vereinigt, meiste Blumen. Nur Objekte, keine Listen.
+   Auswahl (Figur, Radfarbe, Strecke) und übrige Fahrten pro Gerät unter KEY-bike-opt / KEY-bike-left. */
+var BK = null, BK_SEG = 10, BK_M = 20, BK_G = 700, BK_A = 300, BK_DRAG = 0.9, BK_VMAX = 560, BK_RIDES = 3;
+var BK_SURF = { mud: { drag: 2.0, col: '#7a5534', name: 'Matsch' }, sand: { drag: 1.7, col: '#e8c873', name: 'Sand' }, ice: { drag: 0.25, ped: 0.7, col: '#bfe6ff', name: 'Eis' } };
+/* Strecken: f flach, h Hügel, v Senke, u hoch, d runter, r Schanze (Länge, Höhe), b Blumen (Anzahl), p Schwung-Pfeile, w Pfütze. 4. Wert = Untergrund. */
+var BK_TRACKS = [
+  { id: 'park', name: 'Stadtpark', info: 'sanfte Hügel', rudi: 1.15, seed: 11,
+    sky: ['#8fd3ff', '#e3f5ff'], far: '#a9d9a2', farK: 'hill', ground: '#6fb552', top: '#4f9a3a', deco: 'park',
+    ops: [['f', 260], ['b', 4], ['h', 420, 50], ['f', 120], ['b', 5], ['v', 400, 40], ['r', 170, 55], ['f', 380], ['p'], ['b', 4], ['h', 500, 70], ['w'], ['f', 200], ['b', 4], ['u', 300, 60], ['f', 160], ['r', 180, 60], ['f', 300], ['b', 5], ['d', 360, 80], ['h', 400, 50], ['f', 180], ['p'], ['r', 190, 65], ['f', 300], ['b', 4], ['h', 360, 40], ['f', 600]] },
+  { id: 'wald', name: 'Waldweg', info: 'Matsch und Pfützen', rudi: 1.06, seed: 23,
+    sky: ['#9fd8e8', '#ecf8ee'], far: '#5f9e6e', farK: 'pine', ground: '#4c8f3f', top: '#356f2c', deco: 'wald',
+    ops: [['f', 240], ['b', 4], ['h', 460, 70], ['f', 140, 0, 'mud'], ['p'], ['r', 180, 60], ['f', 320], ['b', 5], ['u', 360, 90], ['f', 200, 0, 'mud'], ['d', 400, 100], ['w'], ['f', 150], ['b', 4], ['v', 460, 60], ['r', 200, 70], ['f', 320], ['p'], ['h', 520, 90], ['b', 5], ['f', 220, 0, 'mud'], ['r', 190, 65], ['f', 280], ['b', 4], ['h', 420, 60], ['w'], ['f', 180], ['p'], ['r', 200, 75], ['f', 600]] },
+  { id: 'strand', name: 'Strand', info: 'Dünen und tiefer Sand', rudi: 1.04, seed: 37,
+    sky: ['#7fd0ff', '#fff3d6'], far: '#3fa7e0', farK: 'sea', ground: '#f2d58a', top: '#dcb85c', deco: 'strand',
+    ops: [['f', 240], ['b', 5], ['h', 480, 70], ['f', 200, 0, 'sand'], ['p'], ['r', 200, 70], ['f', 300], ['b', 4], ['h', 380, 80], ['v', 420, 50], ['w'], ['f', 160], ['p'], ['r', 210, 80], ['f', 300], ['b', 5], ['f', 220, 0, 'sand'], ['u', 340, 80], ['r', 190, 60], ['f', 260], ['d', 380, 100], ['b', 4], ['h', 500, 90], ['p'], ['r', 220, 85], ['f', 320], ['b', 4], ['f', 180, 0, 'sand'], ['h', 360, 50], ['f', 600]] },
+  { id: 'berg', name: 'Bergpass', info: 'steil und große Sprünge', rudi: 1.02, seed: 41,
+    sky: ['#8ab8ff', '#e6efff'], far: '#9aa7b8', farK: 'mount', ground: '#6aa84f', top: '#4d8a39', deco: 'berg',
+    ops: [['f', 240], ['b', 4], ['u', 420, 120], ['f', 120], ['p'], ['r', 220, 85], ['f', 260], ['b', 5], ['d', 500, 180], ['h', 420, 90], ['f', 140], ['p'], ['r', 230, 95], ['f', 320], ['b', 4], ['u', 380, 110], ['h', 360, 60], ['d', 460, 160], ['w'], ['f', 140], ['b', 5], ['p'], ['r', 240, 100], ['f', 320], ['v', 500, 90], ['b', 4], ['u', 300, 80], ['r', 220, 90], ['f', 300], ['d', 400, 120], ['f', 600]] },
+  { id: 'winter', name: 'Winterpiste', info: 'Eis und Sprungschanze', rudi: 1.0, seed: 53,
+    sky: ['#b9d6f2', '#f4f8ff'], far: '#d7e3f2', farK: 'snowhill', ground: '#f4f8fd', top: '#c6d9ee', deco: 'winter',
+    ops: [['f', 240], ['b', 4], ['h', 460, 80], ['f', 220, 0, 'ice'], ['p'], ['r', 220, 85], ['f', 300], ['b', 5], ['u', 400, 120], ['d', 520, 160, 'ice'], ['r', 240, 100], ['f', 320], ['b', 4], ['v', 460, 70], ['p'], ['h', 480, 90], ['f', 200, 0, 'ice'], ['b', 5], ['r', 230, 90], ['f', 300], ['u', 360, 100], ['h', 360, 60], ['d', 480, 140], ['p'], ['r', 260, 110], ['f', 320], ['b', 5], ['h', 400, 60], ['f', 600]] }
+];
+var BK_RIDERS = [{ id: 'o', name: 'Olaf' }, { id: 'p', name: 'Paul' }];
+var BK_COLS = [{ id: 'rot', name: 'Rot', c: '#d64541' }, { id: 'blau', name: 'Blau', c: '#2f6fd6' }, { id: 'gruen', name: 'Grün', c: '#2f9e5b' }, { id: 'lila', name: 'Lila', c: '#8b5cf6' }, { id: 'gelb', name: 'Gelb', c: '#f2b705' }];
+function bkEnsure() { if (!S.bike || typeof S.bike !== 'object') S.bike = {}; if (!S.bike.tr || typeof S.bike.tr !== 'object') S.bike.tr = {}; return S.bike; }
+function bkRec(id) { var r = bkEnsure().tr[id]; return r && typeof r === 'object' ? r : { t: 0, c: 0, f: 0 }; }
+function bkMerge(o, R) {
+  var a = (o.bike && o.bike.tr) || {}, b = (R && R.bike && R.bike.tr) || {}, out = {}, k;
+  for (k in a) out[k] = { t: a[k].t || 0, c: a[k].c || 0, f: a[k].f || 0 };
+  for (k in b) { var x = out[k] || { t: 0, c: 0, f: 0 }, y = b[k] || {}; out[k] = { t: x.t && y.t ? Math.min(x.t, y.t) : (x.t || y.t || 0), c: (x.c || 0) | (y.c || 0), f: Math.max(x.f || 0, y.f || 0) }; }
+  if (!o.bike || typeof o.bike !== 'object') o.bike = {};
+  o.bike.tr = out;
+}
+function bkCups(id) { var c = bkRec(id).c || 0, n = 0; if (c & 1) n++; if (c & 2) n++; if (c & 4) n++; return n; }
+function bkAllCups() { var n = 0; BK_TRACKS.forEach(function (T) { n += bkCups(T.id); }); return n; }
+function bkOpen(i) { return i === 0 || !!(bkRec(BK_TRACKS[i - 1].id).c & 1); }
+function bkOpt() {
+  var o = {}; try { o = JSON.parse(lsGet(KEY + '-bike-opt') || '{}') || {}; } catch (e) { o = {}; }
+  var ti = 0; BK_TRACKS.forEach(function (T, i) { if (T.id === o.track && bkOpen(i)) ti = i; });
+  return { rider: byId(BK_RIDERS, o.rider).id, col: byId(BK_COLS, o.col).id, track: BK_TRACKS[ti].id };
+}
+function bkSetOpt(k, v) { var o = bkOpt(); o[k] = v; lsSet(KEY + '-bike-opt', JSON.stringify(o)); }
+function bkLeft() { var n = parseInt(lsGet(KEY + '-bike-left') || '0', 10); return isNaN(n) || n < 0 ? 0 : Math.min(n, BK_RIDES); }
+function bkSetLeft(n) { lsSet(KEY + '-bike-left', String(Math.max(0, n))); }
+function bkTrack(id) { for (var i = 0; i < BK_TRACKS.length; i++) if (BK_TRACKS[i].id === id) return BK_TRACKS[i]; return BK_TRACKS[0]; }
+function bkRand(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+/* Strecke aufbauen: Höhen alle 10 Einheiten, Schanzen, Untergrund, Pfützen, Pfeile, Blumen, Deko. Wird pro Strecke einmal berechnet. */
+var BK_BUILT = {};
+function bkBuild(T) {
+  if (BK_BUILT[T.id]) return BK_BUILT[T.id];
+  var H = [], x = 0, y = 0, ramps = [], surf = [], pads = [], pud = [], fl = [], i;
+  function put(len, f) { var n = Math.round(len / BK_SEG); for (var j = 1; j <= n; j++) H.push(f(j / n)); x += n * BK_SEG; }
+  H.push(0);
+  T.ops.forEach(function (op) {
+    var t = op[0], len = op[1], a = op[2], y0 = y, x0 = x;
+    if (t === 'f') put(len, function () { return y0; });
+    else if (t === 'h') put(len, function (q) { return y0 + a * (1 - Math.cos(2 * Math.PI * q)) / 2; });
+    else if (t === 'v') put(len, function (q) { return y0 - a * (1 - Math.cos(2 * Math.PI * q)) / 2; });
+    else if (t === 'u') { put(len, function (q) { return y0 + a * (1 - Math.cos(Math.PI * q)) / 2; }); y = y0 + a; }
+    else if (t === 'd') { put(len, function (q) { return y0 - a * (1 - Math.cos(Math.PI * q)) / 2; }); y = y0 - a; }
+    else if (t === 'r') { put(len, function (q) { return y0 + a * q; }); H[H.length - 1] = y0 + a; ramps.push({ x0: x0, x1: x, y0: y0, y1: y0 + a }); H.push(y0); x += BK_SEG; }
+    else if (t === 'b') { for (i = 0; i < len; i++) fl.push({ x: x + 40 + i * 38, up: 26 }); }
+    else if (t === 'p') pads.push(x + 30);
+    else if (t === 'w') pud.push(x + 40);
+    if (op[3]) surf.push({ x0: x0, x1: x, k: op[3] });
+  });
+  var L = x, fin = L - 420, rnd_ = bkRand(T.seed);
+  function h(px) { var f = px / BK_SEG, j = Math.floor(f); if (j < 0) return H[0]; if (j >= H.length - 1) return H[H.length - 1]; return H[j] + (H[j + 1] - H[j]) * (f - j); }
+  fl.forEach(function (f) { f.y = h(f.x) + f.up; });
+  var deco = [];
+  for (var dx = 120; dx < L; dx += 90 + rnd_() * 170) {
+    var onRamp = ramps.some(function (r) { return dx > r.x0 - 30 && dx < r.x1 + 30; });
+    if (!onRamp) deco.push({ x: dx, k: Math.floor(rnd_() * 3), s: 0.8 + rnd_() * 0.5 });
+  }
+  var B = { T: T, H: H, L: L, fin: fin, ramps: ramps, surf: surf, pads: pads, pud: pud, fl: fl, deco: deco, h: h };
+  /* Probefahrt mit voller Kraft: Flugbahnen hinter den Schanzen bekommen Blumen, und daraus folgt Rudis Tempo */
+  var sim = bkBike(B, 60), path = [], dt = 1 / 120, tt = 0, airStart = -1;
+  while (sim.x < fin && tt < 120) {
+    bkStep(B, sim, dt, 1, true); tt += dt;
+    if (sim.air && airStart < 0) { airStart = path.length; }
+    if (sim.air) path.push([sim.x, sim.y]);
+    if (!sim.air && airStart >= 0) {
+      var seg = path.slice(airStart), n = seg.length;
+      if (n > 24) [0.3, 0.5, 0.7].forEach(function (q) { var p = seg[Math.floor(n * q)]; fl.push({ x: p[0], y: p[1] + 12, air: true }); });
+      airStart = -1;
+    }
+  }
+  B.tFull = tt;
+  fl.sort(function (p, q) { return p.x - q.x; });
+  /* Rudi fährt ohne Pfeile und ohne Salto. Kraft so wählen, dass er etwa tFull × rudi braucht. */
+  var lo = 0.3, hi = 1.2, want = tt * T.rudi;
+  for (var it = 0; it < 14; it++) {
+    var mid = (lo + hi) / 2, r = bkBike(B, 60), t2 = 0;
+    while (r.x < fin && t2 < 200) { bkStep(B, r, dt, mid, false); t2 += dt; }
+    if (t2 > want) lo = mid; else hi = mid;
+  }
+  B.rudiP = (lo + hi) / 2;
+  var r2 = bkBike(B, 60), t3 = 0; while (r2.x < fin && t3 < 200) { bkStep(B, r2, dt, B.rudiP, false); t3 += dt; }
+  B.tRudi = t3;
+  BK_BUILT[T.id] = B;
+  return B;
+}
+function bkBike(B, x) { return { x: x, y: B.h(x), vx: 0, vy: 0, air: false, ang: 0, flip: 0, flipOn: false, queue: false, wob: 0, pad: 0, turbo: 0, pud: {}, spin: 0 }; }
+function bkSurf(B, x) { for (var i = 0; i < B.surf.length; i++) { var s = B.surf[i]; if (x >= s.x0 && x <= s.x1) return BK_SURF[s.k]; } return null; }
+/* Ein Physik-Schritt. pedal: 0..1 (Kraft), pads: Schwung-Pfeile nutzen (nur die Spielfigur und die Probefahrt). */
+function bkStep(B, b, dt, pedal, pads) {
+  var h = B.h, ev = null;
+  if (!b.air) {
+    var s = (h(b.x + 6) - h(b.x - 6)) / 12, sf = bkSurf(B, b.x), drag = sf ? sf.drag : BK_DRAG, ped = sf && sf.ped ? sf.ped : 1;
+    var acc = BK_A * pedal * ped - BK_G * s / Math.sqrt(1 + s * s) - drag * b.vx;
+    if (b.turbo > 0) acc += 120;
+    b.vx = Math.max(0, Math.min(BK_VMAX, b.vx + acc * dt));
+    var c = (h(b.x + 8) - 2 * h(b.x) + h(b.x - 8)) / 64;
+    b.vy = s * b.vx;
+    var nx = b.x + b.vx * dt, ny = b.y + b.vy * dt, gy = h(nx);
+    if (ny - gy > 2 || (-c * b.vx * b.vx > BK_G * 1.15 && b.vx > 150)) { b.air = true; b.x = nx; b.y = Math.max(ny, gy); ev = 'up'; }
+    else { b.x = nx; b.y = gy; }
+  } else {
+    b.vy -= BK_G * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+    var g2 = h(b.x);
+    if (b.y <= g2) {
+      var s2 = (h(b.x + 6) - h(b.x - 6)) / 12, vt = (b.vx + b.vy * s2) / Math.sqrt(1 + s2 * s2);
+      b.vx = Math.max(0, vt / Math.sqrt(1 + s2 * s2)); b.y = g2; b.air = false; b.vy = s2 * b.vx; ev = 'land';
+    }
+  }
+  if (pads) for (var i = 0; i < B.pads.length; i++) { var px = B.pads[i]; if (!b.air && b.x > px - 20 && b.x < px + 30 && b.pad !== px) { b.pad = px; b.vx = Math.min(BK_VMAX, b.vx + 150); ev = 'pad'; } }
+  for (var j = 0; j < B.pud.length; j++) { var wx = B.pud[j]; if (!b.air && Math.abs(b.x - wx) < 22 && !b.pud[wx]) { b.pud[wx] = 1; b.vx *= 0.85; ev = 'splash'; } }
+  if (b.turbo > 0) b.turbo -= dt;
+  b.spin += b.vx * dt / 9;
+  return ev;
+}
+
+/* ---------- Zeichnen ---------- */
+function bkDrawBike(g, col, spin, s) {
+  // Rad in lokalen Koordinaten: Boden bei y=0, Mitte zwischen den Rädern bei x=0, Größe s (1 = 60 Einheiten lang)
+  g.save(); g.scale(s, s);
+  [-18, 18].forEach(function (wx) {
+    g.lineWidth = 3.2; g.strokeStyle = '#26282d'; g.beginPath(); g.arc(wx, -11, 10, 0, 7); g.stroke();
+    g.lineWidth = 1; g.strokeStyle = '#9aa1ab'; g.beginPath();
+    for (var k = 0; k < 3; k++) { var a = spin + k * Math.PI / 3; g.moveTo(wx + Math.cos(a) * 9, -11 + Math.sin(a) * 9); g.lineTo(wx - Math.cos(a) * 9, -11 - Math.sin(a) * 9); }
+    g.stroke(); g.fillStyle = '#9aa1ab'; g.beginPath(); g.arc(wx, -11, 2, 0, 7); g.fill();
+  });
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = 3.6;
+  g.beginPath(); g.moveTo(-18, -11); g.lineTo(-4, -11); g.lineTo(-9, -27); g.moveTo(-4, -11); g.lineTo(11, -26); g.lineTo(-8, -25); g.lineTo(-18, -11); g.moveTo(18, -11); g.lineTo(11, -26); g.lineTo(9, -32); g.stroke();
+  g.strokeStyle = '#26282d'; g.lineWidth = 3; g.beginPath(); g.moveTo(6, -33); g.lineTo(13, -33); g.stroke();
+  g.fillStyle = '#26282d'; g.beginPath(); g.ellipse(-10, -28.5, 6, 2.2, 0, 0, 7); g.fill();
+  g.fillStyle = '#c7ccd4'; g.beginPath(); g.arc(-4, -11, 3, 0, 7); g.fill();
+  g.restore();
+}
+function bkFlower(g, x, y, r, t) {
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 2 + x) * 0.15);
+  g.fillStyle = '#ffffff'; for (var k = 0; k < 6; k++) { var a = k * Math.PI / 3; g.beginPath(); g.ellipse(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.48, r * 0.3, a, 0, 7); g.fill(); }
+  g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1; g.stroke();
+  g.fillStyle = '#ffc61a'; g.beginPath(); g.arc(0, 0, r * 0.38, 0, 7); g.fill(); g.strokeStyle = '#c98a00'; g.stroke();
+  g.restore();
+}
+function bkFar(g, B, camX, camTop, w, hh, k) {
+  var T = B.T, sky = g.bkSky && g.bkSkyK === T.id + hh ? g.bkSky : null;
+  if (!sky) { sky = g.createLinearGradient(0, 0, 0, hh); sky.addColorStop(0, T.sky[0]); sky.addColorStop(1, T.sky[1]); g.bkSky = sky; g.bkSkyK = T.id + hh; }
+  g.fillStyle = sky; g.fillRect(0, 0, w, hh);
+  if (T.id !== 'winter') { g.fillStyle = 'rgba(255,248,200,.9)'; g.beginPath(); g.arc(w * 0.82, hh * 0.14, 22, 0, 7); g.fill(); }
+  // Wolken
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  for (var ci = 0; ci < 4; ci++) { var cx = ((ci * 260 - camX * 0.08) % (w + 260) + w + 260) % (w + 260) - 130, cy = hh * (0.1 + 0.07 * (ci % 2)); g.beginPath(); g.arc(cx, cy, 16, 0, 7); g.arc(cx + 18, cy - 7, 20, 0, 7); g.arc(cx + 38, cy, 15, 0, 7); g.fill(); }
+  var base = hh * 0.62 + Math.max(-60, Math.min(60, (camTop - B.h(camX)) * 0.0)), px = camX * 0.25 * k, x;
+  g.fillStyle = T.far; g.beginPath(); g.moveTo(0, hh);
+  if (T.farK === 'sea') { g.lineTo(0, base); g.lineTo(w, base); }
+  else for (x = -10; x <= w + 20; x += 14) {
+    var u = (x + px) / 70, yy;
+    if (T.farK === 'mount') yy = base - 80 - 60 * Math.abs(Math.sin(u * 0.55)) - 25 * Math.abs(Math.sin(u * 1.3));
+    else if (T.farK === 'pine') yy = base - 40 - 14 * Math.sin(u * 0.7) - (Math.floor(x / 14) % 3 === 0 ? 26 : 0);
+    else yy = base - 40 - 26 * Math.sin(u * 0.6) - 12 * Math.sin(u * 1.7);
+    g.lineTo(x, yy);
+  }
+  g.lineTo(w + 20, hh); g.closePath(); g.fill();
+  if (T.farK === 'mount') { g.fillStyle = '#ffffff'; for (x = -10; x <= w + 20; x += 14) { var u2 = (x + px) / 70, y2 = base - 80 - 60 * Math.abs(Math.sin(u2 * 0.55)) - 25 * Math.abs(Math.sin(u2 * 1.3)); if (y2 < base - 150) { g.beginPath(); g.arc(x, y2 + 4, 6, 0, 7); g.fill(); } } }
+  if (T.farK === 'sea') { g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 2; for (x = 0; x < w; x += 46) { var sx = (x - (camX * 0.25 * k) % 46); g.beginPath(); g.moveTo(sx, base + 14); g.quadraticCurveTo(sx + 8, base + 9, sx + 16, base + 14); g.stroke(); } }
+}
+function bkDeco(g, B, d, sx, sy, k) {
+  var T = B.T, s = d.s * k;
+  g.save(); g.translate(sx, sy); g.scale(s, s);
+  if (T.deco === 'park' || T.deco === 'berg') {
+    if (d.k === 0) { g.fillStyle = '#7a4d30'; g.fillRect(-4, -40, 8, 40); g.fillStyle = '#3f9443'; g.beginPath(); g.arc(0, -52, 22, 0, 7); g.arc(-14, -40, 14, 0, 7); g.arc(14, -40, 14, 0, 7); g.fill(); }
+    else if (d.k === 1) { g.fillStyle = '#58a64a'; g.beginPath(); g.arc(-8, -8, 11, 0, 7); g.arc(8, -9, 12, 0, 7); g.fill(); g.fillStyle = '#e4566a'; g.beginPath(); g.arc(-4, -14, 2.5, 0, 7); g.arc(9, -12, 2.5, 0, 7); g.fill(); }
+    else if (T.deco === 'berg') { g.fillStyle = '#8b8f96'; g.beginPath(); g.moveTo(-18, 0); g.lineTo(-10, -18); g.lineTo(6, -22); g.lineTo(18, 0); g.fill(); }
+    else { g.fillStyle = '#6b4329'; g.fillRect(-16, -14, 3, 14); g.fillRect(13, -14, 3, 14); g.fillStyle = '#a8744b'; g.fillRect(-18, -18, 36, 5); g.fillRect(-18, -11, 36, 3); }
+  } else if (T.deco === 'wald') {
+    if (d.k === 2) { g.fillStyle = '#7a4d30'; g.fillRect(-3, -20, 6, 20); g.fillStyle = '#c4302b'; g.beginPath(); g.arc(0, -20, 10, Math.PI, 0); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(-4, -24, 1.8, 0, 7); g.arc(4, -23, 1.8, 0, 7); g.fill(); }
+    else { g.fillStyle = '#6b4329'; g.fillRect(-4, -16, 8, 16); g.fillStyle = d.k ? '#2f6f3a' : '#3b8044'; g.beginPath(); g.moveTo(-22, -14); g.lineTo(0, -70); g.lineTo(22, -14); g.fill(); }
+  } else if (T.deco === 'strand') {
+    if (d.k === 0) { g.strokeStyle = '#8a5a34'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(4, -30, -2, -60); g.stroke(); g.fillStyle = '#2f9e5b'; for (var p = 0; p < 5; p++) { g.save(); g.translate(-2, -60); g.rotate(-1.4 + p * 0.7); g.beginPath(); g.ellipse(14, 0, 16, 4.5, 0, 0, 7); g.fill(); g.restore(); } }
+    else if (d.k === 1) { g.fillStyle = '#f08a24'; g.beginPath(); g.moveTo(0, -36); g.lineTo(-20, -24); g.lineTo(20, -24); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, -36); g.lineTo(-7, -24); g.lineTo(7, -24); g.fill(); g.fillStyle = '#6b6f76'; g.fillRect(-1, -24, 2, 24); }
+    else { g.fillStyle = '#e07a5f'; g.beginPath(); g.arc(0, -5, 5, 0, 7); g.fill(); g.fillStyle = '#d97a4a'; g.beginPath(); g.ellipse(8, -3, 6, 3, 0, 0, 7); g.fill(); }
+  } else {
+    if (d.k === 0) { g.fillStyle = '#ffffff'; g.strokeStyle = '#b8c8dc'; g.lineWidth = 1.5; g.beginPath(); g.arc(0, -10, 10, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(0, -25, 7, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#f08a24'; g.beginPath(); g.moveTo(1, -25); g.lineTo(9, -24); g.lineTo(1, -23); g.fill(); g.fillStyle = '#222'; g.beginPath(); g.arc(-2, -27, 1.2, 0, 7); g.arc(3, -27, 1.2, 0, 7); g.fill(); }
+    else { g.fillStyle = '#6b4329'; g.fillRect(-3, -14, 6, 14); g.fillStyle = '#2f6f3a'; g.beginPath(); g.moveTo(-20, -12); g.lineTo(0, -62); g.lineTo(20, -12); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-9, -40); g.lineTo(0, -62); g.lineTo(9, -40); g.quadraticCurveTo(0, -36, -9, -40); g.fill(); }
+  }
+  g.restore();
+}
+/* Szene zeichnen: camX = Weltposition am linken Rand, camTop = Welthöhe am oberen Rand, k = Pixel pro Einheit */
+function bkScene(g, B, camX, camTop, w, hh, k, t) {
+  var T = B.T, viewW = w / k, x0 = camX - 40, x1 = camX + viewW + 40, x, i;
+  function SX(wx) { return (wx - camX) * k; }
+  function SY(wy) { return (camTop - wy) * k; }
+  bkFar(g, B, camX, camTop, w, hh, k);
+  // Deko hinter der Strecke
+  B.deco.forEach(function (d) { if (d.x > x0 - 60 && d.x < x1 + 60) bkDeco(g, B, d, SX(d.x), SY(B.h(d.x)) + 3 * k, k); });
+  // Boden
+  g.fillStyle = T.ground; g.beginPath(); g.moveTo(SX(x0), hh + 4);
+  for (x = Math.floor(x0 / 8) * 8; x <= x1; x += 8) g.lineTo(SX(x), SY(B.h(x)));
+  g.lineTo(SX(x1), hh + 4); g.closePath(); g.fill();
+  // Oberkante
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  function edge(a, b, col, lw) { g.strokeStyle = col; g.lineWidth = lw * k; g.beginPath(); for (var xx = Math.floor(a / 8) * 8; xx <= b; xx += 8) { var px = SX(xx), py = SY(B.h(xx)) + lw * k / 2; if (xx === Math.floor(a / 8) * 8) g.moveTo(px, py); else g.lineTo(px, py); } g.stroke(); }
+  edge(x0, x1, T.top, 7);
+  B.surf.forEach(function (s) { if (s.x1 > x0 && s.x0 < x1) edge(Math.max(x0, s.x0), Math.min(x1, s.x1), BK_SURF[s.k].col, 9); });
+  // Schanzen aus Holz
+  B.ramps.forEach(function (r) {
+    if (r.x1 < x0 || r.x0 > x1) return;
+    g.fillStyle = '#c08a55'; g.beginPath(); g.moveTo(SX(r.x0), SY(r.y0) + 4 * k); g.lineTo(SX(r.x1), SY(r.y1)); g.lineTo(SX(r.x1 + BK_SEG) + 2 * k, SY(r.y0) + 4 * k); g.closePath(); g.fill();
+    g.strokeStyle = '#8a5a34'; g.lineWidth = 2.5 * k; g.beginPath(); g.moveTo(SX(r.x0), SY(r.y0)); g.lineTo(SX(r.x1), SY(r.y1)); g.lineTo(SX(r.x1 + BK_SEG), SY(r.y0)); g.stroke();
+    g.lineWidth = 1.5 * k; for (var q = 0.25; q < 1; q += 0.25) { var xx = r.x0 + (r.x1 - r.x0) * q; g.beginPath(); g.moveTo(SX(xx), SY(r.y0 + (r.y1 - r.y0) * q)); g.lineTo(SX(xx), SY(r.y0)); g.stroke(); }
+    g.fillStyle = '#f2b705'; g.beginPath(); g.moveTo(SX(r.x1) - 2 * k, SY(r.y1) - 2 * k); g.lineTo(SX(r.x1) - 2 * k, SY(r.y1) - 18 * k); g.lineTo(SX(r.x1) + 10 * k, SY(r.y1) - 13 * k); g.lineTo(SX(r.x1) - 2 * k, SY(r.y1) - 8 * k); g.fill();
+  });
+  // Pfützen
+  B.pud.forEach(function (wx) { if (wx < x0 || wx > x1) return; g.fillStyle = T.id === 'winter' ? '#9fd8ff' : '#4a8fd6'; g.beginPath(); g.ellipse(SX(wx), SY(B.h(wx)) + 2 * k, 24 * k, 5 * k, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(SX(wx) - 8 * k, SY(B.h(wx)) + 1 * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); });
+  // Schwung-Pfeile
+  B.pads.forEach(function (px) {
+    if (px < x0 || px > x1) return;
+    var gy = SY(B.h(px)), pulse = 0.6 + 0.4 * Math.sin(t * 8);
+    g.fillStyle = '#ffd23f'; g.strokeStyle = '#a8740f'; g.lineWidth = 1.5 * k;
+    for (var a = 0; a < 3; a++) { var bx = SX(px - 14 + a * 14); g.globalAlpha = a === Math.floor(t * 6) % 3 ? 1 : pulse * 0.7; g.beginPath(); g.moveTo(bx, gy - 3 * k); g.lineTo(bx + 9 * k, gy - 9 * k); g.lineTo(bx, gy - 15 * k); g.lineTo(bx + 4 * k, gy - 9 * k); g.closePath(); g.fill(); g.stroke(); }
+    g.globalAlpha = 1;
+  });
+  // Meterschilder alle 50 m
+  for (var m = 50; m * BK_M < B.fin; m += 50) {
+    var mx = m * BK_M; if (mx < x0 || mx > x1) continue;
+    var my = SY(B.h(mx));
+    g.fillStyle = '#6b4329'; g.fillRect(SX(mx) - 1.5 * k, my - 30 * k, 3 * k, 30 * k);
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#1f2a44'; g.lineWidth = 1.5 * k; roundRect(g, SX(mx) - 17 * k, my - 44 * k, 34 * k, 16 * k, 4 * k); g.fill(); g.stroke();
+    g.fillStyle = '#1f2a44'; g.font = '800 ' + Math.round(10 * k) + 'px "Baloo 2", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m + ' m', SX(mx), my - 35.5 * k);
+  }
+  // Start und Ziel
+  [[60, 'START'], [B.fin, 'ZIEL']].forEach(function (z) {
+    var zx = z[0]; if (zx < x0 - 60 || zx > x1 + 60) return;
+    var zy = SY(B.h(zx)), top = zy - 92 * k;
+    g.fillStyle = '#6b6f76'; g.fillRect(SX(zx) - 32 * k, top, 4 * k, 92 * k); g.fillRect(SX(zx) + 28 * k, top, 4 * k, 92 * k);
+    var cw = 6 * k; for (var cx = 0; cx < 10; cx++) for (var cy = 0; cy < 3; cy++) { g.fillStyle = (cx + cy) % 2 ? '#1f2a44' : '#ffffff'; g.fillRect(SX(zx) - 30 * k + cx * cw, top + cy * cw, cw, cw); }
+    g.fillStyle = '#ffffff'; roundRect(g, SX(zx) - 26 * k, top + 20 * k, 52 * k, 16 * k, 4 * k); g.fill();
+    g.fillStyle = '#1f2a44'; g.font = '800 ' + Math.round(11 * k) + 'px "Baloo 2", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(z[1], SX(zx), top + 28.5 * k);
+  });
+}
+function bkImg(svg) {
+  var im = new Image(), m = /viewBox="([^"]+)"/.exec(svg), vb = m ? m[1].split(/[\s,]+/).map(Number) : [0, 0, 120, 130];
+  svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  im.ar = vb[2] / vb[3]; im.top = vb[1]; im.vh = vb[3];
+  return im;
+}
+function bkFig(g, im, s) {
+  // Figur sitzt auf dem Sattel: Mitte bei (-6, -27), Höhe 46 (ohne Hut), Hut wächst nach oben
+  if (!im || !im.complete || !im.naturalWidth) return;
+  var hBase = 44 * s, scale = hBase / 130, hh = im.vh * scale, ww = hh * im.ar, top = -27 * s - 40 * s + im.top * scale;
+  g.drawImage(im, -4 * s - ww / 2, top, ww, hh);
+}
+function bkRider(g, b, im, col, k, sx, sy) {
+  g.save(); g.translate(sx, sy); g.rotate(-(b.ang + b.flip) + (b.wob > 0 ? Math.sin(b.wob * 40) * 0.12 : 0));
+  var s = 1.25 * k;
+  bkDrawBike(g, col, b.spin, s);
+  bkFig(g, im, s);
+  g.restore();
+}
+
+/* ---------- Ablauf ---------- */
+function openBike() { bkRenderIntro(); $('bkIntro').hidden = false; $('bkWrap').hidden = true; $('bkEnd').hidden = true; go('bike'); }
+function bkHome() {
+  var left = bkLeft(), can = left > 0 || stars() >= COST, cups = bkAllCups();
+  $('playBike').disabled = !can; $('playBike').classList.toggle('locked', !can);
+  $('bikeInfo').textContent = left ? 'Noch ' + left + (left === 1 ? ' Fahrt' : ' Fahrten') + ' übrig' : can ? COST + ' ★ für ' + BK_RIDES + ' Fahrten' : '🔒 Noch ' + (COST - stars()) + ' ★ sammeln';
+  $('bikeBadge').textContent = cups ? cups + ' von ' + BK_TRACKS.length * 3 + ' Pokalen' : 'Fahr gegen Rudi';
+}
+function bkRenderIntro() {
+  var o = bkOpt(), left = bkLeft(), T = bkTrack(o.track), R = bkRec(T.id);
+  $('bkIntroPic').innerHTML = (o.rider === 'p' ? paulSVG('happy', null, true) : owlSVG('happy', null, true)) + rudiSVG('cheeky');
+  var h = '<div><h4>Welche Strecke?</h4><div class="chrow" role="group" aria-label="Strecke">';
+  BK_TRACKS.forEach(function (Tr, i) {
+    var open = bkOpen(i), n = bkCups(Tr.id);
+    h += '<button class="chopt bk-tr" data-bk="track" data-v="' + Tr.id + '" aria-pressed="' + (Tr.id === o.track) + '"' + (open ? '' : ' disabled') + '><canvas data-bkpic="' + Tr.id + '" width="192" height="108"></canvas><span>' + (open ? '' : '🔒 ') + Tr.name + '</span><small>' + (open ? Tr.info : 'erst ' + BK_TRACKS[i - 1].name + ' schaffen') + '</small><span class="bk-cups" aria-label="' + n + ' von 3 Pokalen">' + bkCupIcons(bkRec(Tr.id).c || 0) + '</span></button>';
+  });
+  h += '</div></div><div><h4>Wer fährt?</h4><div class="chrow" role="group" aria-label="Wer fährt">';
+  BK_RIDERS.forEach(function (r) { h += '<button class="chopt" data-bk="rider" data-v="' + r.id + '" aria-pressed="' + (o.rider === r.id) + '"><span class="bk-face">' + (r.id === 'p' ? paulSVG('happy', null, true) : owlSVG('happy', null, true)) + '</span><span>' + r.name + '</span></button>'; });
+  h += '</div></div><div><h4>Welches Rad?</h4><div class="chrow" role="group" aria-label="Radfarbe">';
+  BK_COLS.forEach(function (c) { h += '<button class="chopt bk-col" data-bk="col" data-v="' + c.id + '" aria-pressed="' + (o.col === c.id) + '"><canvas data-bkcol="' + c.c + '" width="120" height="72"></canvas><span>' + c.name + '</span></button>'; });
+  h += '</div></div>';
+  $('bkOpts').innerHTML = h;
+  Array.prototype.forEach.call($('bkOpts').querySelectorAll('canvas[data-bkpic]'), function (cv) {
+    var g = cv.getContext('2d'), B = bkBuild(bkTrack(cv.getAttribute('data-bkpic'))); g.setTransform(2, 0, 0, 2, 0, 0);
+    var k = 0.3, cx = (B.ramps[1] || B.ramps[0]).x1 - 200; bkScene(g, B, cx, B.h(cx + 200) + 54 / k * 0.62, 96, 54, k, 0);
+    var tb = bkBike(B, cx + 120); g.save(); g.translate((tb.x - cx) * k, (B.h(cx + 200) + 54 / k * 0.62 - tb.y) * k); g.rotate(-Math.atan2(B.h(tb.x + 15) - B.h(tb.x - 15), 30)); bkDrawBike(g, '#d64541', 0, k * 1.25); g.restore();
+  });
+  Array.prototype.forEach.call($('bkOpts').querySelectorAll('canvas[data-bkcol]'), function (cv) {
+    var g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.translate(30, 32); bkDrawBike(g, cv.getAttribute('data-bkcol'), 0.3, 0.75);
+  });
+  var best = R.t ? (R.t / 10).toFixed(1).replace('.', ',') + ' s' : null, B0 = bkBuild(T);
+  $('bkGoal').innerHTML = '<b>' + T.name + ':</b> ' + bkCupGoals(T, B0).map(function (x, i) { return ((R.c || 0) & (1 << i) ? '✓ ' : '') + x; }).join(' · ') + (best ? '<br>Deine Bestzeit: <b>' + best + '</b>' : '');
+  $('bkTickets').innerHTML = left ? 'Du hast noch <b>' + left + (left === 1 ? ' Fahrt' : ' Fahrten') + '</b>.' : 'Für <b>' + COST + ' Sterne</b> bekommst du <b>' + BK_RIDES + ' Fahrten</b>. Du hast ' + stars() + ' Sterne.';
+  $('bkGo').disabled = !left && stars() < COST;
+  $('bkGo').textContent = left ? 'Losfahren!' : BK_RIDES + ' Fahrten für ' + COST + ' ★';
+}
+function bkFlGoal(B) { return Math.max(1, Math.ceil(B.fl.length * 0.8)); }
+function bkCupGoals(T, B) { return ['ins Ziel fahren', 'schneller als Rudi', bkFlGoal(B) + ' von ' + B.fl.length + ' Blumen']; }
+function bkCupIcons(c) { return ['🏁', '🦝', '🌼'].map(function (e, i) { return '<i class="' + (c & (1 << i) ? 'on' : '') + '">' + e + '</i>'; }).join(''); }
+$('bkOpts').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-bk]') : null; if (!b || b.disabled) return;
+  bkSetOpt(b.getAttribute('data-bk'), b.getAttribute('data-v')); bkRenderIntro();
+});
+$('bkGo').addEventListener('click', function () {
+  var left = bkLeft();
+  if (!left) { if (stars() < COST) return; spendStars(COST); save(); left = BK_RIDES; }
+  bkSetLeft(left - 1); bkStart();
+});
+$('bkAgain').addEventListener('click', function () {
+  var left = bkLeft();
+  if (!left) { if (stars() < COST) { go('home'); return; } spendStars(COST); save(); left = BK_RIDES; }
+  bkSetLeft(left - 1); bkStart();
+});
+$('bkMenu').addEventListener('click', openBike);
+$('playBike').addEventListener('click', openBike);
+
+var BK_AC = null;
+function bkSnd(fs, d, type) {
+  try {
+    if (!BK_AC) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; BK_AC = new AC(); }
+    if (BK_AC.state === 'suspended') BK_AC.resume();
+    var t0 = BK_AC.currentTime + 0.01;
+    fs.forEach(function (f, i) {
+      var o = BK_AC.createOscillator(), gn = BK_AC.createGain(), t = t0 + i * d;
+      o.type = type || 'triangle'; o.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(0.12, t + 0.015); gn.gain.exponentialRampToValueAtTime(0.001, t + d * 1.6);
+      o.connect(gn); gn.connect(BK_AC.destination); o.start(t); o.stop(t + d * 1.7);
+    });
+  } catch (e) {}
+}
+function bkStart() {
+  var o = bkOpt(), T = bkTrack(o.track), B = bkBuild(T);
+  $('bkIntro').hidden = true; $('bkEnd').hidden = true; $('bkWrap').hidden = false;
+  var cv = $('bkCanvas'), w = cv.clientWidth || 360, hh = cv.clientHeight || 400, dpr = Math.min(1.5, window.devicePixelRatio || 1); // 1,5 reicht und schont das Tablet
+  cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr);
+  var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var k = Math.min(hh / 340, w / 520);
+  var im = bkImg(o.rider === 'p' ? paulSVG('happy', null, true) : owlSVG('cheer', null, true)), rim = bkImg(rudiSVG('cheeky'));
+  BK = { B: B, T: T, g: g, w: w, hh: hh, k: k, im: im, rim: rim, col: byId(BK_COLS, o.col).c, me: bkBike(B, 60), ru: bkBike(B, 60),
+    t: 0, run: false, cd: 2.4, last: 0, hold: false, fl: 0, got: {}, salto: 0, rudiT: 0, pops: [], parts: [], msg: '', msgT: 0, idle: 0, camTop: B.h(60) + hh / k * 0.6, raf: 0, done: false };
+  $('bkFl').textContent = '0'; $('bkFlN').textContent = B.fl.length; $('bkTime').textContent = '0,0'; bkHud();
+  BK.raf = requestAnimationFrame(bkTick);
+}
+function bkStop() { if (BK) { cancelAnimationFrame(BK.raf); BK = null; } }
+function bkSay(txt, sec) { if (BK) { BK.msg = txt; BK.msgT = sec || 1.6; } }
+function bkHud() {
+  var c = BK, left = Math.max(0, Math.ceil((c.B.fin - c.me.x) / BK_M));
+  $('bkDist').textContent = left ? 'Noch ' + left + ' m' : 'Ziel!';
+  var span = c.B.fin - 60;
+  $('bkPme').style.left = Math.min(100, Math.max(0, (c.me.x - 60) / span * 100)) + '%';
+  $('bkPr').style.left = Math.min(100, Math.max(0, (c.ru.x - 60) / span * 100)) + '%';
+}
+function bkTap() {
+  var c = BK; if (!c || !c.run || c.done) return;
+  var b = c.me;
+  if (b.air && !b.flipOn && b.flip === 0) { if (bkAirLeft(c.B, b) >= 0.36) b.flipOn = true; } // kleine Hüpfer: kein Salto, sonst wackelt es nur
+  else if (!b.air) { var near = c.B.ramps.some(function (r) { return b.x > r.x0 && b.x < r.x1 + 4; }); if (near) b.queue = true; }
+}
+/* Wie lange bleibt das Rad noch in der Luft? (kurze Vorausrechnung, nur zum Entscheiden, ob ein Salto passt) */
+function bkAirLeft(B, b) { var y = b.y, vy = b.vy, x = b.x, t = 0; while (t < 2) { vy -= BK_G / 60; x += b.vx / 60; y += vy / 60; t += 1 / 60; if (y <= B.h(x)) break; } return t; }
+function bkTick(now) {
+  var c = BK; if (!c) return;
+  var dt = c.last ? Math.min(0.05, (now - c.last) / 1000) : 0.016; c.last = now;
+  var B = c.B, b = c.me, r = c.ru, n = Math.max(1, Math.round(dt * 120)), sd = dt / n, i;
+  c.t += dt;
+  if (!c.run) {
+    c.cd -= dt;
+    var cdN = Math.ceil(c.cd - 0.6);
+    if (cdN !== c.cdLast) { c.cdLast = cdN; if (cdN > 0) bkSnd([440], 0.12); }
+    if (c.cd <= 0.6 && !c.go) { c.go = true; bkSay('Los!', 0.9); bkSnd([880], 0.2); }
+    if (c.cd <= 0.6) { c.run = true; c.rt = 0; }
+  }
+  if (c.run && !c.done) {
+    c.rt += dt;
+    for (i = 0; i < n; i++) {
+      var wasAir = b.air, ev = bkStep(B, b, sd, c.hold ? 1 : 0, true);
+      if (ev === 'up' && b.queue && bkAirLeft(B, b) >= 0.4) { b.flipOn = true; b.queue = false; }
+      if (ev === 'up') b.queue = false;
+      if (b.flipOn) { b.flip += sd * Math.PI * 2 / 0.45; if (b.flip >= Math.PI * 2) { b.flip = Math.PI * 2; } }
+      if (ev === 'land' && wasAir) {
+        if (b.flipOn || b.flip) {
+          if (b.flip >= Math.PI * 2 * 0.75) { c.salto++; b.turbo = 1.1; b.vx = Math.min(BK_VMAX, b.vx + 90); bkSay(c.salto > 1 ? c.salto + '. Salto! Schwung!' : 'Salto! Schwung!', 1.3); bkSnd([523, 659, 784, 1047], 0.07); }
+          else { b.wob = 0.45; b.vx *= 0.95; bkSay('Huch, fast!', 1); }
+          b.flip = 0; b.flipOn = false;
+        }
+        for (var q = 0; q < 5; q++) c.parts.push({ x: b.x - 14 + q * 4, y: b.y + 2, vx: -40 + q * 20, vy: 60 + q * 8, t: 0.4, col: B.T.id === 'winter' ? '#ffffff' : '#c9a06a' });
+      }
+      if (ev === 'pad') { bkSay('Schwung!', 0.9); bkSnd([660, 990], 0.06, 'square'); }
+      if (ev === 'splash') { for (var sp = 0; sp < 7; sp++) c.parts.push({ x: b.x, y: b.y + 2, vx: -80 + sp * 25, vy: 90 + (sp % 3) * 30, t: 0.5, col: '#7fc2ff' }); bkSnd([300, 220], 0.06); }
+      if (b.wob > 0) b.wob -= sd;
+      bkStep(B, r, sd, B.rudiP, false);
+      if (!c.rudiT && r.x >= B.fin) { c.rudiT = c.rt; if (b.x < B.fin) bkSay('Rudi ist schon im Ziel!', 1.4); }
+      // Blumen einsammeln
+      for (var f = 0; f < B.fl.length; f++) {
+        var F = B.fl[f]; if (c.got[f] || Math.abs(F.x - b.x) > 30) continue;
+        var cy = b.y + 34; if (Math.abs(F.y - cy) < 34) { c.got[f] = 1; c.fl++; $('bkFl').textContent = c.fl; c.pops.push({ x: F.x, y: F.y, t: 0.7 }); bkSnd([1046 + (c.fl % 4) * 120], 0.05); }
+      }
+      if (b.x >= B.fin) { bkFinish(); break; }
+    }
+    if (c.done) return;
+    c.idle = c.hold || b.vx > 30 ? 0 : c.idle + dt;
+    if (c.idle > 3) { bkSay('Leg den Finger aufs Bild, dann trittst du in die Pedale!', 2); c.idle = -2; }
+    $('bkTime').textContent = c.rt.toFixed(1).replace('.', ',');
+    bkHud();
+  }
+  // Kamera
+  var k = c.k, viewW = c.w / k, viewH = c.hh / k, camX = b.x - viewW * 0.3, tgt = b.y + viewH * 0.6;
+  c.camTop += (tgt - c.camTop) * Math.min(1, dt * 4);
+  // Lage des Rads
+  [b, r].forEach(function (x) {
+    var ta = x.air ? Math.max(-0.6, Math.min(0.6, Math.atan2(x.vy, x.vx || 1) * 0.6)) : Math.atan2(B.h(x.x + 15) - B.h(x.x - 15), 30);
+    x.ang += (ta - x.ang) * Math.min(1, dt * 14);
+  });
+  var g = c.g;
+  bkScene(g, B, camX, c.camTop, c.w, c.hh, k, c.t);
+  function SX(wx) { return (wx - camX) * k; }
+  function SY(wy) { return (c.camTop - wy) * k; }
+  // Blumen
+  for (i = 0; i < B.fl.length; i++) { var F2 = B.fl[i]; if (c.got[i] || F2.x < camX - 30 || F2.x > camX + viewW + 30) continue; bkFlower(g, SX(F2.x), SY(F2.y), 9 * k, c.t); }
+  // Rudi (etwas dahinter gezeichnet)
+  if (r.x > camX - 80 && r.x < camX + viewW + 80) bkRider(g, r, c.rim, '#f08a24', k, SX(r.x), SY(r.y));
+  // Turbo-Streifen
+  if (b.turbo > 0) { g.strokeStyle = 'rgba(255,210,63,.8)'; g.lineWidth = 3 * k; for (var s3 = 0; s3 < 3; s3++) { var yy = SY(b.y) - (12 + s3 * 12) * k; g.beginPath(); g.moveTo(SX(b.x) - 30 * k, yy); g.lineTo(SX(b.x) - (60 + s3 * 10) * k, yy); g.stroke(); } }
+  bkRider(g, b, c.im, c.col, k, SX(b.x), SY(b.y));
+  // Teilchen
+  c.parts = c.parts.filter(function (p) { p.t -= dt; p.vy -= BK_G * 0.6 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t <= 0) return false; g.fillStyle = p.col; g.globalAlpha = Math.min(1, p.t * 3); g.beginPath(); g.arc(SX(p.x), SY(p.y), 3 * k, 0, 7); g.fill(); g.globalAlpha = 1; return true; });
+  c.pops = c.pops.filter(function (p) { p.t -= dt; if (p.t <= 0) return false; g.globalAlpha = Math.min(1, p.t * 2); g.fillStyle = '#1f2a44'; g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.font = '800 ' + Math.round(16 * Math.max(1, k)) + 'px "Baloo 2", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; var py = SY(p.y) - (0.7 - p.t) * 50; g.strokeText('+1', SX(p.x), py); g.fillText('+1', SX(p.x), py); g.globalAlpha = 1; return true; });
+  // Countdown und Meldungen
+  var txt = !c.run ? String(Math.max(1, Math.ceil(c.cd - 0.6))) : c.msgT > 0 ? c.msg : '';
+  if (c.msgT > 0) c.msgT -= dt;
+  if (txt) {
+    var big = !c.run || txt === 'Los!', fs = big ? 44 : 20;
+    g.font = '800 ' + fs + 'px "Baloo 2", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    var tw = Math.min(c.w - 24, g.measureText(txt).width + 32), bx = c.w / 2 - tw / 2, by = big ? c.hh * 0.3 - 34 : 12;
+    g.fillStyle = 'rgba(20,28,44,.85)'; roundRect(g, bx, by, tw, fs + 22, 14); g.fill();
+    g.fillStyle = '#ffffff'; g.fillText(txt, c.w / 2, by + (fs + 22) / 2 + 1, c.w - 40);
+  }
+  if (c.run && c.rt < 4 && !c.msgT) {
+    g.font = '700 15px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    var hint = 'Finger halten = treten · in der Luft tippen = Salto', hw = Math.min(c.w - 16, g.measureText(hint).width + 24);
+    g.fillStyle = 'rgba(20,28,44,.8)'; roundRect(g, c.w / 2 - hw / 2, c.hh - 42, hw, 30, 10); g.fill(); g.fillStyle = '#ffffff'; g.fillText(hint, c.w / 2, c.hh - 27, c.w - 28);
+  }
+  c.raf = requestAnimationFrame(bkTick);
+}
+function bkFinish() {
+  var c = BK; if (!c || c.done) return;
+  c.done = true;
+  var B = c.B, T = c.T, t = Math.round(c.rt * 10), R = bkRec(T.id), old = R.c || 0, oldT = R.t || 0;
+  if (!c.rudiT) { var r = c.ru, tt = c.rt; while (r.x < B.fin && tt < 300) { bkStep(B, r, 1 / 120, B.rudiP, false); tt += 1 / 120; } c.rudiT = tt; }
+  var beat = c.rt < c.rudiT, cups = 1 | (beat ? 2 : 0) | (c.fl >= bkFlGoal(B) ? 4 : 0);
+  var neu = { t: oldT ? Math.min(oldT, t) : t, c: old | cups, f: Math.max(R.f || 0, c.fl) };
+  bkEnsure().tr[T.id] = neu; save();
+  var fresh = cups & ~old, rec = oldT && t < oldT, ti = BK_TRACKS.indexOf(T), unlock = !(old & 1) && ti < BK_TRACKS.length - 1;
+  bkSnd([523, 659, 784, 1047], 0.1);
+  var me = bkOpt().rider === 'p' ? 'Paul' : 'Olaf', secs = (t / 10).toFixed(1).replace('.', ',');
+  setTimeout(function () {
+    bkStop();
+    $('bkWrap').hidden = true; $('bkEnd').hidden = false;
+    $('bkEndPic').innerHTML = (bkOpt().rider === 'p' ? paulSVG('happy', null, true) : owlSVG('cheer', null, true)) + rudiSVG(beat ? 'sorry' : 'cheeky');
+    $('bkEndTitle').textContent = beat ? 'Schneller als Rudi!' : 'Im Ziel!';
+    var goals = bkCupGoals(T, B), rows = '';
+    goals.forEach(function (gl, i) { var has = neu.c & (1 << i), nw = fresh & (1 << i); rows += '<li class="' + (has ? 'on' : '') + '"><b>' + ['🏁', '🦝', '🌼'][i] + '</b><span>' + gl.charAt(0).toUpperCase() + gl.slice(1) + '</span>' + (nw ? '<em>Neu!</em>' : has ? '<em class="ok">✓</em>' : '') + '</li>'; });
+    $('bkEndCups').innerHTML = rows;
+    $('bkEndText').innerHTML = me + ' war nach <b>' + secs + ' Sekunden</b> im Ziel' + (rec ? ', so schnell wie noch nie auf dieser Strecke!' : '.') + ' Du hast <b>' + c.fl + ' Blumen</b> gesammelt' + (c.salto ? ' und <b>' + c.salto + (c.salto === 1 ? ' Salto' : ' Saltos') + '</b> gemacht' : '') + '.' +
+      (beat ? ' Rudi ruft: <em>„Wow, du bist ja flott! Revanche?“</em>' : ' Rudi war nach ' + c.rudiT.toFixed(1).replace('.', ',') + ' Sekunden da. ' + (c.salto ? 'Noch mehr Saltos und Pfeile, dann schaffst du ihn!' : 'Tipp: Tippe in der Luft für einen Salto, das gibt Schwung!')) +
+      (unlock ? '<br><br>🔓 Neue Strecke frei: <b>' + BK_TRACKS[ti + 1].name + '</b>!' : '') + (bkAllCups() === BK_TRACKS.length * 3 && fresh ? '<br><br>🏆 <b>Alle Pokale gesammelt!</b>' : '');
+    var left = bkLeft();
+    $('bkAgain').textContent = left ? 'Nochmal (' + left + (left === 1 ? ' Fahrt' : ' Fahrten') + ' übrig)' : 'Nochmal · ' + BK_RIDES + ' Fahrten für ' + COST + ' ★';
+    $('bkAgain').hidden = !left && stars() < COST;
+    if (fresh & 6 || rec) celebrate();
+    setTimeout(function () { checkBadges(); }, 400);
+  }, 700);
+}
+(function () {
+  var cv = $('bkCanvas');
+  function down(e) { if (!BK) return; if (e.cancelable) e.preventDefault(); BK.hold = true; bkTap(); }
+  function up() { if (BK) BK.hold = false; }
+  if (window.PointerEvent) { cv.addEventListener('pointerdown', down); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); }
+  else { cv.addEventListener('touchstart', down, { passive: false }); cv.addEventListener('touchend', up); cv.addEventListener('touchcancel', up); cv.addEventListener('mousedown', down); window.addEventListener('mouseup', up); }
+  document.addEventListener('keydown', function (e) { if (!BK || $('v-bike').hidden) return; if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) { BK.hold = true; bkTap(); } } });
+  document.addEventListener('keyup', function (e) { if (BK && (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowUp')) BK.hold = false; });
+  document.addEventListener('visibilitychange', function () { if (BK) { BK.hold = false; BK.last = 0; } });
+})();
+BADGES.push(
+  { id: 'radler', name: 'Radler', desc: 'Bei der Fahrrad-Rallye ins Ziel gefahren', col: '#2f9e5b', sym: 'Rad', test: function () { return !!(bkRec('park').c & 1); } },
+  { id: 'rudi-rad', name: 'Flitzer', desc: 'Rudi bei der Fahrrad-Rallye abgehängt', col: '#f08a24', sym: '»', test: function () { return BK_TRACKS.some(function (T) { return bkRec(T.id).c & 2; }); } },
+  { id: 'rallye', name: 'Rallye-Meister', desc: 'Alle 15 Pokale der Fahrrad-Rallye', col: '#c99a0a', sym: '15', test: function () { return bkAllCups() >= BK_TRACKS.length * 3; } }
+);
 
 /* ---------- Eltern ---------- */
 /* Abzeichen für Zehner und Einer, Zahlenmauern und Olafs Sternwarte */
