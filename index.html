@@ -934,6 +934,82 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
 .speaktoast { border-radius: 18px; box-shadow: var(--sh-3); }
 .skywrap, .isl, #kCanvas, .chase-cv { box-shadow: var(--sh-2); border-width: 1.5px; }
 
+/* ===== Hausaufgaben-Wache: flüssiger (Dez. 2026) =====
+   Nur Optik: sanfte Bildschirmwechsel, Paul zeigt beim Warten, dass er arbeitet, ein großer Hauptknopf,
+   Lautsprecher an der Sprechblase, sichtbare Rückmeldung beim Tippen. Nur transform/opacity animiert (schont das Fire-Tablet). */
+@keyframes wIn { from { opacity: 0; transform: translateY(14px); } }
+@keyframes wBubble { from { opacity: 0; transform: scale(.92) translateX(-6px); } }
+#wBody { gap: 20px; }
+#wBody > * { animation: wIn .34s cubic-bezier(.2, .8, .2, 1) backwards; }
+#wBody > :nth-child(2) { animation-delay: .05s; } #wBody > :nth-child(3) { animation-delay: .1s; } #wBody > :nth-child(n+4) { animation-delay: .15s; }
+#wBody > .wmrow { animation: none; }
+.wmrow { gap: 12px; }
+.wmrow .wsay { animation: wBubble .32s var(--ease-bounce) backwards; transform-origin: 0 50%; }
+.wsay.swap { animation: wBubble .3s ease backwards; }
+.wpaul { position: relative; width: clamp(112px, 17vw, 156px); filter: drop-shadow(0 6px 8px rgba(28,37,64,.16)); }
+@keyframes wHop { 40% { transform: translateY(-12px) scale(1.04); } }
+.wpaul.happy svg { animation: wHop .6s var(--ease-bounce), bob 2.4s ease-in-out .6s infinite; }
+.wpaul.think::after { content: "🔍"; position: absolute; right: -4px; bottom: 4px; font-size: 2rem; animation: wLens 1.6s ease-in-out infinite; }
+@keyframes wLens { 0%, 100% { transform: translate(0, 0) rotate(-10deg); } 50% { transform: translate(-12px, -10px) rotate(8deg); } }
+.wspk { flex: none; align-self: center; width: 60px; height: 60px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); box-shadow: 0 3px 0 var(--line), var(--sh-1); font-size: 1.6rem; line-height: 1; transition: transform .15s var(--ease-bounce); }
+.wspk:active { transform: translateY(2px) scale(.92); box-shadow: 0 1px 0 var(--line); }
+.wtyping { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: middle; }
+.wtyping i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: .3; animation: wDot 1.2s ease-in-out infinite; }
+.wtyping i:nth-child(2) { animation-delay: .2s; } .wtyping i:nth-child(3) { animation-delay: .4s; }
+@keyframes wDot { 30% { opacity: 1; transform: translateY(-4px); } }
+/* Warten: Paul sucht das Foto mit der Lupe ab */
+.wscan { position: relative; align-self: center; width: min(100%, 420px); border-radius: 18px; overflow: hidden; box-shadow: var(--sh-2); border: 1.5px solid var(--line); background: var(--card); }
+.wscan img { display: block; width: 100%; max-height: 36vh; object-fit: cover; opacity: .9; }
+.wscan-line { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(90,160,255,.3) 80%, rgba(42,100,214,.75)); animation: wScan 2.2s ease-in-out infinite alternate; }
+@keyframes wScan { from { transform: translateY(-100%); } to { transform: translateY(240%); } }
+.wscan-lens { position: absolute; left: 8%; top: 12%; font-size: 2.6rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); animation: wLensMove 5s ease-in-out infinite; }
+@keyframes wLensMove { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(220%, 60%); } 50% { transform: translate(80%, 160%); } 75% { transform: translate(300%, 220%); } }
+.wpaws { gap: 12px; }
+.wpaws span { animation-duration: 1.5s; }
+.wpaws span:nth-child(4) { animation-delay: .9s; } .wpaws span:nth-child(5) { animation-delay: 1.2s; }
+/* Fortschritt als Pfotenspur: der aktuelle Schritt wird zur Pille */
+.wdots { align-items: center; gap: 7px; }
+.wdots i { border: 0; background: rgba(128,140,170,.25); }
+.wdots i.on { width: 36px; border-radius: 999px; box-shadow: 0 0 0 4px var(--accent-soft); animation: wDotOn .4s var(--ease-bounce) backwards; }
+@keyframes wDotOn { from { transform: scaleX(.45); } }
+/* Knöpfe: ein großer Hauptknopf, Nebenknöpfe ruhig darunter */
+.wactions { gap: 12px; }
+.wactions > .btn:not(.ghost) { flex: 0 1 100%; margin-inline: max(0px, calc((100% - 520px) / 2)); min-height: 68px; font-size: 1.4rem; border-radius: 22px; }
+.wactions .wbig b { font-size: 1.5rem !important; color: var(--ink); }
+.wactions > .btn.ghost, .wactions > .wfile.ghost { order: 1; flex: 0 1 auto; min-width: 150px; min-height: 56px; padding: 12px 22px; }
+.wactions > .wfile:not(.ghost) { order: 0; }
+#wBody .tapped { transform: translateY(2px) scale(.96); filter: brightness(.94); transition: transform .08s, filter .08s; }
+.wbig { min-height: 96px; }
+.wbig.good { border-color: var(--good); background: var(--good-soft); box-shadow: 0 0 0 4px var(--good-soft); animation: popin .35s var(--ease-bounce); }
+.wbig.bad { border-color: #e9a800; box-shadow: 0 0 0 4px rgba(233,168,0,.25); animation: shake .4s; }
+.wchips button { min-height: 72px; }
+.wmissions { display: grid; gap: 14px; }
+@media (min-width: 900px) and (orientation: landscape) { .wmissions { grid-template-columns: 1fr 1fr; } .wmissions .wbig { align-items: center; } }
+.wmissions p { grid-column: 1 / -1; margin: 0; }
+.wbox.spur { border: 2.5px dashed var(--accent); }
+/* Sterne: goldene Plakette ploppt auf, der Zähler oben hüpft mit */
+#wBody > .wreward { align-self: center; display: inline-flex; align-items: center; gap: 10px; padding: 10px 24px 10px 16px; border-radius: 999px; background: var(--star-soft); color: var(--star-ink); font-family: var(--f-display); box-shadow: 0 10px 22px -12px rgba(233,168,0,.8), inset 0 0 0 1.5px rgba(233,168,0,.35); animation: popin .5s var(--ease-bounce) .2s backwards; }
+.wreward-star { font-size: 2.4rem; line-height: 1; color: var(--star); text-shadow: 0 2px 6px rgba(233,168,0,.45); animation: wSpin .8s var(--ease-bounce) .35s backwards; }
+@keyframes wSpin { from { transform: rotate(-160deg) scale(0); } }
+.wreward b { font-size: 1.9rem; } .wreward span:last-child { font-weight: 800; font-size: 1.15rem; }
+.stars.bump { animation: wBump .6s var(--ease-bounce); }
+@keyframes wBump { 40% { transform: scale(1.22); } }
+/* Bewegungspause: ruhiger Ring statt nackter Zahl */
+.wring { position: relative; width: 150px; height: 150px; align-self: center; }
+.wring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.wring-bg { fill: none; stroke: rgba(128,140,170,.22); stroke-width: 10; }
+.wring-fg { fill: none; stroke: var(--good); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 327; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; }
+.wring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 2.1rem; color: var(--ink); }
+/* Streife-Leiste */
+.wroad { height: 14px; margin: 8px 6px 0 4px; }
+.wdog { top: -14px; }
+.wflag { top: -14px; }
+@media (orientation: portrait) and (min-width: 600px) { #wBody { gap: 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  #wBody > *, .wmrow .wsay, .wsay.swap, .wpaul.happy svg, .wpaul.think::after, .wtyping i, .wscan-line, .wscan-lens, .wdots i.on, .wbig.good, .wbig.bad, #wBody > .wreward, .wreward-star, .stars.bump { animation: none !important; }
+  .wring-fg { transition: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   section:not([hidden]) > *, .cards > *, .stars b, .dg-dots i.on, .feedback, .choices button.right, .progress i.now { animation: none !important; }
   .topic, .btn, .ico, .pad button, .choices button, .dcard, .back { transition: none !important; }
@@ -4093,18 +4169,22 @@ function paulSVG(mood, look, noBg) {
 
 /* Bildschirm: Paul + Sprechblase + ein Inhalt + Knöpfe */
 function wScreen(o) {
-  var h = '<div class="mascot-row"><div class="wpaul ' + (o.mood === 'sniff' ? 'sniff' : 'bob') + '">' + paulSVG(o.mood || 'normal') + '</div>' + (o.say ? '<p class="bubble wsay">' + esc(o.say) + '</p>' : '') + '</div>';
+  /* Ruhiger Wechsel: neuer Bildschirm gleitet herein, Paul zeigt seine Stimmung, der Lautsprecher sitzt direkt an der Sprechblase */
+  var spk = canSpeak && o.read ? '<button class="wspk" data-w="read" aria-label="Nochmal hören" title="Nochmal hören">🔊</button>' : '';
+  var h = '<div class="mascot-row wmrow"><div class="wpaul ' + (o.think ? 'sniff think' : o.mood === 'sniff' ? 'sniff' : o.mood === 'happy' ? 'bob happy' : 'bob') + '">' + paulSVG(o.mood || 'normal') + '</div>' + (o.say ? '<p class="bubble wsay" aria-live="polite">' + esc(o.say) + (o.think ? '<span class="wtyping" aria-hidden="true"><i></i><i></i><i></i></span>' : '') + '</p>' : '') + spk + '</div>';
   if (o.dots) h += o.dots;
   if (o.body) h += o.body;
   var acts = (o.actions || []).map(function (a) { return '<button class="btn' + (a.ghost ? ' ghost' : '') + '" data-w="' + a.id + '">' + esc(a.label) + '</button>'; }).join('');
-  if (canSpeak && o.read) acts += '<button class="btn ghost speak" data-w="read">🔊 Nochmal hören</button>';
   if (acts) h += '<div class="wactions">' + acts + '</div>';
-  $('wBody').innerHTML = h;
+  clearTimeout(W.thinkT); W.think = null;
+  var body = $('wBody'); body.innerHTML = h;
+  W.t0 = Date.now();
   W.read = o.read || ''; W.onStart = false;
   if (W.ready && !o.noStr) strTouch();
   if (W.ready) strBar();
   W.acts = {}; (o.actions || []).forEach(function (a) { W.acts[a.id] = a.fn; });
-  $('wStars').textContent = stars(); $('wRank').textContent = wRank().name;
+  var sn = stars(), se = $('wStars'); if (W.lastStars != null && sn > W.lastStars && se.parentNode) { se.parentNode.classList.remove('bump'); void se.parentNode.offsetWidth; se.parentNode.classList.add('bump'); }
+  W.lastStars = sn; se.textContent = sn; $('wRank').textContent = wRank().name;
   if (o.read && VOICE.auto && canSpeak) setTimeout(function () { if (W.read === o.read && !$('v-wache').hidden) speak(o.read); }, 200);
   else stopSpeak();
   window.scrollTo(0, 0);
@@ -4113,8 +4193,31 @@ $('wBody').addEventListener('click', function (e) {
   var b = e.target.closest('[data-w]'); if (!b) return;
   var id = b.getAttribute('data-w');
   if (id === 'read') { speak(W.read, true); return; }
-  if (W.acts && W.acts[id]) W.acts[id](b);
+  /* Doppeltipp-Schutz: ein zweiter Tipp direkt nach dem Bildschirmwechsel landet sonst auf dem nächsten Knopf an derselben Stelle */
+  if (Date.now() - (W.t0 || 0) < 450 || Date.now() < (W.lockT || 0)) return;
+  var fn = W.acts && W.acts[id]; if (!fn) return;
+  /* Sichtbare Rückmeldung: der Knopf drückt sich kurz ein, dann kommt der nächste Bildschirm */
+  W.lockT = Date.now() + 300; b.classList.add('tapped');
+  if (b.tagName === 'BUTTON' && !b.closest('.wask')) setTimeout(function () { if (b.isConnected) fn(b); }, 110); else fn(b);
 });
+/* Paul denkt nach: Foto wird mit der Lupe abgesucht, Sprechblase mit Tipp-Pünktchen, nach einer Weile beruhigende neue Sätze */
+var W_WAIT = ['Meine Spürnase ist noch dran …', 'Ich schaue ganz genau hin. Gleich bin ich so weit!', 'Das ist eine gründliche Ermittlung. Nur noch einen Moment …'];
+function wThink(say, img) {
+  var body = (img ? '<div class="wscan"><img alt="" src="' + img + '"><span class="wscan-line"></span><span class="wscan-lens">🔍</span></div>' : '') +
+    '<div class="wpaws" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span></div>';
+  wScreen({ mood: 'sniff', think: true, say: say, body: body });
+  var tok = W.think = {}, k = 0;
+  (function next() {
+    W.thinkT = setTimeout(function () {
+      if (W.think !== tok) return;
+      var b = document.querySelector('#wBody .wsay'); if (!b) return;
+      b.firstChild.nodeValue = W_WAIT[k++ % W_WAIT.length]; b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
+      next();
+    }, k ? 9000 : 6000);
+  })();
+}
+/* Verdiente Sterne: goldene Plakette, die kurz aufploppt */
+function wStarHTML(n) { return '<div class="wreward" role="status"><span class="wreward-star" aria-hidden="true">★</span><b>+' + n + '</b><span>' + (n === 1 ? 'Stern' : 'Sterne') + '</span></div>'; }
 function dotsHTML(n, i) { var h = '<div class="wdots">'; for (var k = 0; k < n; k++) h += '<i class="' + (k < i ? 'done' : k === i ? 'on' : '') + '"></i>'; return h + '</div>'; }
 
 function openWache() {
@@ -4147,9 +4250,9 @@ function wStartScreen() {
   var rk = wRank(), str = strStart(), mins = strMin(str);
   var say = mins < 1 ? 'Hallo ' + S.name + '! Polizeihund Paul meldet sich zum Dienst. Deine Hausaufgaben-Streife beginnt. Was ist dein Einsatz?' : 'Was ist dein nächster Einsatz?';
   wScreen({ mood: 'happy', say: say, read: say,
-    body: '<button class="wbig help" data-w="hilfe"><span class="wi">🔍</span><span><b>Was soll ich machen?</b><span>Ich verstehe eine Aufgabe nicht.</span></span></button>' +
+    body: '<div class="wmissions"><button class="wbig help" data-w="hilfe"><span class="wi">🔍</span><span><b>Was soll ich machen?</b><span>Ich verstehe eine Aufgabe nicht.</span></span></button>' +
       '<button class="wbig check" data-w="kontrolle"><span class="wi">✅</span><span><b>Kontrolle!</b><span>Ich bin fertig. Paul, schau nach!</span></span></button>' +
-      '<p class="muted" style="text-align:center">Dienstgrad: <strong>' + esc(rk.name) + '</strong>' + (rk.next ? ' · noch ' + rk.left + (rk.left === 1 ? ' Einsatz' : ' Einsätze') + ' bis ' + esc(rk.next) : ' · höchster Dienstgrad!') + '</p>',
+      '<p class="muted" style="text-align:center">Dienstgrad: <strong>' + esc(rk.name) + '</strong>' + (rk.next ? ' · noch ' + rk.left + (rk.left === 1 ? ' Einsatz' : ' Einsätze') + ' bis ' + esc(rk.next) : ' · höchster Dienstgrad!') + '</p></div>',
     actions: [{ id: 'fa', label: '🏁 Feierabend: alle Hausaufgaben fertig', ghost: true, fn: wFeierabend }].concat(dEnsure().off ? [] : [{ id: 'dress', label: '👕 Paul umziehen', ghost: true, fn: function () { openDress('p', 'wache'); } }]) });
   W.acts.hilfe = function () { wPhoto('hilfe'); }; W.acts.kontrolle = wSelfCheck;
   W.onStart = true; wDue();
@@ -4182,7 +4285,7 @@ function wHandyStop(drop) {
 }
 function wHandy() {
   var mode = W.mode; wFileWatchStop(); wHandyStop(true);
-  wScreen({ mood: 'sniff', say: 'Einen Moment, ich hole einen Code …' });
+  wThink('Einen Moment, ich hole einen Code …');
   fetch('foto.php?neu=1', { method: 'POST', cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
     if (!j.ok) throw new Error('x');
     var h = W.handy = { code: j.code, token: j.token, until: Date.now() + (j.frist || 600) * 1000 };
@@ -4226,7 +4329,7 @@ function wFile(e) {
   wGotFile(f);
 }
 function wGotFile(f) {
-  wScreen({ mood: 'sniff', say: 'Foto ist angekommen! Ich mache es bereit …', body: '<div class="wpaws"><span>🐾</span><span>🐾</span><span>🐾</span></div>' });
+  wThink('Foto ist angekommen! Ich mache es bereit …');
   wResize(f, function (url) {
     if (!url) { var t = 'Oh je. ' + (/heic|heif/i.test(f.type || f.name || '') ? 'Dieses Bildformat kann ich nicht lesen. Mach bitte ein neues Foto mit der Kamera.' : 'Das Foto konnte ich nicht öffnen. Versuch es nochmal.'); wScreen({ mood: 'sad', say: t, read: t, actions: [{ id: 'again', label: 'Neues Foto', fn: function () { wPhoto(W.mode); } }, { id: 'home', label: 'Zur Wache', ghost: true, fn: wStartScreen }] }); return; }
     wShowPhoto(url);
@@ -4285,7 +4388,7 @@ function wPost(payload) {
 }
 function wSend() {
   var mode = W.mode;
-  wScreen({ mood: 'sniff', say: pick(['Paul schnüffelt … Ich suche nach Spuren.', 'Einen Moment, meine Spürnase arbeitet …', 'Ich schaue mir alles ganz genau an …']), body: '<div class="wpaws"><span>🐾</span><span>🐾</span><span>🐾</span></div>' });
+  wThink(pick(['Paul schnüffelt … Ich suche nach Spuren.', 'Einen Moment, meine Spürnase arbeitet …', 'Ich schaue mir alles ganz genau an …']), W.img);
   var p = { mode: mode, image: W.img };
   if (mode === 'hilfe') p.nr = W.nr || '';
   if (mode === 'nach') p.spuren = W.alle;
@@ -4357,7 +4460,7 @@ function wHelp(i, opt) {
     wScreen({ mood: 'normal', say: d.verstaendnis_frage, read: d.verstaendnis_frage + ' ' + ans.join('. Oder: '), dots: dots,
       body: '<div class="wactions" style="flex-direction:column;align-items:stretch">' + ans.map(function (a, k) { return '<button class="wbig" data-w="a' + k + '"><span><b style="font-size:1.4rem">' + wTxt(a) + '</b></span></button>'; }).join('') + '</div>',
       actions: [prev] });
-    ans.forEach(function (a, k) { W.acts['a' + k] = function () { wHelp(i, { pick: k }); }; });
+    ans.forEach(function (a, k) { W.acts['a' + k] = function (b) { if (b) b.classList.add(k === ok ? 'good' : 'bad'); W.lockT = Date.now() + 700; setTimeout(function () { wHelp(i, { pick: k }); }, 520); }; });
   } else if (key.charAt(0) === 's') {
     var k = +key.slice(1), st = d.schritte[k] || {}, m = d.schritte.length, show = opt && opt.hint;
     var body = '<div class="wbox"><span class="wlabel">Schritt ' + (k + 1) + ' von ' + m + '</span><p class="wsay">' + wTxt(st.frage || '') + '</p>' +
@@ -4394,7 +4497,7 @@ function wHelp(i, opt) {
   } else {
     var got = d._paid ? 0 : wEarn('hilfe', (wCase() || {}).uebung > 0 ? 2 : 1); d._paid = true;
     var t6 = pick(W_MUT) + ' ' + (d.jetzt_du || 'Jetzt machst du die Aufgabe im Heft.') + (got ? ' Du bekommst ' + got + (got === 1 ? ' Stern.' : ' Sterne.') : '');
-    wScreen({ mood: 'happy', say: t6, read: t6, body: got ? '<p class="wstar">+' + got + ' ★</p>' : '',
+    wScreen({ mood: 'happy', say: t6, read: t6, body: got ? wStarHTML(got) : '',
       actions: [{ id: 'done', label: 'Fertig', fn: wDone }, { id: 'again', label: 'Nochmal von vorn', ghost: true, fn: function () { wHelp(0); } }, ask] });
   }
 }
@@ -4413,7 +4516,7 @@ function wPraise() {
   if (!n) {
     var got = d._paid ? 0 : wEarn('kontrolle', 4); d._paid = true;
     var t = lob + ' Ich habe keine einzige Spur gefunden.' + (got ? ' Dafür gibt es ' + got + ' Sterne.' : '');
-    wScreen({ mood: 'happy', say: t, read: t, body: got ? '<p class="wstar">+' + got + ' ★</p>' : '', actions: [{ id: 'done', label: 'Fertig', fn: wDone }] });
+    wScreen({ mood: 'happy', say: t, read: t, body: got ? wStarHTML(got) : '', actions: [{ id: 'done', label: 'Fertig', fn: wDone }] });
     return;
   }
   var t2 = lob + ' Ich habe ' + (total === 1 ? 'eine Spur' : total + ' Spuren') + ' gefunden. Spuren sind ganz normal. Jeder gute Polizist folgt ihnen.' + (total > n ? ' Wir schauen erst ' + n + ' an, den Rest danach.' : '');
@@ -4436,7 +4539,7 @@ function wEndScreen() {
   var rest = W.alle.length - W.spuren.length;
   var t = pick(W_MUT) + (got ? ' Du bekommst ' + got + ' Sterne.' : '') + ' Zeig mir jetzt deine Verbesserung.' + (rest > 0 ? ' Danach schauen wir die anderen Spuren an.' : '');
   W.back = wEndScreen;
-  wScreen({ mood: 'happy', say: t, read: t, body: got ? '<p class="wstar">+' + got + ' ★</p>' : '',
+  wScreen({ mood: 'happy', say: t, read: t, body: got ? wStarHTML(got) : '',
     actions: [{ id: 'nach', label: '📷 Verbesserung zeigen', fn: function () { wPhoto('nach'); } },
       { id: 'later', label: 'Später', ghost: true, fn: wDone }] });
 }
@@ -4449,7 +4552,7 @@ function wNachResult(d) {
     var got = W.nachDone ? 0 : wEarn('kontrolle', 2); W.nachDone = true;
     var t = (d.lob || 'Super verbessert!') + ' Jetzt stimmt alles. Fall gelöst!' + (got ? ' Du bekommst ' + got + ' Sterne.' : '');
     W.back = null;
-    wScreen({ mood: 'happy', say: t, read: t, body: got ? '<p class="wstar">+' + got + ' ★</p>' : '', actions: [{ id: 'done', label: 'Fertig', fn: wDone }] });
+    wScreen({ mood: 'happy', say: t, read: t, body: got ? wStarHTML(got) : '', actions: [{ id: 'done', label: 'Fertig', fn: wDone }] });
     return;
   }
   var t2 = (d.lob || 'Gut verbessert!') + ' ' + (rest.length === 1 ? 'Eine Spur ist noch offen.' : rest.length + ' Spuren sind noch offen.') + ' Das schaffst du auch noch.';
@@ -4523,11 +4626,12 @@ function wPauseScreen(next) {
   var s = strGet(); if (s) { s.lastPause = Date.now(); s.pausen = (s.pausen || 0) + 1; strPut(s); }
   var t = 'Du hast konzentriert gearbeitet. Zeit für eine Hundepause! ' + pick(W_PAUSEN);
   W.onStart = false;
-  wScreen({ mood: 'happy', say: t, read: t, body: '<p class="wstar" id="wPauseT">2:00</p><p class="muted" style="text-align:center">Zwei Minuten bewegen, dann geht es mit frischem Kopf weiter.</p>', actions: [{ id: 'weiter', label: 'Pause gemacht', fn: next || wStartScreen }] });
+  wScreen({ mood: 'happy', say: t, read: t, body: '<div class="wring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="wring-bg"/><circle cx="60" cy="60" r="52" class="wring-fg" id="wPauseR"/></svg><b id="wPauseT">2:00</b></div><p class="muted" style="text-align:center">Zwei Minuten bewegen, dann geht es mit frischem Kopf weiter.</p>', actions: [{ id: 'weiter', label: 'Pause gemacht', fn: next || wStartScreen }] });
   var b = document.querySelector('[data-w="weiter"]'), n = 120; if (b) b.disabled = true;
   var iv = setInterval(function () {
     n--; var el = $('wPauseT'); if (!el) { clearInterval(iv); return; }
     el.textContent = n > 0 ? Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2) : '✓';
+    var rg = $('wPauseR'); if (rg) rg.style.strokeDashoffset = (327 * (1 - n / 120)).toFixed(1);
     if (n <= 90 && b) b.disabled = false; // nach 30 Sekunden darf man weiter, die Uhr läuft trotzdem zu Ende
     if (n <= 0) clearInterval(iv);
   }, 1000);
@@ -4550,7 +4654,7 @@ function wFeierabend() {
     t = 'Feierabend! Streife beendet. Du warst in ' + m + ' Minuten fertig, genau in deiner Zeit.' + (got ? ' Dafür gibt es 3 Sterne.' : '') + ' Jetzt hast du frei!';
   } else t = 'Feierabend! Streife beendet. Heute hat es ' + m + ' Minuten gedauert. Du hast durchgehalten, das zählt! Jetzt hast du frei.';
   W.onStart = false;
-  wScreen({ mood: 'happy', say: t, read: t, noStr: true, body: got ? '<p class="wstar">+3 ★</p>' : '', actions: [{ id: 'home', label: 'Zur Startseite', fn: function () { go('home'); } }] });
+  wScreen({ mood: 'happy', say: t, read: t, noStr: true, body: got ? wStarHTML(3) : '', actions: [{ id: 'home', label: 'Zur Startseite', fn: function () { go('home'); } }] });
   strBar();
 }
 
@@ -4577,7 +4681,7 @@ function wAsk(answer) {
   $('wAskIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') W.acts.send(); });
 }
 function wQuestion(q) {
-  wScreen({ mood: 'sniff', say: 'Ich überlege …', body: '<div class="wpaws"><span>🐾</span><span>🐾</span><span>🐾</span></div>' });
+  wThink('Ich überlege …');
   var mode = W.mode;
   W.lvl = (W.lvl || 0) + (/anders/.test(q) ? 0 : 1);
   wPost({ mode: 'frage', frage: q, kontext: wContext(), image: W.img || '', stufe: Math.max(1, Math.min(3, W.lvl)) }).then(function (j) {
