@@ -1850,12 +1850,15 @@ function ttsUnlock() {
   try { var a = ttsEl(); if (!a.src || a.paused) { a.src = SILENCE; var p = a.play(); if (p && p.catch) p.catch(function () { TTS.unlocked = false; }); } } catch (e) { TTS.unlocked = false; }
 }
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, ttsUnlock, true); });
+/* Letzte Stufe der Kette Martin → Piper → Gerät: klappt die Synology gar nicht, liest das Gerät selbst (falls es eine deutsche Stimme hat) */
+function speakTablet(text) { var u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = VOICE.r || .9; var vo = voiceFor(); if (vo) { u.voice = vo; u.lang = vo.lang; } speechSynthesis.speak(u); }
 function speakServer(text, manual) {
   var gen = TTS.gen, parts = ttsChunks(text), i = 0, a = ttsEl();
+  function rescue() { if (hasSynth && deVoices().length) { try { speakTablet(parts.slice(i - 1).join(' ')); return true; } catch (e) {} } return false; }
   function next() {
     if (gen !== TTS.gen || i >= parts.length) { if (gen === TTS.gen) TTS.aud = null; return; }
     TTS.aud = a; a.onended = next;
-    a.onerror = function () { if (gen === TTS.gen) { TTS.aud = null; if (manual) speakFail('server'); } };
+    a.onerror = function () { if (gen === TTS.gen) { TTS.aud = null; if (!rescue() && manual) speakFail('server'); } };
     a.src = ttsURL(parts[i]); i++;
     try { var pr = ttsPitch(); a.preservesPitch = a.webkitPreservesPitch = a.mozPreservesPitch = pr === 1; a.defaultPlaybackRate = pr; a.playbackRate = pr; } catch (e) {}
     if (i < parts.length && window.fetch) fetch(ttsURL(parts[i])).catch(function () {}); // nächsten Satz schon erzeugen lassen
@@ -1863,6 +1866,7 @@ function speakServer(text, manual) {
     if (p && p.catch) p.catch(function (e) {
       if (gen !== TTS.gen || (e && e.name === 'AbortError')) return;
       TTS.aud = null;
+      if (e && e.name !== 'NotAllowedError' && rescue()) return;
       if (manual) speakFail('server'); else if (e && e.name === 'NotAllowedError') TTS.blocked = true; // Autoplay gesperrt: „Nochmal hören“ geht trotzdem
     });
   }
@@ -1873,7 +1877,7 @@ function speak(text, manual) {
   stopSpeak(); if (!text) return;
   var m = ttsMode();
   if (m === 'server') { speakServer(text, manual); return; }
-  if (m === 'tablet') { try { var u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = VOICE.r || .9; var vo = voiceFor(); if (vo) { u.voice = vo; u.lang = vo.lang; } speechSynthesis.speak(u); } catch (e) { if (manual) speakFail(''); } return; }
+  if (m === 'tablet') { try { speakTablet(text); } catch (e) { if (manual) speakFail(''); } return; }
   if (manual) speakFail('');
 }
 function speakFail(why) {
@@ -5383,15 +5387,15 @@ function renderVoiceStatus() {
   var el = $('vStatus'); if (!el) return;
   var n = deVoices().length, s = TTS.srv, m = ttsMode(), h = '';
   var tab = n ? 'Das Tablet hat ' + n + (n === 1 ? ' deutsche Stimme.' : ' deutsche Stimmen.') : (hasSynth ? 'Das Tablet hat keine deutsche Stimme' + (TTS.tab === null ? ' gefunden (wird noch geprüft).' : '.') : 'Dieser Browser kann selbst nicht vorlesen (z. B. Amazon Kids).');
-  var srv = !s ? 'Synology-Stimme: wird geprüft …' : s.ready ? 'Synology-Stimme: bereit.' : s.state === 'laedt' ? 'Synology-Stimme: ' + (s.msg || 'wird eingerichtet') + ' Das dauert einmalig ein bis zwei Minuten.' : s.state === 'keinserver' ? 'Synology-Stimme: nicht erreichbar. Sie geht nur, wenn die App von der Synology kommt und dort sprich.php liegt.' : 'Synology-Stimme: ' + (s.msg || 'nicht bereit.');
+  var srv = !s ? 'Synology-Stimme: wird geprüft …' : s.ready ? 'Synology-Stimme: ' + (s.state === 'ersatz' && s.msg ? s.msg : 'bereit.') : s.state === 'laedt' ? 'Synology-Stimme: ' + (s.msg || 'wird eingerichtet') + ' Das dauert einmalig ein bis zwei Minuten.' : s.state === 'keinserver' ? 'Synology-Stimme: nicht erreichbar. Sie geht nur, wenn die App von der Synology kommt und dort sprich.php liegt.' : 'Synology-Stimme: ' + (s.msg || 'nicht bereit.');
   var now = m === 'tablet' ? '✅ Vorlesen läuft über das Tablet.' : m === 'server' ? '✅ Vorlesen läuft über die Synology.' : '⚠️ Im Moment kann auf diesem Gerät nichts vorgelesen werden. Phili sieht dann beim Vorlese-Knopf einen Hinweis.';
   h = '<p class="' + (m ? 'muted' : 'danger') + '">' + esc(now) + '</p><p class="muted">' + esc(tab) + '<br>' + esc(srv) + '</p>';
   if (s && !s.ready && (s.state === 'fehler' || s.state === 'fehlt')) h += '<div class="row"><button class="btn ghost" id="vSrvRetry">Synology-Stimme einrichten</button></div>';
   if (s && s.voices && s.voices.length) {
     var cur = VOICE.sv || s.default || '', pr = ttsPitch();
-    h += '<div class="row"><label for="vSv">Synology-Stimme</label><select id="vSv">' + s.voices.map(function (v) { return '<option value="' + esc(v.key) + '"' + (v.key === cur ? ' selected' : '') + '>' + esc(v.label) + (v.ready ? '' : ' (wird geladen, ca. ' + v.mb + ' MB)') + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="row"><label for="vSv">Synology-Stimme</label><select id="vSv">' + s.voices.map(function (v) { return '<option value="' + esc(v.key) + '"' + (v.key === cur ? ' selected' : '') + '>' + esc(v.label) + (v.ready || v.extern ? '' : ' (wird geladen, ca. ' + v.mb + ' MB)') + '</option>'; }).join('') + '</select></div>';
     h += '<div class="row"><label for="vPitch">Tonhöhe</label><input type="range" id="vPitch" min="0.9" max="1.2" step="0.02" value="' + pr + '" style="flex:1;min-width:160px"><span id="vPitchV">' + ttsPitchTxt(pr) + '</span><button class="btn ghost" id="vSrvTest"' + (s.ready ? '' : ' disabled') + '>Anhören</button></div>';
-    h += '<p class="muted">Eine neue Stimme lädt die Synology beim ersten Auswählen einmal herunter. Etwas höher klingt oft freundlicher und jünger, zu hoch klingt nach Zeichentrick.</p>';
+    h += '<p class="muted">Eine neue Stimme lädt die Synology beim ersten Auswählen einmal herunter. Martin klingt am natürlichsten, braucht aber den Martin-Container des Familienplaners auf der Synology; fehlt er, liest Thorsten vor. Das Tempo stellt bei Martin die Synology ein. Der erste Satz dauert bei Martin ein paar Sekunden, danach kommt er aus dem Zwischenspeicher. Etwas höher klingt oft freundlicher und jünger, zu hoch klingt nach Zeichentrick.</p>';
   }
   var ae = document.activeElement; if (ae && el.contains(ae) && ae.id === 'vPitch') return; // nicht beim Schieben neu aufbauen
   el.innerHTML = h;

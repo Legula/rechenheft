@@ -21,6 +21,12 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Höchstens so viele Anfragen an Paul pro Tag (Kostenbremse)
       WACHE_LIMIT: "60"
+      # Vorlese-Stimme "Martin" (Kokoro): der Container "stimme-martin" des Familienplaners wird mitbenutzt
+      # (Netz familienplaner_default, siehe unten). Läuft er nicht, liest Piper (Thorsten) vor. "aus" = Martin nicht nutzen.
+      KOKORO_URL: ${KOKORO_URL:-http://stimme-martin:8881}
+    networks:
+      - default
+      - familienplaner
     volumes:
       - ./:/var/www/html:ro
       - rechenheft-daten:/data
@@ -41,3 +47,10 @@ services:
 
 volumes:
   rechenheft-daten:
+
+networks:
+  # Netz des Familienplaners: dort läuft der Container "stimme-martin". Es muss schon existieren,
+  # sonst startet das Projekt nicht. Ohne Familienplaner diesen Block und "- familienplaner" oben löschen.
+  familienplaner:
+    external: true
+    name: familienplaner_default
