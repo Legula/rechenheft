@@ -40,7 +40,7 @@ $cache = $ordner . '/cache';
 $lock = $ordner . '/einrichtung.lock';
 
 // Kokoro-Martin (eigener Container, siehe kokoro/LIESMICH.md)
-$MARTIN = ['martin', 'Martin (Kokoro): sehr natürliche Männerstimme, braucht den Zusatz-Container'];
+$MARTIN = ['martin', 'Martin (Kokoro): sehr natürliche Männerstimme'];
 $kokoroUrl = trim((string)getenv('KOKORO_URL'));
 if ($kokoroUrl === '') $kokoroUrl = 'http://host.docker.internal:8881';
 if (strtolower($kokoroUrl) === 'aus') $kokoroUrl = '';
@@ -128,8 +128,9 @@ function zustand($k) {
     $liste = [];
     if ($kokoroUrl !== '') {
         $ko = kokoroOk();
-        $liste[] = ['key' => $MARTIN[0], 'label' => $MARTIN[1], 'mb' => 0, 'ready' => $ko, 'extern' => true]
-            + ($ko ? [] : ['hint' => 'Container nicht erreichbar, bis dahin liest ' . ucfirst($ersatz) . ' vor']);
+        // Martin wird nicht heruntergeladen: ready = true (kein Ladehinweis), der Zustand steht im Namen
+        $liste[] = ['key' => $MARTIN[0], 'label' => $MARTIN[1] . ($ko ? ' (Container läuft)' : ' (Container nicht erreichbar, bis dahin liest ' . ucfirst($ersatz) . ' vor)'),
+            'mb' => 0, 'ready' => true, 'extern' => true, 'ok' => $ko];
     }
     foreach ($STIMMEN as $key => $s) $liste[] = ['key' => $key, 'label' => $s[2], 'mb' => $s[3], 'ready' => stimmeDa($key)];
     $z = ['voice' => $k, 'default' => $standard, 'voices' => $liste];
