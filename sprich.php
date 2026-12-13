@@ -1,7 +1,7 @@
 <?php
 // Vorlese-Stimme vom Server, für Tablets ohne eigene Sprachausgabe (z. B. Amazon Fire im Kinderprofil).
 // Nutzt Piper (offline, kostenlos, läuft auf x86 und ARM) mit deutschen Stimmen.
-// Dazu kommt "Martin" (Kokoro-82M, deutsch): läuft in einem eigenen kleinen Container (Ordner kokoro/ im Repo)
+// Dazu kommt "Martin" (Kokoro-82M, deutsch): läuft als eigener Dienst "martin" (docker-compose.yml, Image aus dem Familienplaner)
 // mit OpenAI-kompatiblem /v1/audio/speech. Ist der Container nicht erreichbar, liest die Piper-Ersatzstimme vor.
 // Piper und jede Stimme lädt diese Datei beim ersten Bedarf selbst herunter (Programm ca. 25 MB,
 // Stimme 20 bis 115 MB) in den Datenordner (Docker-Volume). Danach braucht das Vorlesen kein Internet mehr.
@@ -14,8 +14,9 @@
 //   SPRICH_STIMME  Standardstimme (Schlüssel aus der Liste unten, z. B. thorsten_froh), Standard thorsten
 //   SPRICH_BIN     eigener Pfad zum piper-Programm (dann wird es nicht heruntergeladen)
 //   SPRICH_AUS     "1" schaltet die Server-Stimme ab
-//   KOKORO_URL     Adresse des Martin-Containers, Standard http://host.docker.internal:8881 ("aus" = nicht nutzen)
-//   KOKORO_TEMPO   Grundtempo für Martin (Standard 1.125 wie im Modell empfohlen), wird mit dem App-Tempo multipliziert
+//   KOKORO_URL     Adresse des Martin-Containers, Standard http://martin:8881 ("aus" = nicht nutzen)
+//   KOKORO_TEMPO   Grundtempo für Martin (Standard 1.125), mal App-Tempo, als "speed" mitgeschickt (das Familienplaner-Image
+//                  ignoriert es und nutzt sein eigenes MARTIN_TEMPO)
 //   SPRICH_ERSATZ  Piper-Stimme, die einspringt, wenn Martin nicht erreichbar ist (Standard thorsten)
 
 header('X-Content-Type-Options: nosniff');
@@ -39,10 +40,10 @@ $bin = getenv('SPRICH_BIN') ?: ($ordner . '/piper/piper');
 $cache = $ordner . '/cache';
 $lock = $ordner . '/einrichtung.lock';
 
-// Kokoro-Martin (eigener Container, siehe kokoro/LIESMICH.md)
+// Kokoro-Martin (Dienst "martin" in docker-compose.yml)
 $MARTIN = ['martin', 'Martin (Kokoro): sehr natürliche Männerstimme'];
 $kokoroUrl = trim((string)getenv('KOKORO_URL'));
-if ($kokoroUrl === '') $kokoroUrl = 'http://host.docker.internal:8881';
+if ($kokoroUrl === '') $kokoroUrl = 'http://martin:8881';
 if (strtolower($kokoroUrl) === 'aus') $kokoroUrl = '';
 $kokoroUrl = preg_replace('~/+(v1/?)?$~', '', $kokoroUrl);
 $ersatz = isset($STIMMEN[(string)getenv('SPRICH_ERSATZ')]) ? (string)getenv('SPRICH_ERSATZ') : 'thorsten';

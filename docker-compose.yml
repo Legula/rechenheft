@@ -21,12 +21,9 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Höchstens so viele Anfragen an Paul pro Tag (Kostenbremse)
       WACHE_LIMIT: "60"
-      # Vorlese-Stimme "Martin" (Kokoro) aus dem Zusatz-Projekt im Ordner kokoro/. Läuft er nicht, liest Piper vor.
-      # Andere Synology-Adresse eintragen, falls nötig, z. B. http://192.168.178.20:8881; "aus" = Martin nicht nutzen.
-      KOKORO_URL: ${KOKORO_URL:-http://host.docker.internal:8881}
-    # Damit der Container den Martin-Container auf derselben Synology unter host.docker.internal findet
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      # Vorlese-Stimme "Martin" (Kokoro) aus dem Dienst "martin" unten. Läuft er nicht, liest Piper (Thorsten) vor.
+      # "aus" = Martin nicht nutzen.
+      KOKORO_URL: ${KOKORO_URL:-http://martin:8881}
     volumes:
       - ./:/var/www/html:ro
       - rechenheft-daten:/data
@@ -44,6 +41,15 @@ services:
         </FilesMatch>
         CONF
         exec apache2-foreground
+
+  # Stimme "Martin" (Kokoro-82M, deutsch, ONNX, Apache 2.0): fertiges Image aus dem Familienplaner
+  # (OpenAI-kompatibel POST /v1/audio/speech, nur amd64). Nur im Docker-Netz des Projekts erreichbar, kein Port nach außen.
+  # Braucht etwa 1 GB Arbeitsspeicher. Ohne diesen Dienst liest Piper vor.
+  martin:
+    image: ghcr.io/legula/familienplaner-stimme-martin:latest
+    container_name: rechenheft-martin
+    restart: unless-stopped
+    mem_limit: 1g
 
 volumes:
   rechenheft-daten:
