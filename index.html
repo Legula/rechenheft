@@ -1041,6 +1041,93 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
   section:not([hidden]) > *, .cards > *, .stars b, .dg-dots i.on, .feedback, .choices button.right, .progress i.now { animation: none !important; }
   .topic, .btn, .ico, .pad button, .choices button, .dcard, .back { transition: none !important; }
 }
+/* ---------- Uhr und Wecker ---------- */
+.zeit-card { flex-direction: row; align-items: center; gap: 16px; text-align: left; width: 100%; background: linear-gradient(120deg, #eafaf2, #cdeedd); border-color: #9fd3b8; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #3c8f65; position: relative; }
+.zeit-card > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; align-items: flex-start; }
+.zeit-card .badge { align-self: flex-start !important; }
+.zeit-card.laeuft .badge { background: #1f2a44 !important; color: #ffffff !important; border-color: #1f2a44 !important; }
+.zeit-card .ico { flex: none; width: 84px !important; height: 84px !important; filter: drop-shadow(0 6px 8px rgba(28,37,64,.18)); }
+.zt-tabs { display: flex; gap: 10px; }
+.zt-tabs button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; font-family: var(--f-display); font-weight: 800; font-size: 1.35rem; border-radius: 18px; border: 3px solid var(--line); background: var(--card); color: var(--ink); box-shadow: var(--sh-1); }
+.zt-tabs button span { font-size: 1.8rem; line-height: 1; }
+.zt-tabs button[data-zt-tab="t"] { background: #ffe2bd; color: #1f2a44; border-color: #f3b56b; }
+.zt-tabs button[data-zt-tab="w"] { background: #e6dcff; color: #1f2a44; border-color: #b9a2f2; }
+.zt-tabs button[data-zt-tab="t"][aria-pressed="true"] { background: #ffb44f; border-color: #1f2a44; box-shadow: 0 5px 0 #1f2a44; }
+.zt-tabs button[data-zt-tab="w"][aria-pressed="true"] { background: #b89bff; border-color: #1f2a44; box-shadow: 0 5px 0 #1f2a44; }
+.zt-set { display: grid; grid-template-columns: 1fr; gap: 14px; justify-items: center; text-align: center; }
+.zt-set h2 { margin: 0; }
+.zt-dial { width: min(260px, 70vw); }
+.zt-side { display: flex; flex-direction: column; gap: 14px; align-items: center; width: 100%; }
+.zt-dial svg { width: 100%; height: auto; display: block; }
+.zt-big { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.zt-sub { font-size: 1.15rem; font-weight: 700; }
+.zt-quick { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; }
+.zt-quick button { min-width: 78px; min-height: 56px; padding: 6px 10px; border-radius: 16px; border: 3px solid var(--line); background: var(--card); color: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; line-height: 1.05; }
+.zt-quick button small { display: block; font-size: .85rem; font-weight: 700; }
+.zt-quick button { color: #1f2a44; border-color: rgba(31,42,68,.18); box-shadow: 0 3px 0 rgba(31,42,68,.18); }
+.zt-quick button:nth-child(6n+1) { background: #ffd9d6; } .zt-quick button:nth-child(6n+2) { background: #ffe6bf; } .zt-quick button:nth-child(6n+3) { background: #fff2a8; }
+.zt-quick button:nth-child(6n+4) { background: #d3f3c6; } .zt-quick button:nth-child(6n+5) { background: #cdeaff; } .zt-quick button:nth-child(6n) { background: #e7dcff; }
+.zt-quick button[aria-pressed="true"] { border-color: #1f2a44; box-shadow: 0 0 0 2px #1f2a44 inset, 0 4px 0 #1f2a44; transform: translateY(-2px); }
+.zt-step { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.zt-rb { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #1f2a44; background: #ffd23f; color: #1f2a44; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; line-height: 1; box-shadow: var(--sh-1); display: inline-flex; align-items: center; justify-content: center; }
+.zt-rb:disabled { opacity: .35; }
+.zt-rb:active { transform: scale(.94); }
+.zt-wtime { display: grid; grid-template-columns: auto auto auto; gap: 6px 14px; align-items: center; justify-items: center; }
+.zt-wtime .zt-big { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+.zt-wtime small { font-weight: 700; font-size: .95rem; }
+.zt-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.zt-say { font-size: 1.2rem; font-weight: 700; margin: 0; }
+.zt-warn { background: #fff3cf; color: #4a3600; border: 2px solid #e0b43a; border-radius: 14px; padding: 10px 14px; font-weight: 700; margin: 0; }
+.zt-opts .chopt { flex: 1 1 104px; }
+.zt-opts .chopt .zt-e { font-size: 2rem; line-height: 1.1; }
+.zt-opts .chopt .zt-f { width: 64px; display: block; }
+.zt-opts .chopt .zt-f svg { width: 100%; height: auto; display: block; }
+.zt-go { font-size: 1.6rem; padding: 16px 40px; min-width: 240px; background: #23874d; color: #ffffff; box-shadow: 0 5px 0 #145a31; }
+.zt-set { border-top: 8px solid #ffb44f; }
+.zt-set.w { border-top-color: #b89bff; }
+.zt-run { border-top: 8px solid #e03b3b; }
+.zt-opts h4 { color: var(--ink); }
+.zt-opts .chrow .chopt { color: #1f2a44; border-color: rgba(31,42,68,.16); box-shadow: 0 3px 0 rgba(31,42,68,.16); }
+.zt-opts .chrow .chopt:nth-child(6n+1) { background: #ffe0dc; } .zt-opts .chrow .chopt:nth-child(6n+2) { background: #ffeacb; } .zt-opts .chrow .chopt:nth-child(6n+3) { background: #fff4b8; }
+.zt-opts .chrow .chopt:nth-child(6n+4) { background: #dcf5d0; } .zt-opts .chrow .chopt:nth-child(6n+5) { background: #d6eeff; } .zt-opts .chrow .chopt:nth-child(6n) { background: #ece3ff; }
+.zt-opts .chrow .chopt[aria-pressed="true"] { border-color: #1f2a44; box-shadow: 0 0 0 2px #1f2a44 inset, 0 4px 0 #1f2a44; transform: translateY(-2px); }
+.zt-btns .zt-pa { background: #ffd23f; color: #1f2a44; box-shadow: 0 4px 0 #b8901a; }
+.zt-btns .zt-pa.weiter { background: #23874d; color: #ffffff; box-shadow: 0 4px 0 #145a31; }
+.zt-btns .zt-st { background: #ffd9d6; color: #1f2a44; border: 2px solid #c22b26; box-shadow: 0 4px 0 #c22b26; }
+.zt-go:disabled { opacity: .45; box-shadow: none; }
+.zt-run { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.zt-run .zt-dial { width: min(300px, 74vw); }
+.zt-run .zt-big { font-size: clamp(3rem, 13vw, 4.6rem); }
+.zt-runtop { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 640px; }
+.zt-runtop .mascot { width: 96px; }
+.zt-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.zt-btns .btn { min-width: 160px; }
+.zt-wake { font-size: .95rem; }
+.zt-pill { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 55; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; border: 2px solid #ffffff; background: #1f2a44; color: #ffffff; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; box-shadow: 0 6px 16px rgba(10,20,40,.35); }
+body.testing .zt-pill { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.zt-alarm { z-index: 80; background: rgba(10, 18, 34, .72); }
+.zt-acard { background: #fff6cc; color: #1f2a44; border: 5px solid #f0a800; border-radius: 28px; padding: 22px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 0 0 8px rgba(255, 210, 63, .35), 0 20px 40px rgba(0,0,0,.4); animation: popin .4s cubic-bezier(.3, 1.4, .5, 1) both, ztGlow 1.2s ease-in-out infinite alternate; }
+.zt-acard h2 { color: #1f2a44; margin: 0; font-size: clamp(1.8rem, 7vw, 2.6rem); }
+.zt-acard p { margin: 0; font-size: 1.25rem; font-weight: 700; color: #1f2a44; }
+.zt-acard .zt-small { font-size: 1rem; font-weight: 600; color: #3a4560; }
+.zt-afig { width: 150px; animation: ztHop .6s ease-in-out infinite alternate; }
+.zt-afig svg { width: 100%; height: auto; display: block; }
+.zt-bell { font-size: 2.6rem; line-height: 1; display: inline-block; animation: ztShake .25s linear infinite alternate; }
+.zt-acard .btn { background: #1f2a44; color: #ffffff; box-shadow: 0 4px 0 #0c1324; min-width: 220px; font-size: 1.5rem; }
+.zt-acard .btn.ghost { background: #ffffff; color: #1f2a44; border: 2px solid #1f2a44; box-shadow: 0 4px 0 #1f2a44; font-size: 1.15rem; min-width: 0; }
+@keyframes ztHop { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes ztShake { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes ztGlow { from { box-shadow: 0 0 0 6px rgba(255, 210, 63, .3), 0 20px 40px rgba(0,0,0,.4); } to { box-shadow: 0 0 0 16px rgba(255, 210, 63, .55), 0 20px 40px rgba(0,0,0,.4); } }
+@media (prefers-reduced-motion: reduce) { .zt-afig, .zt-bell, .zt-acard { animation: none; } }
+@media (orientation: landscape) and (min-width: 760px) {
+  .zt-set { grid-template-columns: minmax(220px, 300px) 1fr; align-items: center; text-align: left; justify-items: start; }
+  .zt-set > h2 { grid-column: 1 / -1; }
+  .zt-side { align-items: flex-start; }
+  .zt-side .zt-quick, .zt-side .zt-step { justify-content: flex-start; }
+  .zt-run { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; align-items: center; justify-items: center; }
+  .zt-run .zt-runtop { grid-column: 1 / -1; }
+  .zt-run .zt-side { grid-column: 2; }
+}
 </style>
 
 <div id="errbox" hidden style="margin:16px;padding:16px;border:3px solid #c73d3d;background:#fff;color:#1f2a44;border-radius:12px;font:16px/1.4 sans-serif"></div>
@@ -1064,6 +1151,7 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <button class="topic play fall-card" id="toFall"><span class="fall-ico" id="fallIco" aria-hidden="true"></span><div><h3>Pauls Fälle</h3><p class="level" id="fallInfo">Löse Aufgaben, sammle Spuren und hilf Paul beim nächsten Fall.</p><div class="fall-bar" aria-hidden="true"><i id="fallBar"></i></div><span class="badge" id="fallBadge"></span></div></button>
   <div class="ehrgeiz" id="ehrgeiz"></div>
   <button class="topic badges-link" id="toBadges"><div class="row" style="gap:10px;flex-wrap:nowrap"><span id="badgeMini"></span><div><h3>Abzeichen</h3><p class="level" id="badgeCount"></p></div></div></button>
+  <button class="topic play zeit-card" id="toZeit"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18a9 9 0 0 1 13-11M54 18a9 9 0 0 0-13-11" fill="none" stroke="#d64541" stroke-width="5" stroke-linecap="round"/><path d="M18 56l5-6M46 56l-5-6" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="34" r="22" fill="#ffffff" stroke="#d64541" stroke-width="5"/><path d="M32 34V20" stroke="#1d72b0" stroke-width="3.5" stroke-linecap="round"/><path d="M32 34l9 5" stroke="#c73d3d" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="34" r="3" fill="#1f2a44"/><circle cx="32" cy="7" r="3.5" fill="#d64541"/></svg><div><h3>Uhr und Wecker</h3><p class="level" id="zeitInfo">Stell dir selbst eine Eieruhr oder einen Wecker.</p><span class="badge" id="zeitBadge">Olaf passt auf die Zeit auf</span></div></button>
   <h2>Spielzimmer</h2>
   <div class="cards">
     <button class="topic play" id="playChase">
@@ -1298,6 +1386,32 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <div class="badgegrid" id="badgeGrid"></div>
 </section>
 
+<!-- UHR UND WECKER -->
+<section id="v-zeit" hidden>
+  <div class="row" style="justify-content:space-between"><button class="back" data-go="home">← Zurück</button><span class="badge">Uhr und Wecker</span></div>
+  <div id="ztSetup" style="display:flex;flex-direction:column;gap:16px">
+    <div class="zt-tabs" role="group" aria-label="Eieruhr oder Wecker">
+      <button data-zt-tab="t" aria-pressed="true"><span aria-hidden="true">⏳</span>Eieruhr</button>
+      <button data-zt-tab="w" aria-pressed="false"><span aria-hidden="true">⏰</span>Wecker</button>
+    </div>
+    <div class="sheet zt-set" id="ztPane"></div>
+    <div class="sheet zt-opts"><div class="chopts" style="max-width:none" id="ztOpts"></div></div>
+    <div class="row" style="justify-content:center"><button class="btn zt-go" id="ztGo">Los geht's!</button></div>
+    <p class="muted" style="text-align:center;margin:0">Lass das Rechenheft offen. Du darfst üben oder spielen, die Uhr läuft weiter. Wenn die Zeit um ist, klingelt es.</p>
+  </div>
+  <div class="sheet zt-run" id="ztRun" hidden>
+    <div class="zt-runtop"><div class="mascot" id="ztRunFig"></div><p class="bubble" id="ztRunSay"></p></div>
+    <div class="zt-dial" id="ztRunDial"></div>
+    <div class="zt-side">
+      <div class="zt-big" id="ztRunLeft" aria-live="off">0:00</div>
+      <p class="zt-say" id="ztRunInfo"></p>
+      <div class="zt-btns"><button class="btn zt-pa" id="ztPause">Pause</button><button class="btn zt-st" id="ztStop">Ausschalten</button></div>
+      <button class="btn" data-go="home">Zurück zum Heft</button>
+      <p class="muted zt-wake" id="ztWakeMsg"></p>
+    </div>
+  </div>
+</section>
+
 <!-- ELTERN-SPERRE -->
 <section id="v-gate" hidden>
   <button class="back" data-go="home">← Zurück</button>
@@ -1363,6 +1477,12 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <div class="row"><button class="btn ghost" id="testBtn">Testmodus starten</button><span class="muted">Alles ausprobieren mit 999 Sternen, ohne Philians Stand zu verändern.</span></div>
     <div class="row"><button class="btn ghost" id="resetAsk">Alles zurücksetzen</button>
       <span id="resetConfirm" hidden class="row"><span class="danger">Wirklich alles löschen?</span><button class="btn" id="resetYes">Ja, löschen</button><button class="btn ghost" id="resetNo">Nein</button></span></div>
+  </div>
+  <div class="sheet">
+    <h3>Uhr und Wecker</h3>
+    <div class="row"><input type="checkbox" id="ztOnIn" style="width:24px;height:24px"><label for="ztOnIn">Uhr und Wecker auf der Startseite zeigen (Philian stellt Eieruhr oder Wecker selbst)</label></div>
+    <div class="row"><label for="ztMaxIn">Längste Zeit</label><select id="ztMaxIn"></select></div>
+    <p class="muted">Gilt für Eieruhr und Wecker auf allen Geräten. Der Wecker klingelt nur, solange das Rechenheft im Browser offen ist. Der Bildschirm wird dafür wach gehalten, das braucht Akku. Ton gibt es, weil Philian beim Stellen auf „Los“ tippt. Sterne gibt es dafür keine.</p>
   </div>
   </div>
 </section>
@@ -1455,6 +1575,7 @@ function mergeState(L, R) {
   pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
   ehMerge(o, R); // Rekorde: kürzeste Bestzeit, beste Woche, längste Serie
   bkMerge(o, R); // Fahrrad-Rallye: Bestzeit, Pokale, Blumen
+  ztMerge(o, R); // Uhr und Wecker: nur die Eltern-Einstellung
   mMerge(o, R); // Geschenkte Sterne: Protokoll vereinigen (die Sterne selbst stecken in den Gerätezählern)
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
@@ -2068,8 +2189,8 @@ var THEMES = {
 };
 
 /* ---------- Navigation ---------- */
-var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike'];
-function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); window.scrollTo(0, 0); }
+var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike', 'zeit'];
+function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); ztPill(); window.scrollTo(0, 0); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-go]'); if (t) { stopGame(); go(t.getAttribute('data-go')); } });
 
 function renderHome() {
@@ -2110,7 +2231,7 @@ function renderHome() {
   $('skyBadge').textContent = shr ? 'Heute fliegt eine Sternschnuppe!' : 'Sternschnuppen-Serie: ' + (S.sky.shoot.streak || 0) + (S.sky.shoot.streak === 1 ? ' Tag' : ' Tage');
   $('skyInfo').textContent = skb < SKY_BUILD.length ? 'Bau eine Sternwarte auf dem Berg: ' + skb + ' von ' + SKY_BUILD.length + ' Teilen' : 'Kauf Planeten und entdecke Sternbilder: ' + skyCount(SKY_CON, S.sky.con) + ' von ' + SKY_CON.length;
   $('buildBadge').textContent = bp.idx ? bp.idx + (bp.idx === 1 ? ' Bauwerk fertig' : ' Bauwerke fertig') : 'Bau dein erstes Haus';
-  bkHome();
+  bkHome(); ztHome();
 }
 $('topicCards').addEventListener('click', function (e) { var b = e.target.closest('[data-topic]'); if (b) openLearn(b.getAttribute('data-topic')); });
 
@@ -4507,7 +4628,7 @@ function renderParents() {
   $('rewDone').hidden = !rw; if (rw) $('rewDone').textContent = 'Eingelöst, Ziel entfernen' + (rw.have ? ' (zieht ' + rw.have + ' ★ ab)' : '');
   $('bremseIn').value = String(bremseN()); var rt = repToday(), ft = S.history.filter(function (h) { return h.free && h.level !== 'test' && hKey(h.d) === hKey(Date.now()); }).length;
   $('bremseNow').textContent = 'Heute: ' + rt + (rt === 1 ? ' Wiederholungsrunde' : ' Wiederholungsrunden') + (ft ? ', davon ' + ft + ' ohne Sterne' : '') + '.';
-  $('nameIn').value = S.name; $('codeIn').value = SYNC.code; $('silbenIn').checked = S.silben !== false; $('dressIn').checked = !dEnsure().off; $('skinIn').checked = !dEnsure().skinOff; showSync();
+  $('nameIn').value = S.name; $('codeIn').value = SYNC.code; $('silbenIn').checked = S.silben !== false; $('dressIn').checked = !dEnsure().off; $('skinIn').checked = !dEnsure().skinOff; ztParents(); showSync();
   var h = '<div class="sheet"><h3>Überblick</h3><div class="kv"><div><span>Sterne</span><strong>' + stars() + '</strong></div><div><span>Runden gesamt</span><strong>' + S.history.length + '</strong></div><div><span>Rudi erwischt</span><strong>' + (S.best.caught || 0) + '×</strong></div><div><span>Bausteine gesetzt</span><strong>' + bricksPlaced() + '</strong></div><div><span>Schnellste Keks-Jagd</span><strong>' + (S.best.chase ? S.best.chase + ' s' : '–') + '</strong></div><div><span>Krümel-Rekord</span><strong>' + (S.best.crumbs || '–') + '</strong></div><div><span>Kleiderschrank</span><strong>' + Object.keys(dEnsure().own).length + ' Teile' + (dEnsure().off ? ' (ausgeschaltet)' : '') + '</strong></div><div><span>Sternwarte</span><strong>' + skyBuilt() + ' / ' + SKY_BUILD.length + '</strong></div><div><span>Sternschnuppen-Serie</span><strong>' + (skyEnsure().shoot.streak || 0) + ' (beste ' + (S.sky.shoot.best || 0) + ')</strong></div><div><span>Zahlendreher (letzte 20 Runden)</span><strong>' + swapCount() + '</strong></div></div><p class="muted">Zahlendreher heißt: Zehner und Einer vertauscht, z. B. 34 statt 43. Philian bekommt dann einen Tipp mit Stangen und Würfeln. Üben lässt sich das im Thema „Zehner und Einer“.</p></div>';
   Object.keys(THEMES).forEach(function (k) {
     var T = THEMES[k], hist = S.history.filter(function (x) { return x.theme === k; }), last5 = hist.slice(-5);
@@ -6432,8 +6553,337 @@ function fixShapes(x, key) {
   return x;
 }
 S = fixShapes(S);
+/* ---------- Uhr und Wecker ----------
+   Philian stellt selbst eine Eieruhr (Minuten) oder einen Wecker (Uhrzeit an der analogen Uhr).
+   Auswahl und laufender Wecker liegen nur auf diesem Gerät (KEY-zeit). Abgeglichen wird nur die Eltern-Einstellung
+   S.zeit {off, max (Minuten)} nach S.at.zeit, ein Objekt, keine Listen.
+   Die Restzeit wird immer aus dem Ziel-Zeitstempel berechnet, nie durch Mitzählen. So stimmt sie auch, wenn der Browser
+   im Hintergrund pausiert oder die Seite neu lädt. Ton über WebAudio, freigeschaltet beim Tipp auf „Los“ (Amazon Kids
+   sperrt Ton ohne Tipp). Bildschirm wach halten: Wake Lock; ohne HTTPS (Synology im Heimnetz) gibt es den nicht,
+   dann läuft ein stummes Mini-Video (Verfahren und Videodaten aus NoSleep.js, MIT-Lizenz). Keine Sterne. */
+var ZT_KEY = KEY + '-zeit';
+var ZT_LBL = [
+  { id: 'frei', e: '⏳', n: 'Einfach so', end: 'Die Zeit ist um!' },
+  { id: 'spiel', e: '🧸', n: 'Spielen', end: 'Die Spielzeit ist um.' },
+  { id: 'pause', e: '🍎', n: 'Pause', end: 'Die Pause ist vorbei.' },
+  { id: 'lesen', e: '📖', n: 'Lesen', end: 'Die Lesezeit ist um.' },
+  { id: 'haus', e: '✏️', n: 'Hausaufgaben', end: 'Die Hausaufgaben-Zeit ist um.' },
+  { id: 'zahn', e: '🦷', n: 'Zähne putzen', end: 'Fertig geputzt. Super!' },
+  { id: 'raeum', e: '🧹', n: 'Aufräumen', end: 'Die Aufräum-Zeit ist um.' },
+  { id: 'tv', e: '📺', n: 'Fernsehen', end: 'Die Fernseh-Zeit ist um.' },
+  { id: 'los', e: '👟', n: 'Losgehen', end: 'Jetzt geht es los!' }
+];
+var ZT_SND = [{ id: 'glocke', n: 'Glöckchen', e: '🔔' }, { id: 'kuckuck', n: 'Kuckuck', e: '🐦' }, { id: 'fanfare', n: 'Fanfare', e: '🎺' }];
+var ZT_QUICK = [1, 2, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240];
+var ZT_MAXS = [15, 30, 60, 120, 240, 720];
+var ZT_WEBM = 'data:video/webm;base64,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';
+var ZT_MP4 = 'data:video/mp4;base64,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';
+var ZT = { ac: null, tick: null, ring: null, wl: null, vid: null, wake: '', shown: '' };
+
+function ztSet() { if (!S.zeit || typeof S.zeit !== 'object' || Array.isArray(S.zeit)) S.zeit = {}; if (ZT_MAXS.indexOf(+S.zeit.max) < 0) S.zeit.max = 60; return S.zeit; }
+function ztOn() { return !ztSet().off; }
+function ztMax() { return ztSet().max; }
+function ztMerge(o, R) {
+  var rz = R.zeit; if (!rz || typeof rz !== 'object' || Array.isArray(rz)) return;
+  var Ra = R.at || {};
+  if ((Ra.zeit || 0) > (o.at.zeit || 0)) { o.zeit = { off: !!rz.off, max: ZT_MAXS.indexOf(+rz.max) >= 0 ? +rz.max : 60 }; o.at.zeit = Ra.zeit; }
+}
+function ztLoad() {
+  var o = null; try { o = JSON.parse(lsGet(ZT_KEY) || 'null'); } catch (e) {}
+  if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+  if (o.tab !== 'w') o.tab = 't';
+  if (!(o.dur >= 1 && o.dur <= 720)) o.dur = 10;
+  if (o.fig !== 'p') o.fig = 'o';
+  if (!ZT_SND.some(function (x) { return x.id === o.snd; })) o.snd = 'glocke';
+  if (!ZT_LBL.some(function (x) { return x.id === o.lbl; })) o.lbl = 'frei';
+  if (o.run && (typeof o.run !== 'object' || !(o.run.dur > 0))) o.run = null;
+  return o;
+}
+var ZO = ztLoad();
+function ztSave() { lsSet(ZT_KEY, JSON.stringify(ZO)); }
+function ztLbl(id) { for (var i = 0; i < ZT_LBL.length; i++) if (ZT_LBL[i].id === id) return ZT_LBL[i]; return ZT_LBL[0]; }
+function ztFigName(f) { return f === 'p' ? 'Paul' : 'Olaf'; }
+function ztFig(f, mood) { return f === 'p' ? paulSVG('happy', null, true) : owlSVG(mood || 'happy', null, true); }
+function z2(n) { return (n < 10 ? '0' : '') + n; }
+function ztHM(t) { var d = new Date(t); return d.getHours() + ':' + z2(d.getMinutes()); }
+/* „7 Minuten“, „1 Stunde und 5 Minuten“ */
+function ztDurWords(min) {
+  min = Math.round(min); var h = Math.floor(min / 60), m = min % 60, a = [];
+  if (h) a.push(h === 1 ? '1 Stunde' : h + ' Stunden');
+  if (m || !h) a.push(m === 1 ? '1 Minute' : m + ' Minuten');
+  return a.join(' und ');
+}
+function ztShort(min) { return min < 60 ? min + '<small>Min.</small>' : (min % 60 ? (min / 60).toLocaleString('de-DE') : min / 60) + '<small>' + (min === 60 ? 'Stunde' : 'Stunden') + '</small>'; }
+function ztClockLeft(ms) {
+  var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return h ? h + ':' + z2(m) + ':' + z2(x) : m + ':' + z2(x);
+}
+/* Für das Kind: grob und freundlich, ab 2 Minuten in ganzen Minuten */
+function ztLeftWords(ms) {
+  var s = Math.ceil(ms / 1000);
+  if (s <= 60) return 'Gleich ist es so weit!';
+  if (s < 120) return 'Noch etwa 1 Minute.';
+  return 'Noch ' + ztDurWords(Math.ceil(s / 60)) + '.';
+}
+function ztDayPart(h) { return h < 5 ? 'nachts' : h < 10 ? 'morgens' : h < 12 ? 'vormittags' : h < 14 ? 'mittags' : h < 18 ? 'nachmittags' : h < 22 ? 'abends' : 'nachts'; }
+
+/* Zeitscheibe wie bei einem Zeit-Timer: Die rote Fläche ist die Zeit, die noch übrig ist (ganz rund = 60 Minuten). */
+function ztDisc(left, label) {
+  var min = Math.max(0, left / 60000), full = Math.floor(min / 60 + 1e-9), part = min - full * 60;
+  var s = '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(label || ('Noch ' + ztDurWords(Math.ceil(min)))) + '">';
+  s += '<circle cx="100" cy="100" r="94" fill="var(--card)" stroke="#ffb44f" stroke-width="8"/><circle cx="100" cy="100" r="98" fill="none" stroke="#1f2a44" stroke-width="2"/>';
+  if (full >= 1) s += '<circle cx="100" cy="100" r="68" fill="#f4a9a6"/>';
+  if (part >= 59.98) s += '<circle cx="100" cy="100" r="68" fill="#e03b3b"/>';
+  else if (part > 0.005) {
+    var a = part / 60 * 2 * Math.PI, x = 100 + 68 * Math.sin(a), y = 100 - 68 * Math.cos(a);
+    s += '<path d="M100 100L100 32A68 68 0 ' + (part > 30 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2) + 'Z" fill="#e03b3b"/>';
+    s += '<line x1="100" y1="100" x2="' + x.toFixed(2) + '" y2="' + y.toFixed(2) + '" stroke="#8f1d1d" stroke-width="3" stroke-linecap="round"/>';
+  }
+  for (var i = 0; i < 60; i++) { var b = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = big ? 70 : 73; s += '<line x1="' + (100 + r1 * Math.sin(b)).toFixed(1) + '" y1="' + (100 - r1 * Math.cos(b)).toFixed(1) + '" x2="' + (100 + 77 * Math.sin(b)).toFixed(1) + '" y2="' + (100 - 77 * Math.cos(b)).toFixed(1) + '" stroke="var(--ink)" stroke-width="' + (big ? 2.6 : 1) + '"/>'; }
+  for (var k = 0; k < 12; k++) { var c = k * 30 * Math.PI / 180; s += '<text x="' + (100 + 87 * Math.sin(c)).toFixed(1) + '" y="' + (100 - 87 * Math.cos(c) + 5).toFixed(1) + '" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="' + (k ? 14 : 13) + '" fill="var(--ink)">' + (k ? k * 5 : 60) + '</text>'; }
+  s += '<circle cx="100" cy="100" r="9" fill="var(--ink)"/>';
+  if (full >= 1) s += '<g><rect x="66" y="118" width="68" height="26" rx="13" fill="#1f2a44"/><text x="100" y="136" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#ffffff">+' + full + (full === 1 ? ' Stunde' : ' Std.') + '</text></g>';
+  return s + '</svg>';
+}
+
+/* ---- Wecker-Zeit: nächstes Vorkommen von wh:wm (heute oder morgen) ---- */
+function ztDefaultW() { var d = new Date(Date.now() + 15 * 60000); var m = Math.ceil(d.getMinutes() / 5) * 5, h = d.getHours(); if (m >= 60) { m = 0; h = (h + 1) % 24; } ZO.wh = h; ZO.wm = m; }
+function ztWTarget() {
+  var n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate(), ZO.wh, ZO.wm, 0, 0);
+  if (t.getTime() <= n.getTime() + 30000) t.setDate(t.getDate() + 1);
+  return t.getTime();
+}
+function ztSetupMs() { return ZO.tab === 'w' ? ztWTarget() - Date.now() : ZO.dur * 60000; }
+function ztTooLong() { return ztSetupMs() > ztMax() * 60000 + 30000; }
+
+/* ---- Ansicht: Einstellen ---- */
+function openZeit() { if (!ZO.run && (ZO.wh == null || ZO.wm == null)) ztDefaultW(); renderZeit(); go('zeit'); }
+function renderZeit() {
+  var run = ZO.run;
+  $('ztSetup').hidden = !!run; $('ztRun').hidden = !run;
+  if (run) { ztRunRender(true); return; }
+  if (ZO.dur > ztMax()) ZO.dur = ztMax();
+  document.querySelectorAll('[data-zt-tab]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-zt-tab') === ZO.tab)); });
+  ztPaneRender();
+  var o = '<div><h4>Wofür ist die Zeit?</h4><div class="chrow" role="group" aria-label="Wofür">';
+  ZT_LBL.forEach(function (L) { o += '<button class="chopt" data-zt-lbl="' + L.id + '" aria-pressed="' + (ZO.lbl === L.id) + '"><span class="zt-e" aria-hidden="true">' + L.e + '</span><span>' + L.n + '</span></button>'; });
+  o += '</div></div><div><h4>Wer sagt Bescheid?</h4><div class="chrow" role="group" aria-label="Wer sagt Bescheid">';
+  ['o', 'p'].forEach(function (f) { o += '<button class="chopt" data-zt-fig="' + f + '" aria-pressed="' + (ZO.fig === f) + '"><span class="zt-f" aria-hidden="true">' + ztFig(f) + '</span><span>' + ztFigName(f) + '</span></button>'; });
+  o += '</div></div><div><h4>Welcher Klingelton? <span class="muted" style="font-weight:600;font-size:.95rem">(Antippen zum Anhören)</span></h4><div class="chrow" role="group" aria-label="Klingelton">';
+  ZT_SND.forEach(function (x) { o += '<button class="chopt" data-zt-snd="' + x.id + '" aria-pressed="' + (ZO.snd === x.id) + '"><span class="zt-e" aria-hidden="true">' + x.e + '</span><span>' + x.n + '</span></button>'; });
+  $('ztOpts').innerHTML = o + '</div></div>';
+}
+function ztPaneRender() {
+  var h = '', ms = ztSetupMs(), too = ztTooLong(), end = Date.now() + ms;
+  if (ZO.tab === 't') {
+    h += '<h2>Wie lange?</h2><div class="zt-dial">' + ztDisc(ZO.dur * 60000) + '</div><div class="zt-side">';
+    h += '<div class="zt-step"><button class="zt-rb" data-zt-d="-1" aria-label="1 Minute weniger"' + (ZO.dur <= 1 ? ' disabled' : '') + '>−1</button><div class="zt-big">' + ztDurWords(ZO.dur) + '</div><button class="zt-rb" data-zt-d="1" aria-label="1 Minute mehr"' + (ZO.dur >= ztMax() ? ' disabled' : '') + '>+1</button></div>';
+    h += '<div class="zt-quick" role="group" aria-label="Schnell wählen">';
+    ZT_QUICK.forEach(function (m) { if (m <= ztMax()) h += '<button data-zt-q="' + m + '" aria-pressed="' + (ZO.dur === m) + '">' + ztShort(m) + '</button>'; });
+    h += '</div><p class="zt-say">Dann klingelt es um ' + ztHM(end) + ' Uhr.</p></div>';
+  } else {
+    var h12 = ZO.wh % 12;
+    h += '<h2>Wann soll es klingeln?</h2><div class="zt-dial">' + clockSVG(h12, ZO.wm) + '</div><div class="zt-side">';
+    h += '<div class="zt-wtime"><small>Stunde</small><span></span><small>Minuten</small>';
+    h += '<button class="zt-rb" data-zt-w="h1" aria-label="1 Stunde später">▲</button><span></span><button class="zt-rb" data-zt-w="m5" aria-label="5 Minuten später">▲</button>';
+    h += '<span></span><div class="zt-big">' + z2(ZO.wh) + ':' + z2(ZO.wm) + '</div><span></span>';
+    h += '<button class="zt-rb" data-zt-w="h-1" aria-label="1 Stunde früher">▼</button><span></span><button class="zt-rb" data-zt-w="m-5" aria-label="5 Minuten früher">▼</button></div>';
+    var tomorrow = new Date(end).getDate() !== new Date().getDate();
+    h += '<p class="zt-say">' + (tomorrow ? 'Morgen ' : '') + clockWords(h12, ZO.wm).replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + ztDayPart(ZO.wh) + '</p>';
+    h += '<p class="muted" style="margin:0">Jetzt ist es ' + ztHM(Date.now()) + ' Uhr. Der Wecker klingelt in ' + ztDurWords(Math.max(1, Math.round(ms / 60000))) + '.</p></div>';
+  }
+  if (too) h += '<p class="zt-warn" style="grid-column:1/-1">So lange geht es leider nicht. Höchstens ' + ztDurWords(ztMax()) + '. Mama oder Papa können das ändern.</p>';
+  $('ztPane').innerHTML = h; $('ztPane').className = 'sheet zt-set' + (ZO.tab === 'w' ? ' w' : '');
+  $('ztGo').disabled = too;
+}
+$('ztPane').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.hasAttribute('data-zt-q')) ZO.dur = +b.getAttribute('data-zt-q');
+  else if (b.hasAttribute('data-zt-d')) ZO.dur = Math.max(1, Math.min(ztMax(), ZO.dur + +b.getAttribute('data-zt-d')));
+  else if (b.hasAttribute('data-zt-w')) {
+    var w = b.getAttribute('data-zt-w'), t = ZO.wh * 60 + ZO.wm + (w === 'h1' ? 60 : w === 'h-1' ? -60 : w === 'm5' ? 5 : -5);
+    t = (t + 1440) % 1440; ZO.wh = Math.floor(t / 60); ZO.wm = t % 60;
+  } else return;
+  ztSave(); ztPaneRender();
+});
+document.querySelector('.zt-tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-zt-tab]'); if (!b) return; ZO.tab = b.getAttribute('data-zt-tab'); if (ZO.tab === 'w' && (ZO.wh == null || ztWTarget() - Date.now() > 12 * 3600000)) ztDefaultW(); ztSave(); renderZeit(); });
+$('ztOpts').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-zt-lbl')) ZO.lbl = b.getAttribute('data-zt-lbl');
+  else if (b.hasAttribute('data-zt-fig')) ZO.fig = b.getAttribute('data-zt-fig');
+  else if (b.hasAttribute('data-zt-snd')) { ZO.snd = b.getAttribute('data-zt-snd'); ztTone(ZO.snd); }
+  else return;
+  ztSave(); renderZeit();
+});
+$('ztGo').addEventListener('click', function () {
+  if (ztTooLong()) { ztPaneRender(); return; }
+  ztAudio(); // Ton jetzt freischalten, solange der Finger auf dem Knopf ist
+  var ms = ztSetupMs(), now = Date.now();
+  ZO.run = { kind: ZO.tab, end: now + ms, dur: ms, lbl: ZO.lbl, fig: ZO.fig, snd: ZO.snd, set: now, paused: 0, rung: 0 };
+  ztSave(); ztWake(true); ztLoop(); renderZeit();
+  speak(ztFigName(ZO.fig) + ' passt jetzt auf die Zeit auf. Es klingelt um ' + ztHM(ZO.run.end) + ' Uhr.');
+});
+
+/* ---- Ansicht: läuft ---- */
+function ztLeft() { var r = ZO.run; return !r ? 0 : r.paused ? r.paused : r.end - Date.now(); }
+function ztRunRender(full) {
+  var r = ZO.run; if (!r) return;
+  var left = Math.max(0, ztLeft());
+  if (full) {
+    $('ztRunFig').innerHTML = ztFig(r.fig); $('ztRunFig').className = 'mascot' + (r.paused ? '' : ' bob');
+    var L = ztLbl(r.lbl);
+    $('ztRunSay').textContent = r.paused ? 'Pause! Die Uhr wartet auf dich. Tippe auf „Weiter“, dann läuft sie wieder.' : (r.lbl === 'frei' ? 'Ich passe auf die Zeit auf.' : L.e + ' ' + L.n + ': Ich passe auf die Zeit auf.') + ' Wenn die rote Fläche weg ist, klingelt es.';
+    $('ztPause').textContent = r.paused ? 'Weiter' : 'Pause'; $('ztPause').classList.toggle('weiter', !!r.paused);
+  }
+  $('ztRunDial').innerHTML = ztDisc(left);
+  $('ztRunLeft').textContent = ztClockLeft(left);
+  $('ztRunInfo').textContent = r.paused ? 'Angehalten · ' + ztLeftWords(left) : ztLeftWords(left) + ' Es klingelt um ' + ztHM(r.end) + ' Uhr.';
+  $('ztWakeMsg').textContent = r.paused ? '' : ZT.wake === 'ok' ? '💡 Der Bildschirm bleibt an, solange die Uhr läuft.' : ZT.wake === 'nein' ? 'Achtung: Bildschirm nicht ausschalten und das Rechenheft offen lassen, sonst kann es nicht klingeln.' : '';
+}
+$('ztPause').addEventListener('click', function () {
+  var r = ZO.run; if (!r) return;
+  ztAudio();
+  if (r.paused) { r.end = Date.now() + r.paused; r.paused = 0; ztWake(true); } else { r.paused = Math.max(1000, r.end - Date.now()); ztWake(false); }
+  ztSave(); ztRunRender(true); ztPill();
+});
+$('ztStop').addEventListener('click', function () { ztEnd(); renderZeit(); });
+function ztEnd() { ZO.run = null; ztSave(); ztRingStop(); ztWake(false); var a = $('ztAlarm'); if (a) a.remove(); ztPill(); if (!$('v-home').hidden) ztHome(); }
+
+/* ---- Kleine Anzeige unten rechts, solange die Uhr läuft (überall außer in der Uhr selbst) ---- */
+function ztPill() {
+  if (!ZO) return;
+  var r = ZO.run, el = $('ztPill'), show = r && !r.rung && $('v-zeit').hidden;
+  if (!show) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement('button'); el.id = 'ztPill'; el.className = 'zt-pill'; el.addEventListener('click', function () { stopGame(); openZeit(); }); document.body.appendChild(el); }
+  el.hidden = false; var t = (r.paused ? '⏸\uFE0F ' : '⏰ ') + ztClockLeft(ztLeft());
+  if (el.textContent !== t) { el.textContent = t; el.setAttribute('aria-label', 'Uhr: ' + ztLeftWords(ztLeft())); }
+}
+function ztHome() {
+  if (!ZO) return;
+  var c = $('toZeit'); if (!c) return;
+  c.hidden = !ztOn() && !ZO.run;
+  var r = ZO.run; c.classList.toggle('laeuft', !!r);
+  $('zeitBadge').textContent = r ? (r.paused ? 'Angehalten · ' : '⏰ Läuft · ') + ztLeftWords(ztLeft()).replace(/\.$/, '') : 'Olaf und Paul passen auf die Zeit auf';
+}
+
+/* ---- Takt: rechnet jedes Mal neu vom Zeitstempel aus ---- */
+function ztLoop() { if (!ZT.tick) ZT.tick = setInterval(ztTick, 250); ztTick(); }
+function ztTick() {
+  var r = ZO.run;
+  if (!r) { clearInterval(ZT.tick); ZT.tick = null; ztPill(); return; }
+  if (!r.paused && !r.rung && Date.now() >= r.end) { ztRing(); return; }
+  if (!$('v-zeit').hidden && !$('ztRun').hidden) ztRunRender(false);
+  ztPill();
+  if (!$('v-home').hidden) { var b = $('zeitBadge'); if (b && Math.floor(Date.now() / 1000) % 5 === 0) ztHome(); }
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden || !ZO.run) return; ztTick(); if (!ZO.run.paused && !ZO.run.rung) ztWake(true); });
+/* Nach Neuladen braucht der Ton wieder einen Tipp: der erste Tipp irgendwo schaltet ihn frei */
+['pointerdown', 'touchend', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (ZO.run && !ZO.run.paused) { if (!ZT.ac || ZT.ac.state !== 'running') ztAudio(); if (ZT.wake !== 'ok' && !ZO.run.rung) ztWake(true); } }, true); });
+
+/* ---- Bildschirm wach halten ---- */
+function ztWake(on) {
+  if (!on) { if (ZT.wl) { try { ZT.wl.release(); } catch (e) {} ZT.wl = null; } if (ZT.vid) { try { ZT.vid.pause(); } catch (e) {} } ZT.wake = ''; return; }
+  if (navigator.wakeLock && navigator.wakeLock.request) {
+    if (ZT.wl && !ZT.wl.released) return;
+    navigator.wakeLock.request('screen').then(function (l) { ZT.wl = l; ZT.wake = 'ok'; l.addEventListener && l.addEventListener('release', function () { if (ZT.wl === l) { ZT.wl = null; if (ZT.wake === 'ok') ZT.wake = ''; } }); if (!ZO.run || ZO.run.paused) ztWake(false); }).catch(function () { ztVid(); });
+    return;
+  }
+  ztVid();
+}
+function ztVid() {
+  try {
+    if (!ZT.vid) {
+      var v = document.createElement('video'); v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.setAttribute('title', 'Bildschirm wach halten');
+      v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
+      [['webm', ZT_WEBM], ['mp4', ZT_MP4]].forEach(function (x) { var s = document.createElement('source'); s.type = 'video/' + x[0]; s.src = x[1]; v.appendChild(s); });
+      v.addEventListener('loadedmetadata', function () { if (v.duration <= 1) v.loop = true; else v.addEventListener('timeupdate', function () { if (v.currentTime > .5) v.currentTime = Math.random(); }); });
+      document.body.appendChild(v); ZT.vid = v;
+    }
+    var p = ZT.vid.play();
+    if (p && p.then) p.then(function () { ZT.wake = 'ok'; }).catch(function () { ZT.wake = 'nein'; }); else ZT.wake = 'ok';
+  } catch (e) { ZT.wake = 'nein'; }
+}
+
+/* ---- Töne (WebAudio) ---- */
+function ztAudio() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    if (!ZT.ac) ZT.ac = new AC();
+    if (ZT.ac.state === 'suspended' && ZT.ac.resume) ZT.ac.resume();
+    var o = ZT.ac.createOscillator(), g = ZT.ac.createGain(); g.gain.value = 0; o.connect(g); g.connect(ZT.ac.destination); o.start(); o.stop(ZT.ac.currentTime + .05);
+    return ZT.ac;
+  } catch (e) { return null; }
+}
+var ZT_TUNES = {
+  glocke: { w: 'sine', n: [[1046.5, 0, .9], [1318.5, .16, .9], [1568, .32, .9], [2093, .48, 1.2], [1568, .9, .7], [2093, 1.06, 1.3]] },
+  kuckuck: { w: 'triangle', n: [[784, 0, .3], [659.3, .36, .55], [784, 1.1, .3], [659.3, 1.46, .6]] },
+  fanfare: { w: 'triangle', n: [[523.3, 0, .14], [523.3, .17, .14], [523.3, .34, .14], [659.3, .51, .4], [523.3, .95, .14], [659.3, 1.12, .14], [784, 1.29, .8]] }
+};
+function ztTone(id) {
+  var ac = ztAudio(), T = ZT_TUNES[id] || ZT_TUNES.glocke; if (!ac) return;
+  try {
+    var t0 = ac.currentTime + .06;
+    T.n.forEach(function (x) {
+      var o = ac.createOscillator(), g = ac.createGain(), t = t0 + x[1], d = x[2], bell = T.w === 'sine';
+      o.type = T.w; o.frequency.value = x[0];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(bell ? .26 : .22, t + .015);
+      if (bell) g.gain.exponentialRampToValueAtTime(.001, t + d); else { g.gain.setValueAtTime(.2, t + d * .8); g.gain.exponentialRampToValueAtTime(.001, t + d); }
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .05);
+      if (bell) { var o2 = ac.createOscillator(), g2 = ac.createGain(); o2.type = 'sine'; o2.frequency.value = x[0] * 2.76; g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.05, t + .01); g2.gain.exponentialRampToValueAtTime(.001, t + d * .5); o2.connect(g2); g2.connect(ac.destination); o2.start(t); o2.stop(t + d); }
+    });
+  } catch (e) {}
+}
+
+/* ---- Klingeln ---- */
+function ztRing() {
+  var r = ZO.run; if (!r) return;
+  var late = Date.now() - r.end;
+  if (late > 12 * 3600000) { ztEnd(); return; } // viel zu alt (Tablet lag über Nacht zu): still verwerfen
+  r.rung = Date.now(); ztSave(); ztWake(false); ztPill();
+  var L = ztLbl(r.lbl), who = ztFigName(r.fig), old = $('ztAlarm'); if (old) old.remove();
+  var el = document.createElement('div'); el.id = 'ztAlarm'; el.className = 'popup zt-alarm'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-labelledby', 'ztAH');
+  var snooze = ztMax() >= 5;
+  el.innerHTML = '<div class="popcard zt-acard"><span class="zt-bell" aria-hidden="true">⏰</span><div class="zt-afig">' + ztFig(r.fig, 'cheer') + '</div><h2 id="ztAH">Die Zeit ist um!</h2><p>' + (r.lbl === 'frei' ? '' : L.e + ' ') + esc(L.end) + '</p>' +
+    '<p class="zt-small">' + (late > 90000 ? 'Es hat schon um ' + ztHM(r.end) + ' Uhr geklingelt.' : who + ' sagt Bescheid. Gestellt um ' + ztHM(r.set) + ' Uhr.') + '</p>' +
+    '<button class="btn" id="ztOff">Ausschalten</button>' + (snooze ? '<button class="btn ghost" id="ztSnooze">Noch 5 Minuten</button>' : '') + '</div>';
+  document.body.appendChild(el);
+  $('ztOff').addEventListener('click', function () { ztEnd(); if (!$('v-zeit').hidden) renderZeit(); });
+  if (snooze) $('ztSnooze').addEventListener('click', function () {
+    var now = Date.now(); ztRingStop(); el.remove();
+    ZO.run = { kind: 't', end: now + 300000, dur: 300000, lbl: r.lbl, fig: r.fig, snd: r.snd, set: now, paused: 0, rung: 0 };
+    ztSave(); ztAudio(); ztWake(true); ztLoop(); if (!$('v-zeit').hidden) renderZeit(); else ztPill();
+  });
+  setTimeout(function () { try { $('ztOff').focus(); } catch (e) {} }, 50);
+  if (late > 10 * 60000) return; // längst vorbei: nur anzeigen, nicht mehr laut klingeln
+  ztRingStop();
+  var t0 = Date.now(), step = 0;
+  try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {}
+  function again() {
+    if (!ZO.run || !ZO.run.rung) return;
+    var t = Date.now() - t0;
+    if (t > 60000) { ZT.ring = null; return; } // nach einer Minute leise, das Bild bleibt
+    if (step === 1) { stopSpeak(); speak(who + ' sagt: ' + L.end); ZT.ring = setTimeout(again, 4200); step++; return; }
+    ztTone(ZO.run.snd); step++;
+    ZT.ring = setTimeout(again, step === 1 ? 2300 : 2900);
+  }
+  again();
+}
+function ztRingStop() { if (ZT.ring) { clearTimeout(ZT.ring); ZT.ring = null; } }
+function ztBusy() { return !!(ZO.run && ZO.run.rung); }
+/* Start: läuft noch eine Uhr von vorhin (Neuladen), weiterführen bzw. gleich klingeln */
+function ztResume() { if (!ZO.run) return; if (ZO.run.rung) { ZO.run.rung = 0; ZO.run.end = Math.min(ZO.run.end, Date.now()); } ztLoop(); if (!ZO.run) return; if (!ZO.run.paused) ztWake(true); }
+
+/* ---- Elternbereich ---- */
+function ztParents() {
+  $('ztOnIn').checked = ztOn();
+  $('ztMaxIn').innerHTML = ZT_MAXS.map(function (m) { return '<option value="' + m + '"' + (m === ztMax() ? ' selected' : '') + '>' + ztDurWords(m) + '</option>'; }).join('');
+}
+$('ztOnIn').addEventListener('change', function () { ztSet().off = !$('ztOnIn').checked; S.at.zeit = Date.now(); save(); });
+$('ztMaxIn').addEventListener('change', function () { ztSet().max = +$('ztMaxIn').value; S.at.zeit = Date.now(); save(); });
+$('toZeit').addEventListener('click', openZeit);
+
 ensure(); save(true); skApply();
-go('home');
+go('home'); ztResume();
 codeStart();
 
 /* Neue Version von selbst laden: Der Kinder-Browser lässt die Seite oft tagelang offen und lädt nie neu.
@@ -6446,7 +6896,7 @@ codeStart();
   function hash(t) { var x = 0; for (var i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) | 0; return x; }
   function progText(html) { var o = '<' + 'script>', c = '<' + '/script>', a = html.lastIndexOf(o), e = html.lastIndexOf(c); return a < 0 || e < a ? null : html.slice(a + o.length, e); } // Tags zerlegt, sonst endet hier der Skriptblock
   var sc = document.scripts, mine = hash(sc[sc.length - 1].textContent), neu = false;
-  function idle() { return !document.hidden && !$('v-home').hidden; }
+  function idle() { return !document.hidden && !$('v-home').hidden && !ztBusy(); }
   function reload() {
     var last = +(lsGet(RK) || 0); if (Date.now() - last < 600000) return;
     lsSet(RK, String(Date.now()));
