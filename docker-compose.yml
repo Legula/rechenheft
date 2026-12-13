@@ -21,9 +21,12 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Höchstens so viele Anfragen an Paul pro Tag (Kostenbremse)
       WACHE_LIMIT: "60"
-      # Vorlese-Stimme "Martin" (Kokoro) aus dem Dienst "martin" unten. Läuft er nicht, liest Piper (Thorsten) vor.
-      # "aus" = Martin nicht nutzen.
-      KOKORO_URL: ${KOKORO_URL:-http://martin:8881}
+      # Vorlese-Stimme "Martin" (Kokoro): der Container "stimme-martin" des Familienplaners wird mitbenutzt
+      # (Netz familienplaner_default, siehe unten). Läuft er nicht, liest Piper (Thorsten) vor. "aus" = Martin nicht nutzen.
+      KOKORO_URL: ${KOKORO_URL:-http://stimme-martin:8881}
+    networks:
+      - default
+      - familienplaner
     volumes:
       - ./:/var/www/html:ro
       - rechenheft-daten:/data
@@ -42,14 +45,12 @@ services:
         CONF
         exec apache2-foreground
 
-  # Stimme "Martin" (Kokoro-82M, deutsch, ONNX, Apache 2.0): fertiges Image aus dem Familienplaner
-  # (OpenAI-kompatibel POST /v1/audio/speech, nur amd64). Nur im Docker-Netz des Projekts erreichbar, kein Port nach außen.
-  # Braucht etwa 1 GB Arbeitsspeicher. Ohne diesen Dienst liest Piper vor.
-  martin:
-    image: ghcr.io/legula/familienplaner-stimme-martin:latest
-    container_name: rechenheft-martin
-    restart: unless-stopped
-    mem_limit: 1g
-
 volumes:
   rechenheft-daten:
+
+networks:
+  # Netz des Familienplaners: dort läuft der Container "stimme-martin". Es muss schon existieren,
+  # sonst startet das Projekt nicht. Ohne Familienplaner diesen Block und "- familienplaner" oben löschen.
+  familienplaner:
+    external: true
+    name: familienplaner_default
