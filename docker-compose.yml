@@ -21,6 +21,12 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Höchstens so viele Anfragen an Paul pro Tag (Kostenbremse)
       WACHE_LIMIT: "60"
+      # Vorlese-Stimme "Martin" (Kokoro) aus dem Zusatz-Projekt im Ordner kokoro/. Läuft er nicht, liest Piper vor.
+      # Andere Synology-Adresse eintragen, falls nötig, z. B. http://192.168.178.20:8881; "aus" = Martin nicht nutzen.
+      KOKORO_URL: ${KOKORO_URL:-http://host.docker.internal:8881}
+    # Damit der Container den Martin-Container auf derselben Synology unter host.docker.internal findet
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./:/var/www/html:ro
       - rechenheft-daten:/data

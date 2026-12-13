@@ -91,6 +91,8 @@ Fertige Sätze werden auf der Synology zwischengespeichert, beim zweiten Mal kom
 
 Optional in der `docker-compose.yml`: `SPRICH_STIMME` (Standardstimme für alle Geräte, z. B. `thorsten_froh` oder `kerstin`), `SPRICH_AUS: "1"` zum Abschalten.
 
+**Bessere Stimme „Martin“ (Kokoro, optional):** Eine deutlich natürlichere Männerstimme läuft als eigener kleiner Container (Kokoro-82M als ONNX, Apache 2.0). Anleitung und Dateien im Ordner [`kokoro/`](kokoro/LIESMICH.md). `sprich.php` spricht ihn unter `KOKORO_URL` an (Standard `http://host.docker.internal:8881`). Läuft er, ist Martin für Geräte ohne eigene Wahl die Standardstimme; fällt er aus, liest Thorsten (Piper) vor, danach das Gerät selbst. Weitere Schalter: `KOKORO_TEMPO` (Grundtempo, Standard 1.125), `SPRICH_ERSATZ` (Piper-Ersatzstimme, Standard `thorsten`), `KOKORO_URL: aus`.
+
 ## Aufbau
 
 Die App steckt komplett in `index.html` (HTML, CSS und JavaScript). `sync.php` speichert den Lernstand pro Familien-Code als JSON-Datei. `wache.php` reicht Fotos der Hausaufgaben-Wache an die Claude-API weiter (Schlüssel aus `ANTHROPIC_API_KEY`). `sprich.php` liest Texte mit Piper vor, wenn das Tablet es nicht selbst kann. `docker-compose.yml` startet beides auf der Synology. Zusätzlich gehostet über GitHub Pages vom Branch `main` (dort ohne Abgleich).
