@@ -237,6 +237,37 @@ button.brick.hole { cursor: pointer; }
 .brick.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); }
 .brick.shown { border-style: solid; color: var(--accent); }
 .wallhelp { text-align: center; }
+/* Neue Themen (nt): Zahlenstrahl, Vergleichen, Längen und Gewichte, Rätsel, Lesen und Schreiben */
+.topic[data-topic="strahl"] { background: linear-gradient(160deg, #f3f1ff, #dfdafb); border-color: #cbc4f2; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #7a6ad8; }
+.topic[data-topic="vergl"] { background: linear-gradient(160deg, #effbfa, #cfeeea); border-color: #b5e0da; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #3fa39a; }
+.topic[data-topic="mess"] { background: linear-gradient(160deg, #fffbe9, #f7ecbd); border-color: #ecdca0; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #c9a83a; }
+.topic[data-topic="logik"] { background: linear-gradient(160deg, #fff1f8, #f9d6ea); border-color: #efc0db; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #cf6aa6; }
+.topic[data-topic="deutsch"] { background: linear-gradient(160deg, #f2f8ec, #dcebcb); border-color: #c8ddb1; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #6f9c45; }
+.pk-l { display: flex; flex-direction: column; gap: 12px; }
+.ntline, .ntruler { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.ntdots { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; background: var(--card); border-radius: 14px; border: 2px solid var(--line); }
+.ntscale { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+.ntcmp .ntq { display: inline-block; min-width: 1.1em; border: 3px dashed var(--accent); border-radius: 12px; color: var(--accent); padding: 0 .15em; }
+.ntseq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.ntseq span { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 54px; padding: 0 6px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-family: var(--f-display); font-weight: 800; font-size: 1.8rem; color: var(--ink); }
+.ntseq span.ntgap { border: 3px dashed var(--accent); color: var(--accent); }
+.ntsym { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--accent-soft); border-radius: 16px; padding: 10px 18px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 6vw, 2.4rem); color: var(--ink); }
+.ntpic { font-size: clamp(3rem, 11vw, 4.4rem); line-height: 1.1; text-align: center; }
+.ntname { text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; }
+.ntemo { font-size: 2.4rem; line-height: 1.1; }
+.choices.pick .dig.txt { font-size: clamp(1.35rem, 4.4vw, 1.8rem); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+@media (orientation: landscape) and (max-height: 760px) and (min-width: 700px) {
+  .ntline, .ntruler { max-width: 560px; }
+  .ntdots { width: min(100%, 340px); }
+  .q-pick .ntpic, .q-num .ntpic { font-size: 3rem; }
+  #quizBody.q-pick.pk2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 40%); grid-template-rows: auto auto auto 1fr; column-gap: 24px; row-gap: 10px; align-items: start; }
+  #quizBody.pk2 > p.muted { grid-column: 1 / -1; grid-row: 1; }
+  #quizBody.pk2 > .pk-l { grid-column: 1; grid-row: 2 / span 3; display: flex; flex-direction: column; gap: 12px; }
+  #quizBody.pk2 > h3 { grid-column: 2; grid-row: 2; }
+  #quizBody.pk2 > .choices { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; }
+  #quizBody.pk2 > #fb { grid-column: 2; grid-row: 4; }
+  #quizBody.pk2 .story { font-size: 1.2rem; line-height: 1.45; padding: 12px 16px; gap: 8px; }
+}
 @media (orientation: landscape) and (max-height: 760px) and (min-width: 700px) {
   #quizBody.q-wall .brick { height: 44px; }
 }
@@ -1514,6 +1545,7 @@ function ensure() {
   if (!S.at) S.at = {};
   if (!S.epoch) S.epoch = 0;
   S.levels = merge({ plus: 1, stelle: 1, mauer: 1, mal: 1, uhr: 1, geld: 1, sach: 1 }, S.levels || {});
+  ntLevels(); // neue Themen (nt)
   S.best = merge({ caught: 0, chase: 0, crumbs: 0 }, S.best || {});
   if (!S.mastered) S.mastered = {};
   if (!S.history) S.history = [];
@@ -2161,6 +2193,302 @@ var THEMES = {
   sach: { name: 'Sachaufgaben', sub: 'Rechengeschichten', levels: SACH, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h20c3 0 4 2 4 4v38c0-2-1-4-4-4H8Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><path d="M56 12H36c-3 0-4 2-4 4v38c0-2 1-4 4-4h20Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><path d="M13 22h12M13 29h12M39 22h12M39 29h8" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><text x="45" y="45" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="var(--margin)">?</text></svg>' }
 };
 
+/* ---------- Neue Themen (Präfix nt): Zahlenstrahl, Vergleichen und Schätzen, Längen und Gewichte, Rätsel, Lesen und Schreiben ---------- */
+var NT_KEYS = ['strahl', 'vergl', 'mess', 'logik', 'deutsch'];
+function ntLevels() { NT_KEYS.forEach(function (k) { if (!S.levels[k]) S.levels[k] = 1; }); }
+function ntOpt(label, ok, sub, html) { var o = { label: label, ok: !!ok }; if (sub) o.sub = sub; if (html) o.html = html; return o; }
+function ntPick(o) { o.type = 'pick'; o.opts = shuffle(o.opts); o.answer = o.opts.filter(function (x) { return x.ok; })[0].label; o.answerText = String(o.answer); return o; }
+function ntR10(n) { return Math.round(n / 10) * 10; }
+
+/* Zahlenstrahl als SVG. o: {a, b, step, lab, mid, arrow, arrowTxt, dot, jump:[von, bis, Text]} */
+function ntLine(o) {
+  var x0 = 30, x1 = 610, X = function (v) { return (x0 + (v - o.a) / (o.b - o.a) * (x1 - x0)).toFixed(1); };
+  var s = '<svg class="ntline" viewBox="0 0 640 116" role="img" aria-label="Zahlenstrahl von ' + o.a + ' bis ' + o.b + '">';
+  s += '<line x1="18" y1="70" x2="626" y2="70" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M620 63l10 7-10 7" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>';
+  for (var v = o.a; v <= o.b; v += o.step) {
+    var big = v % o.lab === 0, md = o.mid && v % o.mid === 0, len = big ? 16 : md ? 11 : 6;
+    s += '<line x1="' + X(v) + '" y1="' + (70 - len) + '" x2="' + X(v) + '" y2="' + (70 + len) + '" stroke="var(--ink)" stroke-width="' + (big ? 3 : 2) + '"/>';
+    if (big) s += '<text x="' + X(v) + '" y="106" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="' + (o.b - o.a > 60 && o.lab < 20 ? 17 : 20) + '" fill="var(--ink)">' + v + '</text>';
+  }
+  if (o.dot != null) s += '<circle cx="' + X(o.dot) + '" cy="70" r="7" fill="var(--good)" stroke="var(--ink)" stroke-width="2"/><text x="' + X(o.dot) + '" y="44" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="var(--ink)">' + o.dot + '</text>';
+  if (o.jump) {
+    var a = +X(o.jump[0]), b = +X(o.jump[1]), m = (a + b) / 2, dir = b > a ? 1 : -1;
+    s += '<path d="M' + a + ' 62Q' + m + ' 4 ' + b + ' 60" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>';
+    s += '<path d="M' + (b - dir * 11) + ' 50L' + b + ' 62L' + (b + dir * 3) + ' 47" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<text x="' + m + '" y="26" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="var(--accent)" stroke="var(--card)" stroke-width="5" paint-order="stroke">' + o.jump[2] + '</text>';
+  }
+  if (o.arrow != null) {
+    var ax = +X(o.arrow);
+    s += '<path d="M' + (ax - 10) + ' 28h20l-10 22z" fill="var(--accent)"/><line x1="' + ax + '" y1="48" x2="' + ax + '" y2="58" stroke="var(--accent)" stroke-width="4"/>';
+    s += '<text x="' + ax + '" y="22" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="var(--accent)">' + (o.arrowTxt != null ? o.arrowTxt : '?') + '</text>';
+  }
+  return s + '</svg>';
+}
+function ntLineTask(o, v, prompt, hint1, hint) { return { type: 'num', place: true, html: ntLine(merge(o, { arrow: v })), q: 'Zahlenstrahl ' + o.a + '–' + o.b + ': ' + v, prompt: prompt || 'Der Pfeil zeigt auf', answer: v, hint1: hint1, hint: hint }; }
+function ntNotIn(lo, hi, bad) { var v; do { v = rnd(lo, hi); } while (bad(v)); return v; }
+var STRAHL = [
+  { title: 'Zahlenstrahl bis 20',
+    explain: '<p>Auf dem <strong>Zahlenstrahl</strong> stehen alle Zahlen der Reihe nach. Jeder kleine Strich ist <strong>1 mehr</strong>. Nicht an jedem Strich steht eine Zahl, dann zählst du weiter.</p>' + ntLine({ a: 0, b: 20, step: 1, lab: 5, arrow: 13 }) + '<p class="example">Bei der 10 steht eine Zahl.<br>Von dort sind es 3 Striche weiter:<br><em>13</em></p>',
+    gen: function () { var v = ntNotIn(1, 19, function (x) { return x % 5 === 0; }), base = Math.floor(v / 5) * 5, back = v % 5 >= 3;
+      return ntLineTask({ a: 0, b: 20, step: 1, lab: 5 }, v, '', back ? 'Die nächste Zahl rechts davon ist ' + (base + 5) + '. Zähle von dort die Striche zurück.' : 'Such die Zahl links davon: ' + base + '. Zähle von dort die Striche weiter.', 'Von ' + base + ' aus sind es ' + (v - base) + ' Striche weiter. Der Pfeil zeigt auf ' + v + '.'); } },
+  { title: 'Zehnerschritte bis 100',
+    explain: '<p>Jetzt geht der Zahlenstrahl bis 100. Hier ist jeder Strich <strong>10 mehr</strong>. Zähle in Zehnerschritten: 10, 20, 30 …</p>' + ntLine({ a: 0, b: 100, step: 10, lab: 50, arrow: 70 }) + '<p class="example">Von 50 aus zwei Striche weiter:<br>60, <em>70</em></p>',
+    gen: function () { var v = ntNotIn(1, 9, function (x) { return x === 5; }) * 10, base = v < 50 ? 0 : 50;
+      return ntLineTask({ a: 0, b: 100, step: 10, lab: 50 }, v, '', 'Jeder Strich ist <b>10 mehr</b>. Zähle von ' + base + ' aus in Zehnerschritten.', 'Von ' + base + ' aus ' + (v - base) / 10 + ' Zehnerschritte weiter: ' + v + '.'); } },
+  { title: 'Ausschnitt mit Einern',
+    explain: '<p>Oft sieht man nur ein <strong>Stück</strong> vom Zahlenstrahl. Lange Striche sind die <span class="pz">Zehner</span>, mittlere Striche die Fünfer, kleine Striche die <span class="pe">Einer</span>.</p>' + ntLine({ a: 40, b: 60, step: 1, lab: 10, mid: 5, arrow: 47 }) + '<p class="example">Von 45 (mittlerer Strich) zwei weiter:<br><em>' + digitsHTML(47) + '</em></p>',
+    gen: function () { var a = rnd(1, 8) * 10, v = ntNotIn(a + 1, a + 19, function (x) { return x % 10 === 0 || (x % 5 === 0 && Math.random() < .7); }), t = Math.floor(v / 10) * 10, e = v % 10;
+      return ntLineTask({ a: a, b: a + 20, step: 1, lab: 10, mid: 5 }, v, '', 'Welcher <span class="pz">Zehner</span> steht links vom Pfeil? Das ist ' + t + '. ' + (e > 5 ? 'Der mittlere Strich danach ist ' + (t + 5) + '. ' : '') + 'Zähle dann die kleinen Striche.', 'Der Zehner davor ist ' + t + ', dann noch ' + e + ' Einer: ' + v + '.'); } },
+  { title: 'Nachbarzehner und Sprünge',
+    explain: '<p>Jede Zahl liegt zwischen zwei <strong>Nachbarzehnern</strong>.</p>' + ntLine({ a: 0, b: 100, step: 10, lab: 10, arrow: 47, arrowTxt: 47 }) + '<p class="example">' + digitsHTML(47) + ' hat <span class="pz">4 Zehner</span>.<br>Sie liegt zwischen <em>40 und 50</em>.</p><p>Du kannst auf dem Zahlenstrahl auch <strong>springen</strong>: Ein Sprung +10 ist ein Zehner mehr, die Einer bleiben gleich.</p>' + ntLine({ a: 30, b: 60, step: 1, lab: 10, mid: 5, dot: 36, jump: [36, 46, '+10'] }) + '<p class="example">36 + 10 = <em>46</em></p>',
+    gen: function () {
+      if (Math.random() < .5) {
+        var n = ntNotIn(11, 89, function (x) { return x % 10 === 0; }), t = Math.floor(n / 10), o = n % 10, opts = [ntOpt(t * 10 + ' und ' + (t * 10 + 10), true)], seen = {}; seen[t] = 1;
+        [o, t - 1, t + 1].forEach(function (z) { if (z >= 0 && z <= 9 && !seen[z]) { seen[z] = 1; opts.push(ntOpt(z * 10 + ' und ' + (z * 10 + 10))); } });
+        return ntPick({ title: 'Zwischen welchen Zehnern liegt ' + n + '?', q: 'Nachbarzehner von ' + n, html: ntLine({ a: 0, b: 100, step: 10, lab: 10, arrow: n, arrowTxt: n }), opts: opts.slice(0, 4),
+          hint1: digitsHTML(n) + ' hat <span class="pz">' + t + ' Zehner</span>. Welcher Zehner liegt also genau davor?', hint: n + ' hat ' + t + ' Zehner. Darum liegt ' + n + ' zwischen ' + t * 10 + ' und ' + (t * 10 + 10) + '.' });
+      }
+      var j = pick([10, 10, -10, 20, 5, rnd(2, 9), -rnd(2, 9)]), st, land;
+      do { st = rnd(12, 88); land = st + j; } while (land < 1 || land > 99 || (Math.abs(j) < 10 && Math.floor(st / 10) === Math.floor(land / 10) && Math.random() < .6));
+      var lo = Math.floor(Math.min(st, land) / 10) * 10, hi = Math.ceil((Math.max(st, land) + 1) / 10) * 10; if (hi - lo < 20) { if (lo >= 10 && Math.random() < .5) lo -= 10; else hi += 10; } if (hi > 100) { lo -= hi - 100; hi = 100; }
+      var js = (j > 0 ? '+' : '−') + Math.abs(j);
+      return { type: 'num', place: true, html: ntLine({ a: lo, b: hi, step: 1, lab: 10, mid: 5, dot: st, jump: [st, land, js] }), q: 'Sprung ' + st + ' ' + js, prompt: st + ' ' + (j > 0 ? '+' : '−') + ' ' + Math.abs(j) + ' =', answer: land,
+        hint1: Math.abs(j) % 10 === 0 ? 'Ein Sprung ' + js + ' heißt: ' + (Math.abs(j) / 10) + (Math.abs(j) === 10 ? ' Zehner ' : ' Zehner ') + (j > 0 ? 'mehr' : 'weniger') + '. Die <span class="pe">Einer</span> bleiben gleich.' : 'Springe zuerst bis zum nächsten Zehner, dann den Rest.',
+        hint: st + ' ' + (j > 0 ? '+' : '−') + ' ' + Math.abs(j) + ' = ' + land + '.' };
+    } }
+];
+
+/* ---------- Vergleichen und Schätzen ---------- */
+var NT_REL = [['<', 'kleiner als'], ['>', 'größer als'], ['=', 'gleich']];
+function ntRelOpts(rel) { return NT_REL.map(function (r) { return ntOpt(r[0], r[0] === rel, r[1]); }); }
+function ntRel(x, y) { return x < y ? '<' : x > y ? '>' : '='; }
+function ntCmpHTML(l, r) { return '<div class="task ntcmp">' + l + ' <span class="ntq">?</span> ' + r + '</div>'; }
+function ntDots(n) {
+  var cells = []; for (var i = 0; i < 14 * 8; i++) cells.push(i); cells = shuffle(cells).slice(0, n);
+  var s = '<svg class="ntdots" viewBox="0 0 340 196" role="img" aria-label="Viele Punkte">';
+  cells.forEach(function (c) { var x = 14 + (c % 14) * 23.5 + rnd(-4, 4), y = 14 + Math.floor(c / 14) * 24 + rnd(-4, 4); s += '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="#2f6fd6" stroke="#173f80" stroke-width="1.5"/>'; });
+  return s + '</svg>';
+}
+var VERGL = [
+  { title: 'Größer, kleiner, gleich',
+    explain: '<p>Mit Zeichen sagst du, welche Zahl größer ist. Die <strong>offene Seite</strong> zeigt immer zur größeren Zahl. Wie ein hungriges Krokodil: Es will die größere Zahl fressen!</p><p class="example">' + digitsHTML(34) + ' <em>&lt;</em> ' + digitsHTML(43) + '<br>34 ist kleiner als 43</p><p class="example">' + digitsHTML(52) + ' <em>&gt;</em> ' + digitsHTML(25) + '<br>52 ist größer als 25</p><p>Vergleiche zuerst die <span class="pz">Zehner</span>. Sind sie gleich, dann die <span class="pe">Einer</span>.</p>',
+    gen: function () {
+      var a = rnd(11, 99), b, r = Math.random();
+      if (r < .12) b = a; else if (r < .45 && a % 10 !== Math.floor(a / 10) && a % 10) b = (a % 10) * 10 + Math.floor(a / 10); else if (r < .7) b = Math.floor(a / 10) * 10 + rnd(0, 9); else b = rnd(11, 99);
+      var rel = ntRel(a, b), sameT = Math.floor(a / 10) === Math.floor(b / 10);
+      return ntPick({ title: 'Welches Zeichen passt?', q: a + ' ○ ' + b, html: ntCmpHTML(digitsHTML(a), digitsHTML(b)), opts: ntRelOpts(rel),
+        hint1: sameT ? 'Die <span class="pz">Zehner</span> sind gleich. Vergleiche jetzt die <span class="pe">Einer</span>: ' + a % 10 + ' und ' + b % 10 + '.' : 'Vergleiche zuerst die <span class="pz">Zehner</span>: ' + Math.floor(a / 10) + ' Zehner und ' + Math.floor(b / 10) + ' Zehner. Die offene Seite zeigt zur größeren Zahl.',
+        hint: rel === '=' ? 'Beide Zahlen sind gleich: ' + a + ' = ' + b + '.' : a + ' ' + rel + ' ' + b + ', denn ' + Math.min(a, b) + ' ist kleiner als ' + Math.max(a, b) + '.' });
+    } },
+  { title: 'Rechnung oder Zahl?',
+    explain: '<p>Steht auf einer Seite eine Rechnung, rechnest du sie <strong>zuerst aus</strong>. Dann vergleichst du.</p><p class="example">25 + 8 ? 30<br>25 + 8 = 33<br>33 ist größer als 30: <em>25 + 8 &gt; 30</em></p>',
+    gen: function () {
+      var plus = Math.random() < .6, a, b, s;
+      if (plus) { a = rnd(12, 70); b = rnd(3, Math.min(29, 99 - a)); s = a + b; } else { a = rnd(30, 99); b = rnd(3, Math.min(29, a - 10)); s = a - b; }
+      var c = Math.random() < .2 ? s : s + pick([-10, -3, -2, -1, 1, 2, 3, 10, 5, -5]), rel = ntRel(s, c), op = plus ? '+' : '−';
+      return ntPick({ title: 'Welches Zeichen passt?', q: a + ' ' + op + ' ' + b + ' ○ ' + c, html: ntCmpHTML(a + ' ' + op + ' ' + b, digitsHTML(c)), opts: ntRelOpts(rel),
+        hint1: 'Rechne zuerst links: ' + a + ' ' + op + ' ' + b + ' = ? Dann vergleiche das Ergebnis mit ' + c + '.',
+        hint: a + ' ' + op + ' ' + b + ' = ' + s + '. ' + (rel === '=' ? s + ' ist gleich ' + c + '.' : s + ' ist ' + (rel === '<' ? 'kleiner' : 'größer') + ' als ' + c + '.') });
+    } },
+  { title: 'Schätzen: Wie viele?',
+    explain: '<p>Beim <strong>Schätzen</strong> zählst du nicht alles genau. Du überlegst: <strong>ungefähr</strong> wie viele?</p><p>Trick: Stell dir ein Häufchen mit <strong>10</strong> Punkten vor. Wie oft passt so ein Häufchen ungefähr hinein?</p>' + ntDots(30) + '<p class="example">Hier sind 3 Häufchen mit je 10 Punkten:<br>also etwa <em>30</em></p>',
+    gen: function () {
+      var n = ntNotIn(12, 88, function (x) { return [4, 5, 6].indexOf(x % 10) > -1; }), T = ntR10(n), c = [];
+      for (var v = 10; v <= 100; v += 10) if (Math.abs(v - T) >= 30) c.push(v);
+      var opts = [ntOpt('etwa ' + T, true)].concat(shuffle(c).slice(0, 2).map(function (x) { return ntOpt('etwa ' + x); }));
+      return ntPick({ title: 'Ungefähr wie viele Punkte sind das?', q: 'Schätzen ' + n + ' Punkte', html: ntDots(n), opts: opts,
+        hint1: 'Nicht zählen, schätzen! Stell dir ein Häufchen mit 10 Punkten vor. Wie viele Häufchen passen ungefähr hinein?',
+        hint: 'Es sind genau ' + n + ' Punkte. Das sind etwa ' + T + '.' });
+    } },
+  { title: 'Überschlagen',
+    explain: '<p>Ist das Ergebnis <strong>mehr oder weniger</strong> als eine Zahl? Das kannst du schnell überlegen: <strong>Runde</strong> beide Zahlen auf ganze Zehner.</p><p class="example">38 + 27 – mehr oder weniger als 50?<br>38 ist ungefähr 40, 27 ist ungefähr 30.<br>40 + 30 = 70: <em>mehr als 50</em></p>',
+    gen: function () {
+      var plus = Math.random() < .6, a, b, s, T, g = 0;
+      do { if (plus) { a = rnd(11, 69); b = rnd(11, 89 - a); s = a + b; } else { a = rnd(40, 99); b = rnd(11, a - 11); s = a - b; } T = ntR10(s) + pick([-20, -10, 10, 20]); g++; } while ((T < 20 || T > 100 || Math.abs(s - T) < 6) && g < 50);
+      var op = plus ? '+' : '−', ra = ntR10(a), rb = ntR10(b), more = s > T;
+      return ntPick({ title: 'Mehr oder weniger als ' + T + '?', q: a + ' ' + op + ' ' + b + ' mehr/weniger als ' + T, html: '<div class="task">' + a + ' ' + op + ' ' + b + '</div>', opts: [ntOpt('mehr als ' + T, more), ntOpt('weniger als ' + T, !more)],
+        hint1: 'Runde auf ganze Zehner: ' + a + ' ist ungefähr ' + ra + '. Und ' + b + '?',
+        hint: a + ' ' + op + ' ' + b + ' ist ungefähr ' + ra + ' ' + op + ' ' + rb + ' = ' + (plus ? ra + rb : ra - rb) + '. Genau sind es ' + s + ', also ' + (more ? 'mehr' : 'weniger') + ' als ' + T + '.' });
+    } }
+];
+
+/* ---------- Längen und Gewichte ---------- */
+var NT_PEN = ['#e5484d', '#2f6fd6', '#2f9e5b', '#f08a24', '#8e4ec6'];
+function ntRuler(s, L) {
+  var X = function (v) { return 24 + v * 39; }, col = pick(NT_PEN), e = s + L;
+  var h = '<svg class="ntruler" viewBox="0 0 640 132" role="img" aria-label="Stift auf einem Lineal">';
+  h += '<line x1="' + X(s) + '" y1="48" x2="' + X(s) + '" y2="66" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><line x1="' + X(e) + '" y1="48" x2="' + X(e) + '" y2="66" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>';
+  h += '<rect x="' + X(s) + '" y="18" width="12" height="28" rx="3" fill="#f2a7b8" stroke="#5a3b44" stroke-width="2"/>';
+  h += '<rect x="' + (X(s) + 12) + '" y="18" width="' + (X(e) - X(s) - 34) + '" height="28" fill="' + col + '" stroke="#2b2b2b" stroke-width="2"/>';
+  h += '<path d="M' + (X(e) - 22) + ' 18L' + X(e) + ' 32L' + (X(e) - 22) + ' 46Z" fill="#f3d2a2" stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round"/><path d="M' + (X(e) - 7) + ' 28L' + X(e) + ' 32L' + (X(e) - 7) + ' 36Z" fill="#2b2b2b"/>';
+  h += '<rect x="8" y="66" width="624" height="58" rx="6" fill="#f6dd7a" stroke="#8a6d1a" stroke-width="2"/>';
+  for (var v = 0; v <= 15; v++) { h += '<line x1="' + X(v) + '" y1="66" x2="' + X(v) + '" y2="86" stroke="#1f2a44" stroke-width="2.5"/><text x="' + X(v) + '" y="110" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="18" fill="#1f2a44">' + v + '</text>'; if (v < 15) h += '<line x1="' + X(v + .5) + '" y1="66" x2="' + X(v + .5) + '" y2="77" stroke="#1f2a44" stroke-width="1.5"/>'; }
+  return h + '</svg>';
+}
+var NT_LEN = [['Die Tür ist 2 ___ hoch.', 'm'], ['Ein Bleistift ist 15 ___ lang.', 'cm'], ['Das Klassenzimmer ist 9 ___ lang.', 'm'], ['Ein Radiergummi ist 4 ___ lang.', 'cm'], ['Ein Bus ist 12 ___ lang.', 'm'], ['Dein Daumen ist 5 ___ lang.', 'cm'], ['Der Baum ist 10 ___ hoch.', 'm'], ['Das Heft ist 30 ___ hoch.', 'cm'], ['Das Schwimmbecken ist 25 ___ lang.', 'm'], ['Der Löffel ist 15 ___ lang.', 'cm'], ['Die Giraffe ist 5 ___ groß.', 'm'], ['Der Marienkäfer ist 1 ___ lang.', 'cm'], ['Das Lineal ist 30 ___ lang.', 'cm'], ['Das Seil ist 3 ___ lang.', 'm']];
+var NT_WGT = [['Eine Tafel Schokolade wiegt 100 ___.', 'g'], ['Ein Sack Kartoffeln wiegt 5 ___.', 'kg'], ['Ein Apfel wiegt 200 ___.', 'g'], ['Der Hund wiegt 20 ___.', 'kg'], ['Ein Brief wiegt 20 ___.', 'g'], ['Das Kind wiegt 25 ___.', 'kg'], ['Eine Packung Mehl wiegt 1 ___.', 'kg'], ['Ein Gummibärchen wiegt 2 ___.', 'g'], ['Das Fahrrad wiegt 12 ___.', 'kg'], ['Ein Stift wiegt 10 ___.', 'g'], ['Die Wassermelone wiegt 4 ___.', 'kg'], ['Das Butterbrot wiegt 80 ___.', 'g']];
+var NT_HEAVY = [['Erdbeere', '🍓', 15], ['Ei', '🥚', 60], ['Banane', '🍌', 120], ['Apfel', '🍎', 200], ['Buch', '📕', 500], ['Ananas', '🍍', 1000], ['Melone', '🍉', 4000], ['Kürbis', '🎃', 6000]];
+var NT_EST = [['Apfel', '🍎', '200 g', ['2 g', '20 kg']], ['Hund', '🐕', '20 kg', ['20 g', '200 kg']], ['Ei', '🥚', '60 g', ['6 g', '6 kg']], ['Fahrrad', '🚲', '12 kg', ['12 g', '120 kg']], ['Banane', '🍌', '120 g', ['1 g', '12 kg']], ['Kind (2. Klasse)', '🧒', '25 kg', ['25 g', '250 kg']], ['Erdbeere', '🍓', '15 g', ['15 kg', '150 kg']], ['Wassermelone', '🍉', '4 kg', ['4 g', '40 kg']]];
+function ntUnitTask(item, units, names, tip) {
+  return ntPick({ title: 'Welche Einheit passt?', q: item[0], story: item[0], opts: units.map(function (u, i) { return ntOpt(u, u === item[1], names[i]); }), hint1: tip, hint: item[0].replace('___', item[1]) });
+}
+function ntScale(l, r) {
+  var tilt = l[2] > r[2] ? -10 : 10, bl = 40 - tilt * 1.9, br = 40 + tilt * 1.9, ly = bl + 40, ry = br + 40;
+  return '<svg class="ntscale" viewBox="0 0 320 170" role="img" aria-label="Waage"><path d="M160 160V40M120 160h80" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>' +
+    '<g transform="rotate(' + tilt + ' 160 40)"><line x1="50" y1="40" x2="270" y2="40" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></g><circle cx="160" cy="40" r="7" fill="var(--ink)"/>' +
+    '<path d="M52 ' + bl + 'V' + ly + 'M268 ' + br + 'V' + ry + '" stroke="var(--ink)" stroke-width="2"/>' +
+    '<path d="M16 ' + ly + 'h72a36 14 0 0 1-72 0z" fill="#c9c9c9" stroke="var(--ink)" stroke-width="2"/><path d="M232 ' + ry + 'h72a36 14 0 0 1-72 0z" fill="#c9c9c9" stroke="var(--ink)" stroke-width="2"/>' +
+    '<text x="52" y="' + (ly - 4) + '" text-anchor="middle" font-size="40">' + l[1] + '</text><text x="268" y="' + (ry - 4) + '" text-anchor="middle" font-size="40">' + r[1] + '</text></svg>';
+}
+var MESS = [
+  { title: 'Messen mit dem Lineal',
+    explain: '<p>Mit dem <strong>Lineal</strong> misst du, wie lang etwas ist. Leg das Lineal so an, dass der Gegenstand genau bei der <strong>0</strong> anfängt. Wo er aufhört, liest du die Länge ab.</p>' + ntRuler(0, 7) + '<p class="example">Der Stift fängt bei 0 an und hört bei 7 auf:<br><em>7 cm</em> (Zentimeter)</p>',
+    gen: function () { var L = rnd(3, 14); return { type: 'num', html: ntRuler(0, L), q: 'Lineal 0 bis ' + L, prompt: 'Der Stift ist', answer: L, unit: 'cm', hint1: 'Schau, wo die <b>Spitze</b> aufhört. Lies die Zahl darunter auf dem Lineal ab.', hint: 'Der Stift fängt bei 0 an und hört bei ' + L + ' auf. Er ist ' + L + ' cm lang.' }; } },
+  { title: 'Nicht bei 0 anfangen',
+    explain: '<p>Manchmal liegt der Gegenstand <strong>nicht</strong> bei der 0. Dann zählst du die Zentimeter-Schritte vom Anfang bis zum Ende. Oder du rechnest: <strong>Ende minus Anfang</strong>.</p>' + ntRuler(3, 6) + '<p class="example">Anfang 3, Ende 9<br>9 − 3 = <em>6 cm</em></p>',
+    gen: function () { var s = rnd(1, 6), L = rnd(2, 15 - s); if (L > 12) L = 12; var e = s + L; return { type: 'num', html: ntRuler(s, L), q: 'Lineal ' + s + ' bis ' + e, prompt: 'Der Stift ist', answer: L, unit: 'cm', hint1: '<b>Achtung:</b> Der Stift fängt nicht bei 0 an, sondern bei ' + s + '. Zähle die Zentimeter-Schritte von ' + s + ' bis zur Spitze.', hint: 'Anfang ' + s + ', Ende ' + e + ': ' + e + ' − ' + s + ' = ' + L + ' cm.' }; } },
+  { title: 'Meter und Zentimeter',
+    explain: '<p>Kurze Sachen misst man in <strong>Zentimetern (cm)</strong>, lange Sachen in <strong>Metern (m)</strong>.</p><p class="example"><em>1 m = 100 cm</em><br>Ein großer Schritt ist ungefähr 1 m.<br>Dein Finger ist ungefähr 1 cm breit.</p><p class="example">Ein Band ist 60 cm lang.<br>Bis 1 m fehlen: 60 + <span class="hl">40</span> = 100<br>also <em>40 cm</em></p>',
+    gen: function () {
+      var r = Math.random();
+      if (r < .4) { var c = Math.random() < .7 ? rnd(1, 9) * 10 : rnd(1, 19) * 5; if (c === 50 && Math.random() < .5) c = 30; var thing = pick([['Ein Band', 'Bänder'], ['Eine Schnur', ''], ['Ein Stück Seil', ''], ['Eine Papierschlange', '']])[0];
+        return { type: 'num', story: thing + ' ist ' + c + ' cm lang. Wie viele Zentimeter fehlen noch bis 1 Meter?', q: 'Bis 1 m fehlen ab ' + c + ' cm', prompt: 'Es fehlen', answer: 100 - c, unit: 'cm', hint1: '1 Meter sind 100 Zentimeter. Rechne: ' + c + ' + ? = 100. Tipp: Ergänze erst die Zehner.', hint: c + ' + ' + (100 - c) + ' = 100. Es fehlen ' + (100 - c) + ' cm.' }; }
+      if (r < .75) return ntUnitTask(pick(NT_LEN), ['cm', 'm'], ['Zentimeter', 'Meter'], 'Stell es dir echt vor: Ist es <b>kleiner als deine Hand</b> (cm) oder so groß wie ein <b>großer Schritt</b> oder größer (m)?');
+      var b = rnd(2, 19) * 10; if (b === 100) b = 90; var longer = b > 100 ? b + ' cm' : '1 m';
+      return ntPick({ title: 'Was ist länger?', q: '1 m oder ' + b + ' cm', html: '<div class="task small">1 m &nbsp;oder&nbsp; ' + b + ' cm</div>', opts: [ntOpt('1 m', b < 100), ntOpt(b + ' cm', b > 100), ntOpt('gleich lang', false)],
+        hint1: 'Denk daran: <b>1 m = 100 cm</b>. Vergleiche 100 cm mit ' + b + ' cm.', hint: '1 m sind 100 cm. ' + (b < 100 ? '100 cm ist mehr als ' + b + ' cm, also ist 1 m länger.' : b + ' cm ist mehr als 100 cm, also ist ' + b + ' cm länger.') });
+    } },
+  { title: 'Gewichte: Gramm und Kilogramm',
+    explain: '<p>Wie <strong>schwer</strong> etwas ist, sagt man in <strong>Gramm (g)</strong> oder <strong>Kilogramm (kg)</strong>.</p><p class="example">Leichte Sachen: Gramm<br>Ein Gummibärchen wiegt etwa <em>2 g</em>.</p><p class="example">Schwere Sachen: Kilogramm<br>Eine Packung Mehl wiegt <em>1 kg</em>.<br><em>1 kg = 1000 g</em></p><p>Bei einer <strong>Waage</strong> geht die schwerere Seite nach <strong>unten</strong>.</p>' + ntScale(NT_HEAVY[3], NT_HEAVY[6]),
+    gen: function () {
+      var r = Math.random();
+      if (r < .4) return ntUnitTask(pick(NT_WGT), ['g', 'kg'], ['Gramm', 'Kilogramm'], 'Stell dir vor, du hältst es in der Hand. Ist es <b>ganz leicht</b> (g) oder <b>richtig schwer</b> (kg)?');
+      if (r < .7) { var it = pick(NT_EST);
+        return ntPick({ title: 'Wie schwer ist das ungefähr?', q: 'Gewicht ' + it[0], html: '<div class="ntpic" aria-hidden="true">' + it[1] + '</div><p class="ntname">' + esc(it[0]) + '</p>', opts: [ntOpt(it[2], true)].concat(it[3].map(function (x) { return ntOpt(x); })),
+          hint1: 'Überlege: Kannst du es leicht mit einer Hand tragen? Dann sind es eher <b>Gramm</b>. Ist es schwer, sind es <b>Kilogramm</b>.', hint: it[0] + ': etwa ' + it[2] + '.' }); }
+      var i = rnd(0, NT_HEAVY.length - 1), j; do { j = rnd(0, NT_HEAVY.length - 1); } while (Math.abs(i - j) < 2);
+      var A = NT_HEAVY[i], B = NT_HEAVY[j], hv = A[2] > B[2] ? A : B;
+      return ntPick({ title: 'Was ist schwerer?', q: 'Waage ' + A[0] + ' ' + B[0], html: ntScale(A, B), opts: [ntOpt(A[0], hv === A, null, '<span class="ntemo" aria-hidden="true">' + A[1] + '</span><span class="wrd">' + A[0] + '</span>'), ntOpt(B[0], hv === B, null, '<span class="ntemo" aria-hidden="true">' + B[1] + '</span><span class="wrd">' + B[0] + '</span>')],
+        hint1: 'Schau auf die Waage: Welche Seite ist <b>weiter unten</b>?', hint: 'Die schwerere Seite geht nach unten. Unten liegt: ' + hv[0] + '.' });
+    } }
+];
+
+/* ---------- Rätsel und Logik ---------- */
+var NT_SHAPES = { r: ['roter Kreis', '#e5484d'], b: ['blaues Quadrat', '#2f6fd6'], g: ['grünes Dreieck', '#2f9e5b'], y: ['gelber Stern', '#f5b301'], p: ['lila Herz', '#8e4ec6'] };
+function ntShape(k, sz) {
+  var c = NT_SHAPES[k][1], s = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 40 40" role="img" aria-label="' + NT_SHAPES[k][0] + '">', st = ' stroke="#1f2a44" stroke-width="2" stroke-linejoin="round" fill="' + c + '"';
+  if (k === 'r') s += '<circle cx="20" cy="20" r="16"' + st + '/>';
+  else if (k === 'b') s += '<rect x="5" y="5" width="30" height="30" rx="3"' + st + '/>';
+  else if (k === 'g') s += '<path d="M20 4L37 35H3Z"' + st + '/>';
+  else if (k === 'y') s += '<path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"' + st + '/>';
+  else s += '<path d="M20 35C8 26 3 19 3 13a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 6-5 13-17 22z"' + st + '/>';
+  return s + '</svg>';
+}
+function ntSeqHTML(items) { return '<div class="ntseq">' + items.map(function (x) { return '<span class="' + (x === '?' ? 'ntgap' : '') + '">' + x + '</span>'; }).join('') + '</div>'; }
+var NT_FRUIT = ['🍎', '🍌', '🍐', '🍓', '🍋'];
+function ntSym(lines, prompt, ans, hint1, hint, q) { return { type: 'num', html: '<div class="ntsym">' + lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>', q: q, prompt: prompt, answer: ans, hint1: hint1, hint: hint }; }
+var NT_OLAF = [
+  function () { var t = rnd(1, 9), o = rnd(0, 9), sw = Math.random() < .4; return { text: 'Olaf denkt sich eine Zahl. Sie hat ' + (sw ? o + ' Einer und ' + t + ' Zehner' : t + ' Zehner und ' + o + ' Einer') + '. Welche Zahl ist es?', ans: t * 10 + o, h1: 'Die <span class="pz">Zehner</span> schreibt man <b>vorne</b>, die <span class="pe">Einer</span> hinten.' + (sw ? ' Pass auf, hier werden die Einer zuerst genannt!' : ''), h: t + ' Zehner und ' + o + ' Einer sind ' + (t * 10 + o) + '.' }; },
+  function () { var n = rnd(11, 89); return { text: 'Olaf denkt sich eine Zahl. Sie ist um 10 größer als ' + n + '. Welche Zahl ist es?', ans: n + 10, h1: 'Um 10 größer heißt: ein <span class="pz">Zehner</span> mehr. Die <span class="pe">Einer</span> bleiben gleich.', h: n + ' + 10 = ' + (n + 10) + '.' }; },
+  function () { var n = rnd(20, 99), d = pick([1, 2, 5, 10]); return { text: 'Olaf denkt sich eine Zahl. Sie ist um ' + d + ' kleiner als ' + n + '. Welche Zahl ist es?', ans: n - d, h1: 'Kleiner heißt minus. Rechne ' + n + ' − ' + d + '.', h: n + ' − ' + d + ' = ' + (n - d) + '.' }; },
+  function () { var h = rnd(5, 25); return { text: 'Olaf denkt sich eine Zahl. Sie ist das Doppelte von ' + h + '. Welche Zahl ist es?', ans: 2 * h, h1: 'Das Doppelte heißt: die Zahl zweimal. Rechne ' + h + ' + ' + h + '.', h: h + ' + ' + h + ' = ' + 2 * h + '.' }; },
+  function () { var h = rnd(2, 20); return { text: 'Olaf denkt sich eine Zahl. Sie ist die Hälfte von ' + 2 * h + '. Welche Zahl ist es?', ans: h, h1: 'Die Hälfte: Welche Zahl plus die gleiche Zahl ergibt ' + 2 * h + '?', h: h + ' + ' + h + ' = ' + 2 * h + '. Die Hälfte von ' + 2 * h + ' ist ' + h + '.' }; },
+  function () { var x = rnd(5, 60), d = rnd(3, 30), s = x + d; return { text: 'Olaf denkt sich eine Zahl. Wenn er ' + d + ' dazurechnet, bekommt er ' + s + '. Welche Zahl hat er sich gedacht?', ans: x, h1: 'Rechne rückwärts: Von ' + s + ' wieder ' + d + ' wegnehmen.', h: s + ' − ' + d + ' = ' + x + '. Probe: ' + x + ' + ' + d + ' = ' + s + '.' }; },
+  function () { var n = rnd(2, 9) * 10; return { text: 'Olaf denkt sich eine Zahl. Sie kommt direkt vor ' + n + '. Welche Zahl ist es?', ans: n - 1, h1: 'Direkt davor heißt: um 1 kleiner. Zähle von ' + n + ' einen Schritt rückwärts.', h: 'Vor ' + n + ' kommt ' + (n - 1) + '.' }; }
+];
+var LOGIK = [
+  { title: 'Zahlenfolgen',
+    explain: '<p>In einer <strong>Zahlenfolge</strong> wird immer gleich weit gesprungen. Finde heraus, wie groß der Sprung ist. Dann weißt du, welche Zahl fehlt.</p>' + ntSeqHTML(['5', '10', '15', '20', '?']) + '<p class="example">Immer <span class="hl">+ 5</span>:<br>20 + 5 = <em>25</em></p>',
+    gen: function () {
+      var d = pick([2, 2, 3, 5, 5, 10, 10, 4, -2, -5, -10, -1]), len = 5, a, g = 0;
+      do { a = d > 0 ? rnd(0, 99 - d * (len - 1)) : rnd(-d * (len - 1), 99); g++; } while ((a < 0) && g < 30);
+      var seq = []; for (var i = 0; i < len; i++) seq.push(a + i * d);
+      var gap = Math.random() < .7 ? len - 1 : rnd(1, len - 2), ans = seq[gap], show = seq.map(function (x, i) { return i === gap ? '?' : digitsHTML(x); });
+      return { type: 'num', place: true, html: ntSeqHTML(show), q: 'Folge ' + seq.map(function (x, i) { return i === gap ? '?' : x; }).join(', '), prompt: 'Es fehlt:', answer: ans,
+        hint1: 'Wie groß ist der Sprung? Schau von ' + seq[gap === 0 ? 1 : 0] + ' nach ' + seq[gap === 0 ? 2 : gap === 1 ? 2 : 1] + (gap === 1 ? ' (zwei Sprünge)' : '') + '. Wird es mehr oder weniger?',
+        hint: 'Die Folge geht immer ' + (d > 0 ? '+ ' : '− ') + Math.abs(d) + ': ' + seq.join(', ') + '.' };
+    } },
+  { title: 'Muster fortsetzen',
+    explain: '<p>Ein <strong>Muster</strong> wiederholt sich immer wieder. Such das Stück, das sich wiederholt. Dann weißt du, was als Nächstes kommt.</p><div class="ntseq">' + ['r', 'b', 'r', 'b', 'r'].map(function (k) { return '<span>' + ntShape(k, 36) + '</span>'; }).join('') + '<span class="ntgap">?</span></div><p class="example">Kreis, Quadrat, Kreis, Quadrat, Kreis …<br>als Nächstes: <em>Quadrat</em></p>',
+    gen: function () {
+      var pat = pick(['AB', 'ABC', 'AAB', 'ABB', 'AABB', 'ABCB']), keys = shuffle(Object.keys(NT_SHAPES)), map = {}, used = [];
+      pat.split('').forEach(function (c) { if (!map[c]) { map[c] = keys[used.length]; used.push(map[c]); } });
+      var len = Math.max(pat.length * 2 + rnd(0, pat.length - 1), 5); if (len > 8) len = 8;
+      var seq = []; for (var i = 0; i <= len; i++) seq.push(map[pat[i % pat.length]]);
+      var nxt = seq[len], opts = used.slice(); if (opts.length < 3) opts.push(keys[used.length]);
+      return ntPick({ title: 'Was kommt als Nächstes?', q: 'Muster ' + seq.slice(0, len).join('') + ' ' + nxt, html: '<div class="ntseq">' + seq.slice(0, len).map(function (k) { return '<span>' + ntShape(k, 36) + '</span>'; }).join('') + '<span class="ntgap">?</span></div>',
+        opts: opts.map(function (k) { return ntOpt(NT_SHAPES[k][0], k === nxt, null, ntShape(k, 54) + '<span class="wrd">' + NT_SHAPES[k][0] + '</span>'); }),
+        hint1: 'Sprich das Muster laut mit: ' + seq.slice(0, pat.length * 2).map(function (k) { return NT_SHAPES[k][0].split(' ')[1]; }).join(', ') + ' … Welches Stück wiederholt sich?',
+        hint: 'Das Stück „' + pat.split('').map(function (c) { return NT_SHAPES[map[c]][0].split(' ')[1]; }).join(', ') + '“ wiederholt sich. Als Nächstes kommt: ' + NT_SHAPES[nxt][0] + '.' });
+    } },
+  { title: 'Olafs Zahlenrätsel',
+    explain: '<p>Olaf denkt sich eine Zahl und gibt dir <strong>Hinweise</strong>. Lies jeden Hinweis genau. Du kannst dir die Rätsel auch vorlesen lassen.</p><p class="example">Olaf denkt sich eine Zahl.<br>Sie ist um 10 größer als 34.<br>34 + 10 = <em>44</em></p>',
+    gen: function () { var r = pick(NT_OLAF)(); return { type: 'num', place: true, story: r.text, q: r.text, prompt: 'Olafs Zahl:', answer: r.ans, hint1: r.h1, hint: r.h }; } },
+  { title: 'Bilder-Rätsel',
+    explain: '<p>Jedes Bild steht für eine <strong>Zahl</strong>. Gleiche Bilder sind gleich viel wert. Finde heraus, welche Zahl sich versteckt.</p><div class="ntsym"><p>🍎 + 🍎 = 10</p></div><p class="example">5 + 5 = 10<br>also <em>🍎 = 5</em></p><p>Tipp: Fang mit der Zeile an, die du schon lösen kannst.</p>',
+    gen: function () {
+      var f = shuffle(NT_FRUIT.slice()), A = f[0], B = f[1], k = rnd(0, 3), a, b;
+      if (k === 0) { a = rnd(2, 15); return ntSym([A + ' + ' + A + ' = ' + 2 * a], A + ' =', a, 'Zwei gleiche Bilder ergeben ' + 2 * a + '. Welche Zahl plus die <b>gleiche</b> Zahl ergibt ' + 2 * a + '?', a + ' + ' + a + ' = ' + 2 * a + ', also ' + A + ' = ' + a + '.', 'Bild ' + A + A + '=' + 2 * a); }
+      if (k === 1) { a = rnd(3, 20); b = rnd(2, 20); return ntSym([A + ' = ' + a, A + ' + ' + B + ' = ' + (a + b)], B + ' =', b, 'Du weißt schon: ' + A + ' = ' + a + '. Setz die ' + a + ' ein: ' + a + ' + ' + B + ' = ' + (a + b) + '.', a + ' + ' + b + ' = ' + (a + b) + ', also ' + B + ' = ' + b + '.', 'Bild ' + A + a + B + (a + b)); }
+      if (k === 2) { a = rnd(2, 10); b = rnd(2, 15); return ntSym([A + ' + ' + A + ' = ' + 2 * a, A + ' + ' + B + ' = ' + (a + b)], B + ' =', b, 'Finde zuerst heraus, was ' + A + ' ist. Schau dafür in die <b>erste</b> Zeile.', A + ' = ' + a + ', weil ' + a + ' + ' + a + ' = ' + 2 * a + '. Dann ' + a + ' + ' + b + ' = ' + (a + b) + ', also ' + B + ' = ' + b + '.', 'Bild2 ' + A + a + B + b); }
+      a = rnd(2, 9); return ntSym([A + ' + ' + A + ' + ' + A + ' = ' + 3 * a], A + ' =', a, 'Drei gleiche Bilder ergeben ' + 3 * a + '. Probiere: Welche Zahl dreimal ergibt ' + 3 * a + '? Das ist auch 3 · ' + A + '.', a + ' + ' + a + ' + ' + a + ' = ' + 3 * a + ', also ' + A + ' = ' + a + '.', 'Bild3 ' + A + a);
+    } }
+];
+
+/* ---------- Lesen und Schreiben (Deutsch) ---------- */
+var NT_SILB = [['Ba-na-ne', '🍌'], ['Hund', '🐕'], ['Scho-ko-la-de', '🍫'], ['Ti-ger', '🐯'], ['Ap-fel', '🍎'], ['Schmet-ter-ling', '🦋'], ['Kro-ko-dil', '🐊'], ['Au-to', '🚗'], ['Ball', '⚽'], ['Gi-raf-fe', '🦒'], ['E-le-fant', '🐘'], ['Fahr-rad', '🚲'], ['Ka-rot-te', '🥕'], ['Te-le-fon', '☎️'], ['Mond', '🌙'], ['Son-ne', '☀️'], ['Blu-me', '🌸'], ['Ra-ke-te', '🚀'], ['Ma-ri-en-kä-fer', '🐞'], ['Schnee-mann', '⛄'], ['Fisch', '🐟'], ['Pin-gu-in', '🐧'], ['Ei-sen-bahn', '🚂'], ['Tor-te', '🎂'], ['Pi-ra-ten-schiff', '🏴‍☠️'], ['Dra-chen', '🐉'], ['Eu-le', '🦉'], ['Bril-le', '👓'], ['Kür-bis', '🎃'], ['Ham-bur-ger', '🍔'], ['Haus', '🏠'], ['Schild-krö-te', '🐢']];
+var NT_NOUN = [['HUND', 'der Hund'], ['KATZE', 'die Katze'], ['BAUM', 'der Baum'], ['SCHULE', 'die Schule'], ['BALL', 'der Ball'], ['TISCH', 'der Tisch'], ['BLUME', 'die Blume'], ['AUTO', 'das Auto'], ['BUCH', 'das Buch'], ['SONNE', 'die Sonne'], ['HAUS', 'das Haus'], ['FENSTER', 'das Fenster'], ['VOGEL', 'der Vogel'], ['APFEL', 'der Apfel'], ['LEHRERIN', 'die Lehrerin'], ['BRUDER', 'der Bruder'], ['REGEN', 'der Regen'], ['WALD', 'der Wald']];
+var NT_OTHER = [['LAUFEN', 'laufen'], ['SPIELEN', 'spielen'], ['LACHEN', 'lachen'], ['SCHREIBEN', 'schreiben'], ['SINGEN', 'singen'], ['MALEN', 'malen'], ['SCHLAFEN', 'schlafen'], ['LESEN', 'lesen'], ['ROT', 'rot'], ['KLEIN', 'klein'], ['SCHNELL', 'schnell'], ['LUSTIG', 'lustig'], ['MÜDE', 'müde'], ['LAUT', 'laut'], ['WARM', 'warm'], ['BUNT', 'bunt'], ['UND', 'und'], ['MIT', 'mit']];
+var NT_ART = [['Hund', 'der', '🐕'], ['Katze', 'die', '🐈'], ['Haus', 'das', '🏠'], ['Ball', 'der', '⚽'], ['Sonne', 'die', '☀️'], ['Auto', 'das', '🚗'], ['Apfel', 'der', '🍎'], ['Blume', 'die', '🌸'], ['Buch', 'das', '📕'], ['Baum', 'der', '🌳'], ['Maus', 'die', '🐭'], ['Pferd', 'das', '🐴'], ['Mond', 'der', '🌙'], ['Banane', 'die', '🍌'], ['Fahrrad', 'das', '🚲'], ['Fisch', 'der', '🐟'], ['Uhr', 'die', '⏰'], ['Bett', 'das', '🛏️'], ['Stuhl', 'der', '🪑'], ['Brille', 'die', '👓'], ['Ei', 'das', '🥚'], ['Schuh', 'der', '👟'], ['Kerze', 'die', '🕯️'], ['Schiff', 'das', '🚢'], ['Schneemann', 'der', '⛄'], ['Eule', 'die', '🦉'], ['Geschenk', 'das', '🎁'], ['Käse', 'der', '🧀'], ['Torte', 'die', '🎂'], ['Schwein', 'das', '🐷']];
+var NT_COL = [['rot', 'roten'], ['blau', 'blauen'], ['gelb', 'gelben'], ['grün', 'grünen'], ['lila', 'lila']];
+function ntName2() { var a = who(), b; do { b = pick(NAMES); } while (b === a); return [a, b]; }
+var NT_READ = [
+  function () { var n = who(), c = pick(NT_COL), th = pick([['Ball', 'einen', 'der'], ['Drachen', 'einen', 'der'], ['Hut', 'einen', 'der'], ['Roller', 'einen', 'der']]);
+    return { s: n + ' hat ' + th[1] + ' ' + c[1] + ' ' + th[0] + '. ' + n + ' spielt damit im Garten.', t: 'Welche Farbe hat ' + th[2] + ' ' + th[0] + '?', ok: c[0], no: shuffle(NT_COL.filter(function (x) { return x !== c; })).slice(0, 2).map(function (x) { return x[0]; }), h: 'Im ersten Satz steht: ' + th[1] + ' ' + c[1] + ' ' + th[0] + '.' }; },
+  function () { var v = rnd(2, 6), k = rnd(1, 5); while (k === v) k = rnd(1, 5);
+    return { s: 'Im Garten sitzen ' + v + ' Vögel und ' + k + ' Katzen. Die Katzen schlafen in der Sonne.', t: 'Wie viele Katzen sind im Garten?', ok: String(k), no: [String(v), String(v + k)], h: 'Im Text steht: ' + k + ' Katzen.' }; },
+  function () { var p = ntName2(), f = shuffle([['Äpfel', 'Äpfel'], ['Bananen', 'Bananen'], ['Birnen', 'Birnen'], ['Erdbeeren', 'Erdbeeren']]);
+    return { s: p[0] + ' isst gern ' + f[0][0] + '. ' + p[1] + ' isst lieber ' + f[1][0] + '.', t: 'Was isst ' + p[1] + ' gern?', ok: f[1][0], no: [f[0][0], f[2][0]], h: 'Im zweiten Satz steht: ' + p[1] + ' isst lieber ' + f[1][0] + '.' }; },
+  function () { var p = shuffle(NAMES.slice()).slice(0, 3), small = Math.random() < .5;
+    return { s: p[0] + ' ist größer als ' + p[1] + '. ' + p[1] + ' ist größer als ' + p[2] + '.', t: small ? 'Wer ist am kleinsten?' : 'Wer ist am größten?', ok: small ? p[2] : p[0], no: small ? [p[0], p[1]] : [p[1], p[2]], h: 'Reihenfolge von groß nach klein: ' + p.join(', ') + '.' }; },
+  function () { var n = who(), w = pick([['regnet es', 'einen Schirm', 'Weil es regnet.', ['Weil die Sonne scheint.', 'Weil es dunkel ist.']], ['ist es sehr kalt', 'eine Mütze', 'Weil es kalt ist.', ['Weil es heiß ist.', 'Weil es regnet.']], ['scheint die Sonne', 'eine Sonnenbrille', 'Weil die Sonne scheint.', ['Weil es schneit.', 'Weil es dunkel ist.']]]);
+    return { s: 'Heute ' + w[0] + '. Darum nimmt ' + n + ' ' + w[1] + ' mit.', t: 'Warum nimmt ' + n + ' ' + w[1] + ' mit?', ok: w[2], no: w[3], h: 'Im ersten Satz steht der Grund: Heute ' + w[0] + '.' }; },
+  function () { var n = who(), d = pick(['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag']), o = shuffle(['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'].filter(function (x) { return x !== d; })).slice(0, 2), a = pick([['zum Schwimmen', 'Wann geht ' + n + ' zum Schwimmen?'], ['zum Turnen', 'Wann geht ' + n + ' zum Turnen?'], ['zu Oma', 'Wann geht ' + n + ' zu Oma?']]);
+    return { s: 'Am ' + d + ' geht ' + n + ' ' + a[0] + '. Danach gibt es Pfannkuchen.', t: a[1], ok: 'am ' + d, no: o.map(function (x) { return 'am ' + x; }), h: 'Im ersten Satz steht: Am ' + d + '.' }; }
+];
+var DEUTSCH = [
+  { title: 'Silben klatschen',
+    explain: '<p>Wörter bestehen aus <strong>Silben</strong>. Sprich das Wort langsam und <strong>klatsche</strong> bei jeder Silbe.</p><p class="example"><span class="silben">' + silbenHTML('Banane') + '</span><br>Ba – na – ne: <em>3 Silben</em> 👏👏👏</p><p>In jeder Silbe steckt ein Selbstlaut wie a, e, i, o, u.</p>',
+    gen: function () { var w = pick(NT_SILB), word = w[0].replace(/-/g, ''), n = w[0].split('-').length;
+      return { type: 'num', html: '<div class="story sayword"><div class="ntpic" aria-hidden="true">' + w[1] + '</div><p class="word">' + esc(word) + '</p><button class="btn ghost speak" id="sayBtn">🔊 Anhören</button></div>', sayText: word, q: 'Silben ' + word, prompt: 'Silben:', answer: n,
+        hint1: 'Sprich ganz langsam: ' + esc(word) + '. Klatsche bei jedem Teil. Jeder Teil hat einen Selbstlaut (a, e, i, o, u, ä, ö, ü, ei, au, eu).', hint: w[0].replace(/-/g, ' – ') + ': ' + n + (n === 1 ? ' Silbe.' : ' Silben.') }; } },
+  { title: 'Nomen schreibt man groß',
+    explain: '<p><strong>Nomen</strong> (Namenwörter) sind Menschen, Tiere, Pflanzen und Dinge. Man schreibt sie mit großem Anfangsbuchstaben.</p><p>Test: Kannst du <strong>der, die</strong> oder <strong>das</strong> davor sagen? Dann ist es ein Nomen.</p><p class="example">der Hund ✓ → <em>Hund</em><br>der laufen? ✗ → <em>laufen</em></p><p class="muted">In den Aufgaben stehen die Wörter in GROSSBUCHSTABEN. Du entscheidest, wie man sie schreibt.</p>',
+    gen: function () {
+      if (Math.random() < .6) { var nn = pick(NT_NOUN), oo = shuffle(NT_OTHER.slice()).slice(0, 2);
+        return ntPick({ title: 'Welches Wort ist ein Nomen?', q: 'Nomen ' + nn[0] + ' ' + oo[0][0] + ' ' + oo[1][0], opts: [ntOpt(nn[0], true)].concat(oo.map(function (x) { return ntOpt(x[0]); })),
+          hint1: 'Probiere bei jedem Wort: Kannst du <b>der, die</b> oder <b>das</b> davor sagen?', hint: 'Man sagt „' + nn[1] + '“. ' + nn[1].split(' ')[1] + ' ist ein Nomen und wird großgeschrieben.' }); }
+      var ot = pick(NT_OTHER), ns = shuffle(NT_NOUN.slice()).slice(0, 2);
+      return ntPick({ title: 'Welches Wort schreibt man klein?', q: 'Klein ' + ot[0] + ' ' + ns[0][0] + ' ' + ns[1][0], opts: [ntOpt(ot[0], true)].concat(ns.map(function (x) { return ntOpt(x[0]); })),
+        hint1: 'Nomen schreibt man groß. Welches Wort ist <b>kein</b> Nomen? Probiere der, die, das davor.', hint: '„' + ot[1] + '“ ist kein Nomen, darum schreibt man es klein. Die anderen sind Nomen: ' + ns[0][1] + ', ' + ns[1][1] + '.' });
+    } },
+  { title: 'der, die oder das?',
+    explain: '<p>Vor jedem Nomen steht ein <strong>Begleiter</strong>: <strong>der</strong>, <strong>die</strong> oder <strong>das</strong>.</p><p class="example">der Hund 🐕<br>die Katze 🐈<br>das Haus 🏠</p><p>Sprich es laut. Was richtig ist, klingt meistens auch richtig.</p>',
+    gen: function () { var w = pick(NT_ART);
+      return ntPick({ title: 'Welcher Begleiter passt?', q: 'Artikel ' + w[0], html: '<div class="story sayword"><div class="ntpic" aria-hidden="true">' + w[2] + '</div><p class="word">___ ' + esc(w[0]) + '</p></div>', opts: ['der', 'die', 'das'].map(function (a) { return ntOpt(a, a === w[1]); }),
+        hint1: 'Sprich alle drei laut: der ' + w[0] + ', die ' + w[0] + ', das ' + w[0] + '. Was klingt richtig?', hint: 'Es heißt: ' + w[1] + ' ' + w[0] + '.' }); } },
+  { title: 'Lesen und verstehen',
+    explain: '<p>Lies den kleinen Text genau. Danach kommt eine <strong>Frage</strong>. Die Antwort steht im Text!</p><p class="example">Mia hat einen roten Ball.<br>Welche Farbe hat der Ball?<br><em>rot</em></p><p>Tipp: Lies die Frage und such dann die passende Stelle im Text.</p>',
+    gen: function () { var r = pick(NT_READ)();
+      return ntPick({ title: r.t, q: r.s + ' ' + r.t, story: r.s, opts: [ntOpt(r.ok, true)].concat(r.no.map(function (x) { return ntOpt(x); })), hint1: 'Lies den Text nochmal langsam. Such das Wort aus der Frage im Text.', hint: r.h }); } }
+];
+
+THEMES.strahl = { name: 'Zahlenstrahl', sub: 'Zahlen finden', levels: STRAHL, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)"/><path d="M8 40h48" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M12 34v12M22 37v6M32 34v12M42 37v6M52 34v12" stroke="var(--ink)" stroke-width="2.5"/><path d="M36 14h12l-6 12z" fill="var(--accent)"/><text x="12" y="58" font-family="Baloo 2,sans-serif" font-weight="800" font-size="10" fill="var(--ink)">0</text></svg>' };
+THEMES.vergl = { name: 'Vergleichen', sub: 'und Schätzen', levels: VERGL, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)"/><text x="32" y="44" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="26"><tspan fill="#1d72b0">3</tspan><tspan fill="var(--ink)"> &lt; </tspan><tspan fill="#c22b26">8</tspan></text></svg>' };
+THEMES.mess = { name: 'Längen und Gewichte', sub: 'cm, m, g, kg', levels: MESS, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)"/><rect x="8" y="36" width="48" height="16" rx="3" fill="#f6dd7a" stroke="#8a6d1a" stroke-width="2"/><path d="M14 36v7M22 36v5M30 36v7M38 36v5M46 36v7" stroke="#1f2a44" stroke-width="2"/><rect x="12" y="16" width="30" height="10" fill="#e5484d" stroke="#2b2b2b" stroke-width="1.5"/><path d="M42 16l9 5-9 5z" fill="#f3d2a2" stroke="#2b2b2b" stroke-width="1.5"/></svg>' };
+THEMES.logik = { name: 'Rätsel', sub: 'Knobeln und Muster', levels: LOGIK, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)"/><circle cx="17" cy="22" r="7" fill="#e5484d" stroke="#1f2a44" stroke-width="1.5"/><rect x="27" y="15" width="13" height="13" rx="2" fill="#2f6fd6" stroke="#1f2a44" stroke-width="1.5"/><circle cx="50" cy="22" r="7" fill="#e5484d" stroke="#1f2a44" stroke-width="1.5"/><text x="32" y="54" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="var(--margin)">?</text></svg>' };
+THEMES.deutsch = { name: 'Lesen und Schreiben', sub: 'Deutsch', levels: DEUTSCH, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)"/><text x="32" y="42" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="24"><tspan fill="#1d72b0">A</tspan><tspan fill="#c22b26">b</tspan><tspan fill="#1d72b0">c</tspan></text><path d="M14 50h36" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg>' };
+
 /* ---------- Navigation ---------- */
 var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike', 'kann'];
 function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); window.scrollTo(0, 0); }
@@ -2273,8 +2601,9 @@ function renderTask() {
     if (t.visual) h += '<div class="money">' + t.visual + '</div>';
     if (t.blocks) h += '<div class="tens big">' + tensHTML(t.blocks) + '</div>';
     if (t.dots) h += dotsHTML(t.dots[0], t.dots[1]);
+    if (t.html) h += t.html;
     if (t.say) h += '<div class="story sayword"><p class="word">' + numWordHTML(t.say) + '</p>' + (canSpeak ? '<button class="btn ghost speak" id="sayBtn">🔊 Nochmal hören</button>' : '') + '</div>';
-    h += '<div class="task' + (t.story || t.visual || t.blocks || t.say ? ' small' : '') + '">' + esc(t.prompt || t.q) + ' <span class="answer" id="ans">&nbsp;</span>' + (t.unit ? ' <span class="unit">' + t.unit + '</span>' : '') + '</div><div id="fb"></div>' + padHTML();
+    h += '<div class="task' + (t.story || t.visual || t.blocks || t.say || t.html ? ' small' : '') + '">' + esc(t.prompt || t.q) + ' <span class="answer" id="ans">&nbsp;</span>' + (t.unit ? ' <span class="unit">' + t.unit + '</span>' : '') + '</div><div id="fb"></div>' + padHTML();
   } else if (t.type === 'wall') {
     Q.input = '';
     h += '<div id="wall">' + wallHTML(t) + '</div><p class="muted wallhelp">Tippe auf einen leeren Stein und gib die Zahl ein.</p><div id="fb"></div>' + padHTML();
@@ -2282,19 +2611,20 @@ function renderTask() {
     if (t.cur == null) t.cur = 0;
     h += '<div class="task small">Lege die Zahl ' + digitsHTML(t.answer) + '</div><div id="lay">' + layHTML(t) + '</div><div class="laypad" id="laypad"><button data-lay="t+" class="pzb">+ Zehner</button><button data-lay="o+" class="peb">+ Einer</button><button data-lay="t-" class="pzb">− Zehner</button><button data-lay="o-" class="peb">− Einer</button><button data-lay="ok" class="ok">✓ Fertig</button></div><div id="fb"></div>';
   } else if (t.type === 'pick') {
+    if (t.story || t.html) h += '<div class="pk-l">' + (t.story ? '<div class="story"><p id="storyText"' + (S.silben !== false ? ' class="silben"' : '') + '>' + (S.silben !== false ? silbenHTML(t.story) : esc(t.story)) + '</p>' + (canSpeak ? '<button class="btn ghost speak" id="speakBtn">🔊 Vorlesen</button>' : '') + '</div>' : '') + (t.html || '') + '</div>';
     h += '<h3 style="text-align:center">' + esc(t.title) + '</h3>';
     if (t.word) h += '<div class="story sayword"><p class="word">' + t.word + '</p>' + (canSpeak ? '<button class="btn ghost speak" id="sayBtn">🔊 Nochmal hören</button>' : '') + '</div>';
     h += '<div id="fb"></div><div class="choices pick" id="choices">';
-    t.opts.forEach(function (o, i) { h += '<button data-o="' + i + '"><span class="dig">' + digitsHTML(o.label) + '</span></button>'; });
+    t.opts.forEach(function (o, i) { h += '<button data-o="' + i + '">' + (o.html != null ? o.html : typeof o.label === 'number' ? '<span class="dig">' + digitsHTML(o.label) + '</span>' : '<span class="dig' + (String(o.label).length > 2 ? ' txt' : '') + '">' + esc(o.label) + '</span>') + (o.sub ? '<span class="wrd">' + esc(o.sub) + '</span>' : '') + '</button>'; });
     h += '</div>';
   } else {
     h += '<h3 style="text-align:center">Wie spät ist es?</h3><div class="clockbox">' + clockSVG(t.h, t.m) + '</div><div id="fb"></div><div class="choices" id="choices">';
     t.opts.forEach(function (o, i) { h += '<button data-o="' + i + '"><span class="dig">' + digital(o.h, o.m) + '</span><span class="wrd">' + clockWords(o.h, o.m) + '</span></button>'; });
     h += '</div>';
   }
-  $('quizBody').className = 'sheet ' + (t.type === 'num' || t.type === 'wall' ? 'q-num' : t.type === 'clock' ? 'q-clock' : 'q-' + t.type) + (t.type === 'wall' ? ' q-wall' : '');
+  $('quizBody').className = 'sheet ' + (t.type === 'num' || t.type === 'wall' ? 'q-num' : t.type === 'clock' ? 'q-clock' : 'q-' + t.type) + (t.type === 'wall' ? ' q-wall' : '') + (t.type === 'pick' && (t.story || t.html) ? ' pk2' : '');
   $('quizBody').innerHTML = h;
-  if (t.say && !t.said) { t.said = true; setTimeout(function () { if (Q && Q.tasks[Q.i] === t) speak(numWord(t.say)); }, 250); }
+  if ((t.say || t.sayText) && !t.said) { t.said = true; setTimeout(function () { if (Q && Q.tasks[Q.i] === t) speak(t.sayText || numWord(t.say)); }, 250); }
 }
 function padHTML() {
   var h = '<div class="pad" id="pad">';
@@ -2327,7 +2657,7 @@ $('quizBody').addEventListener('click', function (e) {
   var t = Q && Q.tasks[Q.i]; if (!t) return;
   var nx = e.target.closest('#nextBtn'); if (nx) { nextTask(); return; }
   if (e.target.closest('#speakBtn')) { speak(t.story, true); return; }
-  if (e.target.closest('#sayBtn')) { speak(numWord(t.say), true); return; }
+  if (e.target.closest('#sayBtn')) { speak(t.sayText || numWord(t.say), true); return; }
   if (e.target.closest('#speakTip')) { var tw = document.createElement('div'); tw.innerHTML = t.tipText || ''; speak(tw.textContent.replace(/−/g, ' minus ').replace(/·/g, ' mal '), true); return; }
   if (e.target.closest('#speakHint')) { speak(('Richtig ist ' + t.answer + (t.unit ? ' ' + t.unit : '') + '. ' + t.hint).replace(/−/g, ' minus ').replace(/·/g, ' mal ').replace(/€/g, ' Euro').replace(/\bct\b/g, ' Cent'), true); return; }
   if (Q.locked) return;
@@ -2386,7 +2716,7 @@ function firstTip(t, given) {
     if (o && o.m === t.m) return 'Die Minuten stimmen! Schau nochmal auf den <b>kurzen Zeiger</b>.' + (t.m >= 30 ? ' Er ist schon über die ' + t.h + ' hinaus, aber noch nicht bei der nächsten Zahl.' : '');
     return 'Schau zuerst auf den <b>kurzen Zeiger</b>: Welche Stunde ist es? Dann auf den <b>langen Zeiger</b> für die Minuten.';
   }
-  if (t.type === 'pick') return 'Hör nochmal genau hin. Welche Zahl hörst du <b>am Ende</b>? Das sind die Zehner, und die schreibt man <b>vorne</b>.';
+  if (t.type === 'pick') return t.hint1 || 'Hör nochmal genau hin. Welche Zahl hörst du <b>am Ende</b>? Das sind die Zehner, und die schreibt man <b>vorne</b>.';
   if (t.type === 'lay') return 'Schau auf die Zahl ' + digitsHTML(a) + ': Die <span class="pz">erste Ziffer</span> sagt, wie viele Zehnerstangen. Die <span class="pe">zweite Ziffer</span> sagt, wie viele Einerwürfel.';
   if (isSwap(given, a)) return '<b>Hast du Zehner und Einer vertauscht?</b> Die Zehner stehen vorne, die Einer hinten.';
   if (t.op && !isNaN(g)) {
