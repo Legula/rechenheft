@@ -1072,6 +1072,27 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
   section:not([hidden]) > *, .cards > *, .stars b, .dg-dots i.on, .feedback, .choices button.right, .progress i.now { animation: none !important; }
   .topic, .btn, .ico, .pad button, .choices button, .dcard, .back { transition: none !important; }
 }
+/* Wochenrückblick und Lob (wr-, lob-) */
+.wr-head { display: flex; align-items: center; gap: 10px; }
+.wr-head h3 { flex: 1; margin: 0; text-align: center; }
+.wr-days { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
+.wr-days i { font-style: normal; font-weight: 800; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 2px solid var(--line); color: var(--muted); background: var(--card); }
+.wr-days i.on { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+.kv .wr-up, .kv .wr-down { font-style: normal; font-size: .9rem; } .kv .wr-up { color: var(--good); } .kv .wr-down { color: var(--bad); }
+.kv strong small { display: block; font-family: var(--f-body, inherit); font-size: .8rem; font-weight: 600; color: var(--muted); }
+.wr-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; margin-top: 8px; }
+.wr-box { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: var(--card); }
+.wr-box h4 { margin: 0 0 6px; font-family: var(--f-display); font-size: 1.1rem; }
+.wr-box.good { border-color: var(--good); background: var(--good-soft); }
+.wr-box.hard { border-color: var(--bad); background: var(--bad-soft); }
+.wr-box.eff { border-color: var(--accent); background: var(--accent-soft); }
+.wr-box.talk { margin-top: 12px; border-color: var(--star); }
+.wr-box.talk p { margin: 10px 0 0; }
+.wr-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.4; }
+.wr-ideas p { margin: 4px 0; }
+#lobIdeas button, #rewIdeas button { text-align: left; white-space: normal; }
+.res-lob { margin: 0; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); border: 2px solid var(--accent); max-width: 560px; line-height: 1.4; }
+.res-lob .ico { font-size: 1.6rem; line-height: 1; }
 /* ===== Sammelalbum "Das kann ich jetzt" (ka-) und eigenes Tagesziel "Heute will ich …" (wl-) ===== */
 .wl-card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--sh-2); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .wl-head { display: flex; align-items: center; gap: 12px; }
@@ -1245,6 +1266,7 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <div class="starrow" id="resStars"></div>
     <p class="earned" id="resEarned"></p>
     <p id="resLevel"></p>
+    <p class="res-lob" id="resLob" hidden></p>
     <p class="res-ehr" id="resBest" hidden></p>
     <div class="res-fall" id="resFall" hidden></div>
     <div class="res-ka" id="resKa" hidden></div>
@@ -1439,9 +1461,21 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <h2>Für Eltern</h2>
   <p class="muted">Alles wird auf diesem Gerät gespeichert. Mit Familien-Code zusätzlich nur auf eurer Synology, sonst wird nichts verschickt.</p>
   <div class="ptabs" role="tablist">
+    <button role="tab" data-ptab="woche">Wochenrückblick</button>
     <button role="tab" data-ptab="rechen">Rechenheft</button>
     <button role="tab" data-ptab="wache">Hausaufgabenhilfe</button>
     <button role="tab" data-ptab="allg">Allgemein</button>
+  </div>
+  <div class="ppane" data-pane="woche" hidden>
+  <div id="wrBody" style="display:flex;flex-direction:column;gap:16px"></div>
+  <div class="sheet" id="lobSheet">
+    <h3>Lob schicken (ohne Sterne)</h3>
+    <p class="muted">Ein paar Worte von euch wirken oft mehr als Sterne. Olaf zeigt das Lob beim nächsten Öffnen auf der Startseite. Am besten lobt ihr, <b>wie</b> Philian etwas gemacht hat: dranbleiben, Tipp nutzen, sorgfältig rechnen.</p>
+    <div class="row mchips" id="lobIdeas" role="group" aria-label="Vorschläge"></div>
+    <div class="row"><label for="lobText">Lob</label><input type="text" id="lobText" maxlength="120" placeholder="z. B. Du bist bei der Uhr drangeblieben, obwohl sie knifflig war." style="flex:1;min-width:200px"></div>
+    <div class="row"><label for="lobVon">Von</label><input type="text" id="lobVon" maxlength="20" placeholder="z. B. Papa" style="width:140px"><button class="btn" id="lobSend">Lob schicken</button></div>
+    <p id="lobMsg" class="muted" aria-live="polite"></p>
+  </div>
   </div>
   <div class="ppane" data-pane="rechen">
   <div class="sheet" id="mSheet">
@@ -1460,6 +1494,7 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <h3>Belohnung</h3>
     <p class="muted">Leg eine echte Belohnung fest. Philian sieht auf der Startseite, wie viele Sterne noch fehlen. Es zählen die Sterne, die ab jetzt verdient und nicht ausgegeben werden: Was Philian für Spiele, Kleiderschrank, Heft-Farben, Olafs Land, Baustelle oder Sternwarte ausgibt, fehlt beim Sparziel. Beim Einlösen werden die gesparten Sterne abgezogen.</p>
     <div id="rewardNow" class="muted"></div>
+    <div class="wr-ideas"><p><b>Ideen: gemeinsame Erlebnisse statt nur Dinge.</b> Zeit miteinander verbindet und gibt Gesprächsstoff. Tippen übernimmt die Idee.</p><div class="row mchips" id="rewIdeas" role="group" aria-label="Ideen für Belohnungen"></div></div>
     <div class="row"><label for="rewText">Was gibt es?</label><input type="text" id="rewText" maxlength="40" placeholder="z. B. Eis essen gehen"></div>
     <div class="row"><label for="rewGoal">Wie viele Sterne?</label><input type="number" id="rewGoal" min="10" max="2000" step="10" value="200" style="width:110px" inputmode="numeric"><button class="btn ghost" id="rewSave">Belohnung festlegen</button><button class="btn ghost" id="rewDone" hidden>Eingelöst, Ziel entfernen</button></div>
   </div>
@@ -2571,7 +2606,7 @@ $('learnSpeak').addEventListener('click', function () {
 $('lvChips').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b && Q) { var v = b.getAttribute('data-lv'); openLearn(Q.theme, v === 'mix' ? 'mix' : +v); } });
 $('startQuiz').addEventListener('click', function () {
   Q.tasks = []; Q.seen = {}; Q.i = 0; Q.results = []; Q.wrong = []; Q.input = '';
-  Q.dyn = Q.level; Q.earned = 0; Q.streak = 0; Q.miss = 0; Q.t0 = Date.now();
+  Q.dyn = Q.level; Q.earned = 0; Q.streak = 0; Q.miss = 0; Q.t0 = Date.now(); Q.pro = 0;
   var sr = starRule(Q.theme, Q.level, Q.mix); Q.rep = sr.rep; Q.free = sr.free;
   go('quiz'); renderTask();
 });
@@ -2754,7 +2789,8 @@ function check(ok, given) {
   if (ok) {
     var gain = first ? taskStars(t) : (Q.free ? 0 : 1); Q.earned = (Q.earned || 0) + gain; addStars(gain); save();
     var run = 0; for (var ri = Q.i; ri >= 0 && Q.results[ri] === true; ri--) run++;
-    var praise = first ? (run === 3 ? 'Drei richtig hintereinander!' : run === 5 ? 'Fünf richtig hintereinander! Wow!' : pick(PRAISE)) : pick(['Jetzt stimmt’s!', 'Mit dem Tipp geschafft!', 'Genau, so geht’s!']);
+    if (first && !Q.mix && t.lv > Q.level) Q.pro = (Q.pro || 0) + 1;
+    var praise = first ? (run === 3 ? 'Drei richtig hintereinander!' : run === 5 ? 'Fünf richtig hintereinander! Wow!' : lobTask(t)) : pick(LOB_TIPP);
     if (!first) Q.wrong.push({ q: t.type === 'clock' ? 'Uhr ' + digital(t.h, t.m) : t.type === 'wall' ? (t.wq || 'Zahlenmauer') : t.story || t.type !== 'num' ? t.q : t.q + ' ?', given: t.firstGiven, answer: t.type === 'clock' ? digital(t.h, t.m) : t.answer, help: 1 });
     $('fb').innerHTML = '<div class="feedback good"><strong>' + praise + (gain ? ' +' + gain + ' ★' : '') + '</strong></div>'; renderProgress(); var q0 = Q, i0 = Q.i; setTimeout(function () { if (Q === q0 && Q.i === i0) nextTask(); }, first ? 900 : 1300);
   }
@@ -2791,7 +2827,7 @@ function finish() {
     msg = 'Wir üben noch einmal <strong>' + T.levels[Q.level - 2].title + '</strong>. Dann klappt die nächste Stufe bestimmt!';
   } else msg = 'Für die nächste Stufe brauchst du ' + PASS + ' richtige Aufgaben. Du schaffst das!';
   var sec = Q.t0 ? Math.round((Date.now() - Q.t0) / 1000) : 0, ehPrev = ehBestTime(Q.theme, Q.mix ? 'Mix' : Q.level), ehW0 = ehWeek().now;
-  S.history.push({ d: new Date().toISOString(), theme: Q.theme, level: Q.mix ? 'Mix' : Q.level, score: correct, help: helped || undefined, rep: Q.rep ? 1 : undefined, free: Q.free ? 1 : undefined, sec: sec > 0 && sec <= EH_MAXSEC ? sec : undefined, wrong: Q.wrong });
+  S.history.push({ d: new Date().toISOString(), theme: Q.theme, level: Q.mix ? 'Mix' : Q.level, score: correct, help: helped || undefined, rep: Q.rep ? 1 : undefined, free: Q.free ? 1 : undefined, sec: sec > 0 && sec <= EH_MAXSEC ? sec : undefined, pro: Q.pro || undefined, wrong: Q.wrong });
   var pfR = pfAdd(correct + helped), kaNeu = kaUpdate(), wlNeu = wlCheck();
   var today = roundsToday(), dayBonus = today === DAILY ? 2 : 0; if (dayBonus) { addStars(dayBonus); got += dayBonus; }
   ehKeep(); // Rekorde sichern, bevor alte Runden aus dem Verlauf fallen
@@ -2805,6 +2841,7 @@ function finish() {
   $('resEarned').innerHTML = (helped ? 'Dazu hast du <b>' + helped + (helped === 1 ? ' Aufgabe' : ' Aufgaben') + ' mit Tipp</b> geschafft. ' : '') + (Q.free ? 'Das war Training ohne Sterne. Super, dass du übst!' + (dayBonus ? ' Tagesziel geschafft: <b>+2 ★</b>.' : '') : 'Du hast <b>' + got + ' Sterne</b> gesammelt' + (bonus ? ' (mit ' + bonus + ' Bonus-' + (bonus === 1 ? 'Stern' : 'Sternen') + ')' : '') + (dayBonus ? '. Tagesziel geschafft: <b>+2 ★</b>' : '') + '.') + ' Jetzt hast du <b>' + stars() + '</b>.' +
     (Q.rep && !Q.mix && !S.mastered[Q.theme] && Q.level < S.levels[Q.theme] ? ' Mehr Sterne gibt es in deiner <b>Stufe ' + S.levels[Q.theme] + '</b>!' : '');
   $('resLevel').innerHTML = msg;
+  var lr = lobRound(correct, helped); $('resLob').hidden = !lr; $('resLob').innerHTML = lr ? '<span class="ico" aria-hidden="true">🦉</span> <span><b>Olaf hat gesehen:</b> ' + lr + '</span>' : '';
   if (!next && Q.rep && !Q.mix && !S.mastered[Q.theme] && Q.level < S.levels[Q.theme]) next = S.levels[Q.theme]; // Anreiz: zurück zur eigenen Stufe
   Q.next = next; $('resAgain').textContent = next === 'mix' ? 'Zum Meister-Mix ★' : next ? 'Weiter mit Stufe ' + next : 'Nochmal üben';
   $('resMascot').innerHTML = owlSVG(correct >= PASS ? 'cheer' : correct >= 5 ? 'wink' : 'happy');
@@ -3306,7 +3343,7 @@ function hello() {
   var n = S.name, st = stars(), r = rewardState(), opts = [
     'Hallo ' + n + '! Schön, dass du da bist. Was möchtest du heute üben?',
     'Hallo ' + n + '! Ich bin Olaf. Rechnen wir zusammen?',
-    'Na, ' + n + '? Jede richtige Aufgabe bringt dir Sterne. Schwere Aufgaben sogar zwei!',
+    'Na, ' + n + '? Jede Aufgabe, an der du dranbleibst, macht deinen Kopf stärker!',
     'Hallo ' + n + '! Fehler sind nicht schlimm. Daraus lernt man!'
   ];
   if (r && !r.done && r.goal - r.have <= 30) return 'Hallo ' + n + '! Nur noch ' + (r.goal - r.have) + ' Sterne bis zu deiner Belohnung!';
@@ -3314,12 +3351,13 @@ function hello() {
   var pn = pfNext(); if (!pn.all && (pn.ready || pn.riddle) && pn.g > 0 && Math.random() < .5) return 'Psst, ' + n + '! Paul braucht dich. Bei „Pauls Fälle“ geht die Geschichte weiter!';
   if (!dEnsure().off && dUnseen().length) return 'Hallo ' + n + '! In meinem Kleiderschrank ist etwas Neues. Tipp auf mich oder auf den Kleiderschrank!';
   if (shootReady() && Math.random() < .35) return 'Psst, ' + n + '! Heute fliegt in meiner Sternwarte eine Sternschnuppe. Fang sie dir!';
+  var wl = lobHello(); if (wl && Math.random() < .4) return wl;
   if (st >= COST && Math.random() < .4) return 'Du hast ' + st + ' Sterne, ' + n + '! Damit kannst du im Spielzimmer spielen oder auf der Baustelle bauen.';
   return pick(opts);
 }
 function resultLine(correct) {
-  if (correct === ROUND) return pick(['Wahnsinn! Alles richtig! Ich bin so stolz auf dich!', 'Perfekt! Du bist ein echter Rechenprofi!', 'Zehn von zehn! Das muss gefeiert werden!']);
-  if (correct >= PASS) return pick(['Sehr gut gemacht! Weiter so!', 'Toll! Du wirst immer besser!', 'Klasse gerechnet!']);
+  if (correct === ROUND) return pick(['Wahnsinn! Alles richtig! Du hast jede Aufgabe genau gerechnet.', 'Perfekt! So sorgfältig, Aufgabe für Aufgabe!', 'Zehn von zehn! Dein Üben zahlt sich aus. Das muss gefeiert werden!']);
+  if (correct >= PASS) return pick(['Sehr gut gemacht! Dein Üben zahlt sich aus.', 'Toll! Du wirst immer besser, weil du dranbleibst!', 'Klasse gerechnet!']);
   if (correct >= 5) return pick(['Gut gemacht! Mit ein bisschen Übung klappt es bald noch besser.', 'Schon richtig gut! Probier es gleich nochmal.']);
   return pick(['Das war knifflig. Lies dir die Erklärung nochmal durch, dann klappt es!', 'Nicht aufgeben! Jeder Profi hat mal klein angefangen.']);
 }
@@ -4918,14 +4956,14 @@ function swapCount() { var n = 0; S.history.slice(-20).forEach(function (h) { (h
 function fmtDate(iso) { var d = new Date(iso); return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
 var PTAB_KEY = KEY + '-ptab';
 function showPTab(t) {
-  if (['rechen', 'wache', 'allg'].indexOf(t) < 0) t = 'rechen';
+  if (['woche', 'rechen', 'wache', 'allg'].indexOf(t) < 0) t = 'woche';
   document.querySelectorAll('[data-ptab]').forEach(function (b) { var on = b.getAttribute('data-ptab') === t; b.className = on ? 'on' : ''; b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== t; });
   lsSet(PTAB_KEY, t);
 }
 document.querySelector('.ptabs').addEventListener('click', function (e) { var b = e.target.closest('[data-ptab]'); if (b) { showPTab(b.getAttribute('data-ptab')); window.scrollTo(0, 0); } });
 function renderParents() {
-  showPTab(lsGet(PTAB_KEY) || 'rechen');
+  showPTab(lsGet(PTAB_KEY) || 'woche');
   var rw = rewardState();
   $('rewardNow').innerHTML = rw ? 'Aktuell: <strong>' + esc(rw.text) + '</strong> bei ' + rw.goal + ' Sternen · ' + rw.have + ' gespart' + (rw.done ? ' · <strong>erreicht!</strong>' : '') : 'Noch keine Belohnung festgelegt.';
   $('rewDone').hidden = !rw; if (rw) $('rewDone').textContent = 'Eingelöst, Ziel entfernen' + (rw.have ? ' (zieht ' + rw.have + ' ★ ab)' : '');
@@ -4951,6 +4989,7 @@ function renderParents() {
   $('parentBody').innerHTML = h;
   renderManual();
   renderWacheParent();
+  wrRender(); lobRenderIdeas(); rewRenderIdeas();
 }
 $('parentBody').addEventListener('change', function (e) { var k = e.target.getAttribute('data-lv'); if (k) { S.levels[k] = +e.target.value; S.mastered[k] = false; touch(k); save(); renderParents(); } });
 $('nameSave').addEventListener('click', function () { var n = $('nameIn').value.trim(); if (n) { S.name = n; S.at.name = Date.now(); save(); $('nameSave').textContent = 'Gespeichert'; setTimeout(function () { $('nameSave').textContent = 'Speichern'; }, 1200); } });
@@ -5041,7 +5080,7 @@ function renderManual() {
     h = '<p class="muted">Zuletzt (Konto jetzt: <b>' + stars() + ' ★</b>):</p><div class="table-wrap"><table class="mlog"><thead><tr><th>Wann</th><th>Sterne</th><th>Grund</th><th></th></tr></thead><tbody>';
     list.forEach(function (x) {
       var un = mUndone(x.id);
-      h += '<tr' + (un ? ' class="undone"' : '') + '><td>' + fmtDate(x.d) + '</td><td class="' + (x.n > 0 ? 'plus' : 'minus') + '">' + (x.n > 0 ? '+' : '−') + Math.abs(x.n) + ' ★</td><td>' + esc(x.why || '–') + (un ? ' <span class="muted">(zurückgenommen)</span>' : '') + '</td><td>' + (!un && x.n > 0 ? '<button class="btn ghost small" data-mundo="' + esc(x.id) + '">Zurücknehmen</button>' : '') + '</td></tr>';
+      h += '<tr' + (un ? ' class="undone"' : '') + '><td>' + fmtDate(x.d) + '</td><td class="' + (x.n >= 0 ? 'plus' : 'minus') + '">' + (x.lob ? 'Lob' : (x.n > 0 ? '+' : '−') + Math.abs(x.n) + ' ★') + '</td><td>' + esc(x.why || '–') + (un ? ' <span class="muted">(zurückgenommen)</span>' : '') + '</td><td>' + (!un && x.n > 0 ? '<button class="btn ghost small" data-mundo="' + esc(x.id) + '">Zurücknehmen</button>' : '') + '</td></tr>';
     });
     h += '</tbody></table></div>';
   } else h = '<p class="muted">Noch keine Sterne geschenkt. Konto jetzt: <b>' + stars() + ' ★</b>.</p>';
@@ -5082,6 +5121,14 @@ function mGiftHome() {
   var seen; try { seen = JSON.parse(lsGet(M_SEEN) || '[]'); } catch (e) { seen = []; } if (!Array.isArray(seen)) seen = [];
   var lim = new Date(Date.now() - 7 * 864e5).toISOString();
   var neu = S.manual.filter(function (x) { return x.n > 0 && !x.ref && x.d > lim && seen.indexOf(x.id) < 0 && !mUndone(x.id); });
+  var lob = S.manual.filter(function (x) { return x.lob && x.d > lim && seen.indexOf(x.id) < 0; });
+  if (lob.length && !neu.length) {
+    var l = lob[lob.length - 1];
+    $('homeBubble').textContent = 'Post für dich, ' + S.name + '! ' + (l.von ? l.von : 'Mama oder Papa') + ' schreibt: „' + l.why + '“';
+    $('homeMascot').innerHTML = owlSVG('cheer');
+    lsSet(M_SEEN, JSON.stringify(seen.concat(lob.map(function (x) { return x.id; })).slice(-60)));
+    chime(); return;
+  }
   if (!neu.length) return;
   var n = neu.reduce(function (t, x) { return t + x.n; }, 0), why = neu.map(function (x) { return x.why; }).filter(Boolean);
   $('homeBubble').textContent = 'Juhu, ' + S.name + '! Du hast ' + n + (n === 1 ? ' Stern' : ' Sterne') + ' geschenkt bekommen' + (why.length ? ': ' + why.join(', ') : '') + '. Das hast du super gemacht!';
@@ -5089,6 +5136,168 @@ function mGiftHome() {
   lsSet(M_SEEN, JSON.stringify(seen.concat(neu.map(function (x) { return x.id; })).slice(-60)));
   chime();
 }
+
+/* ---------- Lob für Einsatz und Vorgehen + Wochenrückblick (Elternbereich) ----------
+   Lob nennt, WIE Philian gerechnet hat (dranbleiben, Tipp nutzen, sich an Schweres trauen), nicht „du bist schlau“.
+   Wochenrückblick wertet nur vorhandene Daten aus (S.history, S.wache.sessions/cases); kein neuer Speicher.
+   Lob ohne Sterne steht im Protokoll S.manual als {id, d, n:0, why, lob:1, von} und wird so mitsynchronisiert. */
+var LOB_TIPP = ['Du hast den Tipp genutzt und es selbst herausgefunden!', 'Stark, du hast deinen Fehler selbst gefunden!', 'Genau! Nochmal hinschauen hat sich gelohnt.', 'Nicht aufgegeben, jetzt stimmt’s!'];
+var LOB_TASK = ['Gut überlegt!', 'Sorgfältig gerechnet!', 'Schritt für Schritt, genau so!', 'Genau!', 'Richtig!', 'Prima gerechnet!'];
+function lobTask(t) {
+  var prev = Q.results[Q.i - 1];
+  if (!Q.mix && t.lv > Q.level) return 'Du hast dich an eine Profi-Aufgabe getraut und sie geschafft!';
+  if (Q.i > 0 && prev !== true && prev !== undefined) return pick(['Du bist drangeblieben! Jetzt klappt es.', 'Super, du lässt dich nicht unterkriegen!']);
+  if (Q.swaps && !Q.swapLob && /^\d\d$/.test(String(t.answer)) && String(t.answer)[0] !== String(t.answer)[1]) { Q.swapLob = 1; return 'Zehner vorne, Einer hinten. Genau aufgepasst!'; }
+  return Math.random() < .5 ? pick(LOB_TASK) : pick(PRAISE);
+}
+/* Ergebnis-Bildschirm: bis zu zwei Beobachtungen zum Vorgehen */
+function lobRound(correct, helped) {
+  var o = [], bad = ROUND - correct - helped;
+  if (helped) o.push('Du hast <b>' + (helped === 1 ? 'eine Aufgabe' : helped + ' Aufgaben') + ' mit einem Tipp selbst verbessert</b>. So lernt dein Kopf am meisten.');
+  if (Q.pro) o.push('Du hast <b>' + (Q.pro === 1 ? 'eine Profi-Aufgabe' : Q.pro + ' Profi-Aufgaben') + '</b> geschafft. ' + (Q.pro === 1 ? 'Die war' : 'Die waren') + ' schwerer als deine Stufe!');
+  if (bad + helped >= 3 && correct < ROUND) o.push('Es war knifflig, aber du hast <b>bis zur letzten Aufgabe weitergemacht</b>. Das ist echter Mut!');
+  if (Q.free) o.push('Du übst sogar <b>ohne Sterne</b>. Das ist richtiger Fleiß!');
+  else if (Q.rep && !Q.mix) o.push('Du hast eine geschaffte Stufe <b>wiederholt</b>. Wiederholen macht sicher.');
+  if (!o.length && correct === ROUND) o.push('Du hast <b>jede Aufgabe sorgfältig</b> gerechnet. Konzentriert bis zum Schluss!');
+  if (!o.length && correct >= PASS) o.push('Du hast <b>ruhig und genau</b> gerechnet. Weiter so!');
+  return o.slice(0, 2).join(' ');
+}
+/* Startseite: Olaf erinnert an den Einsatz dieser Woche (nicht an Sterne) */
+function lobHello() {
+  var w = wrStats(wrRange(0)), n = S.name;
+  if (w.help >= 3) return 'Weißt du was, ' + n + '? Diese Woche hast du schon ' + w.help + ' Aufgaben nach einem Tipp selbst verbessert. Toll, dass du nicht aufgibst!';
+  if (w.pro >= 3) return n + ', diese Woche hast du dich schon an ' + w.pro + ' Profi-Aufgaben getraut. Mutig!';
+  if (w.days >= 3) return 'Hallo ' + n + '! Du hast diese Woche schon an ' + w.days + ' Tagen geübt. Dranbleiben lohnt sich!';
+  return '';
+}
+/* Woche Montag bis Sonntag; off = Wochen zurück */
+function wrRange(off) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7 * (off || 0)); var e = new Date(d); e.setDate(e.getDate() + 7); return { from: +d, to: +e }; }
+function wrIn(iso, r) { var t = Date.parse(iso); return t >= r.from && t < r.to; }
+function wrFirstNum(g) { var m = String(g).match(/-?\d+/); return m ? +m[0] : NaN; }
+function wrStats(r) {
+  var x = { rounds: 0, tasks: 0, first: 0, help: 0, pro: 0, free: 0, rep: 0, sec: 0, noSec: 0, hard: 0, days: 0, dayset: {}, th: {}, ups: [], swap: 0, zehner: 0, op: 0, wrong: [], wSek: 0, wStreifen: 0, wHilfe: 0, wKontr: 0, wOk: 0, wN: 0, wFehler: {} };
+  S.history.forEach(function (h) {
+    if (h.level === 'test' || !wrIn(h.d, r)) return;
+    var T = x.th[h.theme] || (x.th[h.theme] = { rounds: 0, first: 0, help: 0, wrong: [] });
+    x.rounds++; x.tasks += ROUND; x.first += h.score; x.help += h.help || 0; x.pro += h.pro || 0; x.dayset[hKey(h.d)] = 1;
+    T.rounds++; T.first += h.score; T.help += h.help || 0;
+    if (h.free) x.free++; else if (h.rep) x.rep++;
+    if (h.sec) x.sec += h.sec; else x.noSec++;
+    if (h.score + (h.help || 0) <= ROUND - 3) x.hard++;
+    if (!h.rep && !h.free && h.level !== 'Mix' && h.score >= PASS && THEMES[h.theme]) x.ups.push({ theme: h.theme, level: h.level });
+    (h.wrong || []).forEach(function (w) {
+      var g = wrFirstNum(w.given), a = +w.answer, m = /^(\d+) ([+−]) (\d+)/.exec(w.q || '');
+      if (w.swap || isSwap(String(w.given).split(',')[0], w.answer)) x.swap++;
+      else if (!isNaN(g) && !isNaN(a) && a >= 10 && [10, 20].indexOf(Math.abs(g - a)) >= 0) x.zehner++;
+      if (m && !isNaN(g) && (m[2] === '−' ? g === +m[1] + +m[3] : g === +m[1] - +m[3])) x.op++;
+      x.wrong.push(w); T.wrong.push(w);
+    });
+  });
+  var w = wEnsure();
+  (w.sessions || []).forEach(function (s) { if (!wrIn(s.d, r)) return; var k = strSek(s); if (!k) return; x.wSek += k; x.wStreifen++; x.dayset[hKey(s.d)] = 1; });
+  (w.cases || []).forEach(function (c) { if (!wrIn(c.d, r)) return; x.dayset[hKey(c.d)] = 1; if (c.typ === 'hilfe') x.wHilfe++; else { x.wKontr++; x.wOk += c.ok || 0; x.wN += c.n || 0; (c.fehler || []).forEach(function (f) { x.wFehler[f] = (x.wFehler[f] || 0) + 1; }); } });
+  x.days = Object.keys(x.dayset).length;
+  return x;
+}
+var WR = { off: 0 };
+function wrPct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function wrList(a) { return a.length ? '<ul class="wr-list">' + a.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : ''; }
+function wrRender() {
+  var el = $('wrBody'); if (!el) return;
+  var r = wrRange(WR.off), x = wrStats(r), p = wrStats(wrRange(WR.off + 1)), n = esc(S.name), d0 = new Date(r.from), d1 = new Date(r.to - 1);
+  var fmt = function (d) { return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' }); };
+  var title = WR.off === 0 ? 'Diese Woche' : WR.off === 1 ? 'Letzte Woche' : 'Vor ' + WR.off + ' Wochen';
+  var h = '<div class="sheet"><div class="wr-head"><button class="btn ghost small" id="wrPrev" aria-label="Woche davor"' + (WR.off >= 8 ? ' disabled' : '') + '>‹</button><h3>' + title + ' <span class="muted">(' + fmt(d0) + ' bis ' + fmt(d1) + ')</span></h3><button class="btn ghost small" id="wrNext" aria-label="Woche danach"' + (WR.off === 0 ? ' disabled' : '') + '>›</button></div>';
+  var days = '', names = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  for (var i = 0; i < 7; i++) { var dd = new Date(r.from); dd.setDate(dd.getDate() + i); var on = x.dayset[hKey(dd)]; days += '<i class="' + (on ? 'on' : '') + '" title="' + names[i] + (on ? ': geübt' : '') + '">' + names[i] + '</i>'; }
+  var rate = wrPct(x.first, x.tasks), prate = wrPct(p.first, p.tasks), mins = Math.round(x.sec / 60);
+  var trend = function (a, b) { return !b ? '' : a > b ? ' <i class="wr-up" title="mehr als Vorwoche">▲</i>' : a < b ? ' <i class="wr-down" title="weniger als Vorwoche">▼</i>' : ''; };
+  h += '<div class="wr-days" aria-label="Übungstage">' + days + '</div>';
+  h += '<div class="kv"><div><span>Übungstage</span><strong>' + x.days + ' von 7' + trend(x.days, p.days) + '</strong></div><div><span>Rechenzeit</span><strong>' + (x.sec || !x.rounds ? wFmtMin(x.sec) : '–') + (x.noSec && x.sec ? '<small> +' + x.noSec + ' Runden ohne Zeit</small>' : '') + '</strong></div><div><span>Runden</span><strong>' + x.rounds + trend(x.rounds, p.rounds) + '</strong></div><div><span>Beim 1. Versuch richtig</span><strong>' + (x.tasks ? rate + ' %' : '–') + trend(rate, prate) + '</strong></div><div><span>Hausaufgaben mit Paul</span><strong>' + (x.wStreifen ? wFmtMin(x.wSek) : '–') + '</strong></div></div>';
+  if (!x.rounds && !x.wStreifen && !x.wHilfe && !x.wKontr) { h += '<p class="muted">In dieser Woche wurde noch nichts geübt.</p></div>'; el.innerHTML = h; wrBind(); return; }
+  /* Was gut klappt */
+  var good = [];
+  x.ups.forEach(function (u) { var T = THEMES[u.theme], L = T.levels[u.level - 1]; good.push('<b>' + T.name + '</b>: Stufe ' + u.level + (L ? ' („' + esc(L.title) + '“)' : '') + ' geschafft' + (u.level === T.levels.length ? ', damit ist das ganze Thema geschafft' : '') + '.'); });
+  Object.keys(x.th).forEach(function (k) { var T = x.th[k], q = wrPct(T.first, T.rounds * ROUND); if (THEMES[k] && T.rounds >= 1 && q >= 80 && !x.ups.some(function (u) { return u.theme === k; })) good.push('<b>' + THEMES[k].name + '</b> sitzt: ' + q + ' % beim ersten Versuch (' + T.rounds + (T.rounds === 1 ? ' Runde' : ' Runden') + ').'); });
+  if (x.wKontr && x.wN) good.push('Hausaufgaben-Kontrolle: ' + x.wOk + ' von ' + x.wN + ' Aufgaben waren schon richtig.');
+  /* Wo es noch hakt */
+  var hard = [];
+  Object.keys(x.th).forEach(function (k) { var T = x.th[k], q = wrPct(T.first, T.rounds * ROUND); if (THEMES[k] && q < 60) hard.push('<b>' + THEMES[k].name + '</b>: ' + q + ' % beim ersten Versuch' + (T.help ? ', ' + T.help + ' Aufgaben mit Tipp geschafft' : '') + '.'); });
+  if (x.swap) hard.push('<b>Zahlendreher</b> (Zehner und Einer vertauscht): ' + x.swap + '×' + (p.swap ? ' (Vorwoche ' + p.swap + '×)' : '') + '. Üben lässt sich das im Thema „Zehner und Einer“.');
+  if (x.zehner >= 2) hard.push('<b>Um 10 daneben</b>: ' + x.zehner + '×. Die Einer stimmten, beim Zehnerübergang ging ein Zehner verloren oder kam dazu.');
+  if (x.op >= 2) hard.push('<b>Plus und Minus verwechselt</b>: ' + x.op + '×. Vor dem Rechnen das Rechenzeichen laut sagen hilft.');
+  var fk = Object.keys(x.wFehler).sort(function (a, b) { return x.wFehler[b] - x.wFehler[a]; }).slice(0, 2);
+  if (fk.length) hard.push('Bei den Hausaufgaben fiel Paul auf: ' + fk.map(function (f) { return esc(f) + (x.wFehler[f] > 1 ? ' (' + x.wFehler[f] + '×)' : ''); }).join(', ') + '.');
+  var ex = x.wrong.filter(function (w) { return !w.help; }).slice(-3).reverse();
+  if (ex.length) hard.push('Beispiele: ' + ex.map(function (w) { return esc(w.q) + ' → ' + esc(String(w.given).split(',')[0]) + ' statt ' + esc(w.answer); }).join(' · '));
+  /* Einsatz und Vorgehen */
+  var eff = [];
+  if (x.help) eff.push('<b>' + x.help + (x.help === 1 ? ' Aufgabe' : ' Aufgaben') + ' nach einem Tipp selbst verbessert</b>: Fehler gemacht, Tipp gelesen, nochmal gerechnet.');
+  if (x.pro) eff.push('<b>' + x.pro + ' Profi-Aufgaben</b> geschafft, die über der eigenen Stufe lagen.');
+  if (x.hard) eff.push('<b>' + x.hard + (x.hard === 1 ? ' knifflige Runde' : ' knifflige Runden') + '</b> bis zum Ende durchgezogen, obwohl einiges schiefging.');
+  if (x.free) eff.push('<b>' + x.free + (x.free === 1 ? ' Runde' : ' Runden') + ' ohne Sterne</b> geübt. Das zeigt echtes Interesse.');
+  if (x.rep) eff.push('<b>' + x.rep + (x.rep === 1 ? ' Wiederholung' : ' Wiederholungen') + '</b> schon geschaffter Stufen.');
+  if (x.wHilfe) eff.push('<b>' + x.wHilfe + '×</b> bei den Hausaufgaben Paul um Hilfe gebeten, statt aufzugeben.');
+  h += '<div class="wr-cols">';
+  h += '<div class="wr-box good"><h4>Das klappt gut</h4>' + (good.length ? wrList(good) : '<p class="muted">Noch nichts Eindeutiges, dafür war es zu wenig.</p>') + '</div>';
+  h += '<div class="wr-box hard"><h4>Da hakt es noch</h4>' + (hard.length ? wrList(hard) : '<p class="muted">Nichts Auffälliges.</p>') + '</div>';
+  h += '<div class="wr-box eff"><h4>Einsatz und Vorgehen</h4>' + (eff.length ? wrList(eff) : '<p class="muted">Diese Woche gab es dazu noch nichts zu sehen.</p>') + '</div>';
+  h += '</div>';
+  /* Gesprächsanregungen */
+  var talk = [], best = Object.keys(x.th).filter(function (k) { return THEMES[k]; }).sort(function (a, b) { return wrPct(x.th[b].first, x.th[b].rounds) - wrPct(x.th[a].first, x.th[a].rounds); })[0];
+  if (best) talk.push('„Du hast diese Woche bei <b>' + THEMES[best].name + '</b> geübt. Kannst du mir zeigen, wie das geht? Ich stell mich extra dumm.“ <span class="muted">(Erklären festigt das Wissen, und Philian ist mal der Profi.)</span>');
+  if (x.help) talk.push('„Olaf sagt, du hast ' + x.help + (x.help === 1 ? ' Aufgabe' : ' Aufgaben') + ' nach einem Tipp selbst hinbekommen. Welcher Tipp hat dir am meisten geholfen?“');
+  if (x.swap) talk.push('Zahlen-Spiel am Tisch: Einer sagt eine Zahl, der andere legt sie mit <b>Gabeln als Zehner und Löffeln als Einer</b>. Dann tauschen.');
+  else if (x.op >= 2) talk.push('Spiel: „Ich hab 8 Nudeln und esse 3. Wird es mehr oder weniger?“ Abwechselnd Rechengeschichten erfinden.');
+  else if (x.zehner >= 2) talk.push('Kopfrechen-Spiel: Von 47 in Zehnerschritten zurück: 37, 27, … Wer schafft es ohne Fehler bis unter 10?');
+  if (x.wHilfe + x.wKontr) talk.push('„Wobei hat dir Paul bei den Hausaufgaben geholfen? Was hat er dich gefragt?“');
+  talk.push(pick(['„Welche Aufgabe war diese Woche richtig knifflig? Was hast du dann gemacht?“', '„Worauf bist du diese Woche stolz?“', '„Was kannst du jetzt, was du letzte Woche noch nicht konntest?“']));
+  h += '<div class="wr-box talk"><h4>Gesprächsanregungen fürs Abendessen</h4>' + wrList(talk.slice(0, 4)) + '<p class="muted">Tipp: Nach dem <b>Wie</b> fragen, nicht nach Punkten oder Sternen. Konkret loben, was Philian getan hat („Du hast den Tipp genutzt und nochmal gerechnet“), statt „Du bist so schlau“.</p></div>';
+  h += '<div class="row"><button class="btn ghost small" id="wrCopy">Als Text kopieren</button><span class="muted" id="wrCopyMsg" aria-live="polite"></span></div></div>';
+  el.innerHTML = h; wrBind();
+}
+function wrBind() {
+  $('wrPrev').onclick = function () { if (WR.off < 8) { WR.off++; wrRender(); } };
+  $('wrNext').onclick = function () { if (WR.off > 0) { WR.off--; wrRender(); } };
+  var c = $('wrCopy'); if (c) c.onclick = function () {
+    var t = $('wrBody').innerText.replace(/[‹›]/g, '').replace(/Als Text kopieren/, '').replace(/\n{3,}/g, '\n\n').trim();
+    var ok = function () { $('wrCopyMsg').textContent = 'Kopiert. Zum Beispiel in eine Nachricht einfügen.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { $('wrCopyMsg').textContent = 'Kopieren ging hier nicht.'; });
+    else { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+  };
+}
+/* Lob ohne Sterne: Vorschläge aus der Woche, Absender pro Gerät */
+var LOB_VON = KEY + '-lob-von';
+function lobIdeas() {
+  var x = wrStats(wrRange(0)), o = [];
+  if (x.help) o.push('Du hast Fehler selbst verbessert, statt aufzugeben. Toll!');
+  if (x.pro) o.push('Du hast dich an schwere Profi-Aufgaben getraut. Mutig!');
+  if (x.days >= 3) o.push('Du hast an ' + x.days + ' Tagen geübt. Dein Dranbleiben beeindruckt mich!');
+  if (x.ups.length) o.push('Du hast eine neue Stufe geschafft, weil du so fleißig geübt hast!');
+  if (x.free) o.push('Du übst sogar ohne Sterne. Das finde ich richtig stark!');
+  if (x.wHilfe + x.wKontr) o.push('Du hast deine Hausaufgaben sorgfältig mit Paul gemacht. Danke!');
+  o.push('Ich habe gesehen, wie konzentriert du gerechnet hast. Weiter so!');
+  return o.slice(0, 5);
+}
+function lobRenderIdeas() {
+  $('lobIdeas').innerHTML = lobIdeas().map(function (t) { return '<button class="btn ghost small" data-lobi="' + esc(t) + '">' + esc(t) + '</button>'; }).join('');
+  if (!$('lobVon').value) $('lobVon').value = lsGet(LOB_VON) || '';
+}
+$('lobIdeas').addEventListener('click', function (e) { var b = e.target.closest('[data-lobi]'); if (b) { $('lobText').value = b.getAttribute('data-lobi'); $('lobMsg').textContent = ''; } });
+$('lobSend').addEventListener('click', function () {
+  var t = $('lobText').value.trim().slice(0, 120), v = $('lobVon').value.trim().slice(0, 20);
+  if (!t) { $('lobMsg').textContent = 'Bitte zuerst ein Lob eintragen oder einen Vorschlag antippen.'; return; }
+  var e = { id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d: new Date().toISOString(), n: 0, why: t, lob: 1 };
+  if (v) e.von = v;
+  S.manual.push(e); if (S.manual.length > 150) S.manual = S.manual.slice(-150);
+  lsSet(LOB_VON, v); save();
+  $('lobText').value = ''; $('lobMsg').textContent = 'Verschickt. ' + S.name + ' sieht es beim nächsten Öffnen der Startseite.';
+  renderManual();
+});
+/* Belohnungs-Ideen: gemeinsame Erlebnisse mit passender Sternzahl */
+var REW_IDEAS = [['Pfannkuchen zusammen backen', 80], ['Spieleabend, Philian wählt das Spiel', 100], ['Deckenhöhle bauen und darin vorlesen', 100], ['Nachts mit Taschenlampe Sterne gucken', 120], ['Fahrradtour mit Picknick', 150], ['Ein Nachmittag zu zweit, Philian plant', 150], ['Zusammen ein Vogelhaus bauen', 200], ['Schwimmbad-Ausflug', 200], ['Ausflug in den Zoo', 300]];
+function rewRenderIdeas() { $('rewIdeas').innerHTML = REW_IDEAS.map(function (r, i) { return '<button class="btn ghost small" data-rewi="' + i + '">' + esc(r[0]) + ' · ' + r[1] + ' ★</button>'; }).join(''); }
+$('rewIdeas').addEventListener('click', function (e) { var b = e.target.closest('[data-rewi]'); if (!b) return; var r = REW_IDEAS[+b.getAttribute('data-rewi')]; $('rewText').value = r[0].slice(0, 40); $('rewGoal').value = r[1]; $('rewText').focus(); });
 
 /* ---------- Hausaufgaben-Wache mit Polizeihund Paul ----------
    Phili fotografiert eine Aufgabe aus dem Papierheft. wache.php auf der Synology fragt Claude (API-Schlüssel nur dort).
