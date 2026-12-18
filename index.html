@@ -1041,6 +1041,73 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
   section:not([hidden]) > *, .cards > *, .stars b, .dg-dots i.on, .feedback, .choices button.right, .progress i.now { animation: none !important; }
   .topic, .btn, .ico, .pad button, .choices button, .dcard, .back { transition: none !important; }
 }
+
+/* Olafs Ballonreise (og) und Familien-Ziel (fz) */
+.og-card { background: linear-gradient(120deg, #eaf4ff, #cfe6ff); border-color: #a9cdf2; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #2a64d6; position: relative; }
+.og-card .fall-ico { width: 84px; }
+.og-balloon { position: absolute; right: -8px; top: -6px; font-size: 1.9rem; line-height: 1; }
+.og-dots { display: flex; gap: 6px; }
+.og-dots i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #2a64d6; background: #ffffff; }
+.og-dots i.on { background: #2a64d6; }
+.og-scene { background: linear-gradient(180deg, #cfe6ff, #eaf4ff); }
+.og-fig { width: clamp(80px, 20vw, 110px); }
+.og-fig svg { width: 100%; height: auto; display: block; }
+.og-fam { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 18px; border: 1.5px dashed var(--accent); background: var(--accent-soft); color: var(--ink); }
+.og-fam p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.og-fam b { font-family: var(--f-display); font-size: 1.15rem; }
+#storyList button.open { border-color: var(--accent); }
+#storyList button.stamp { border-color: var(--good); background: var(--good-soft); }
+#storyList button.on { background: var(--accent-soft); border-width: 3px; }
+.res-og { margin: 0; font-size: 1.05rem; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); width: 100%; box-sizing: border-box; line-height: 1.6; }
+.fam-card { background: linear-gradient(120deg, #eaf8ee, #cdeed7); border-color: #9fd6b0; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #2f9e5b; }
+.fam-ico { flex: none; width: 84px; font-size: 3.2rem; line-height: 1; text-align: center; }
+.fam-card .fz-bar { max-width: 320px; background: rgba(255,255,255,.9); }
+.fz-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; background: var(--grid); box-shadow: inset 0 0 0 1px rgba(31,42,68,.15); }
+.fz-bar i { display: block; height: 100%; }
+.fz-goal { display: flex; flex-direction: column; gap: 10px; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--sh-2); }
+.fz-top { display: flex; gap: 12px; align-items: center; }
+.fz-top > div { display: flex; flex-direction: column; gap: 2px; }
+.fz-top b { font-family: var(--f-display); font-size: 1.35rem; }
+.fz-cup { font-size: 2.6rem; line-height: 1; }
+.fz-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 1rem; }
+.fz-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.fz-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.fz-who { display: flex; flex-wrap: wrap; gap: 8px; }
+.fz-who button { display: flex; flex-direction: column; align-items: center; min-width: 84px; padding: 8px 10px; border-radius: 16px; background: var(--card); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); font-weight: 700; font-size: 1rem; }
+.fz-who button span { font-size: 2rem; line-height: 1.2; }
+.fz-who button.on { border-color: var(--accent); background: var(--accent-soft); border-width: 3px; }
+.fz-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.fz-act { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 18px; background: var(--card); color: var(--ink); border: 2px solid var(--accent); box-shadow: 0 4px 0 var(--accent-dark); }
+.fz-act span { font-size: 2.2rem; line-height: 1; }
+.fz-act b { font-family: var(--f-display); font-size: 1.25rem; }
+.fz-act small { color: var(--muted); font-size: .95rem; }
+.fz-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--star-soft); color: var(--star-ink); font-weight: 700; }
+.fz-rec { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.fz-rec > div { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+.fz-ops, .fz-lv { display: flex; gap: 10px; flex-wrap: wrap; }
+.fz-ops button { width: 64px; height: 56px; border-radius: 14px; font-family: var(--f-display); font-weight: 800; font-size: 2.2rem; background: var(--card); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); }
+.fz-ops button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.fz-lv button { flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 16px; background: var(--card); color: var(--ink); border: 2px solid var(--accent); box-shadow: 0 3px 0 var(--accent-dark); text-align: left; }
+.fz-lv b { font-family: var(--f-display); font-size: 1.25rem; }
+.fz-task { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 7vw, 2.8rem); text-align: center; color: var(--ink); }
+.fz-num { font: inherit; min-width: 2.4em; padding: 2px 10px; border-radius: 14px; background: var(--card); color: var(--ink); border: 2px dashed var(--line); }
+.fz-num.on { border: 3px solid var(--accent); background: var(--accent-soft); }
+.fz-in { display: inline-block; min-width: 2.2em; border-bottom: 4px solid var(--accent); }
+.fz-hand { margin: 0; font-size: 1.3rem; text-align: center; }
+.fz-small { font-size: .95rem; text-align: center; }
+.fz-yn { justify-content: center; }
+.fz-res { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; color: var(--ink); }
+.fz-res b { font-family: var(--f-display); font-size: 1.3rem; }
+.fz-res.good { background: var(--good-soft); border: 2px solid var(--good); }
+.fz-res.bad { background: var(--bad-soft); border: 2px solid var(--bad); }
+.fz-blhead { display: flex; justify-content: space-between; font-weight: 700; }
+.fz-clock { font-variant-numeric: tabular-nums; }
+.fz-plist { display: flex; flex-wrap: wrap; gap: 8px; }
+.fz-pm { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 999px; border: 1px solid var(--line); }
+.fz-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+.fz-icons button { width: 44px; height: 44px; font-size: 1.5rem; border-radius: 12px; background: var(--card); border: 2px solid var(--line); }
+.fz-icons button.on { border-color: var(--accent); background: var(--accent-soft); }
+@media (orientation: landscape) and (min-width: 820px) { #famBody .pad.fz-pad { max-width: 360px; } }
 </style>
 
 <div id="errbox" hidden style="margin:16px;padding:16px;border:3px solid #c73d3d;background:#fff;color:#1f2a44;border-radius:12px;font:16px/1.4 sans-serif"></div>
@@ -1062,6 +1129,8 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <button class="topic wache-card" id="toWache"><span class="wpaul-ico" id="wacheIco"></span><div><h3>Hausaufgaben-Wache</h3><p class="level">Foto vom Heft machen: Polizeihund Paul hilft dir oder kontrolliert.</p><span class="badge" id="wacheBadge">Polizeischüler</span></div></button>
   <div class="cards" id="topicCards"></div>
   <button class="topic play fall-card" id="toFall"><span class="fall-ico" id="fallIco" aria-hidden="true"></span><div><h3>Pauls Fälle</h3><p class="level" id="fallInfo">Löse Aufgaben, sammle Spuren und hilf Paul beim nächsten Fall.</p><div class="fall-bar" aria-hidden="true"><i id="fallBar"></i></div><span class="badge" id="fallBadge"></span></div></button>
+  <button class="topic play fall-card og-card" id="toStory"><span class="fall-ico" id="storyIco" aria-hidden="true"></span><div><h3>Olafs Ballonreise</h3><p class="level" id="storyInfo"></p><div class="og-dots" id="storyDots" aria-hidden="true"></div><span class="badge" id="storyBadge"></span></div></button>
+  <button class="topic play fall-card fam-card" id="toFam"><span class="fam-ico" aria-hidden="true">👨‍👩‍👧</span><div><h3>Familien-Ziel</h3><p class="level" id="famInfo"></p><div id="famBar" style="width:100%"></div><span class="badge" id="famBadge"></span></div></button>
   <div class="ehrgeiz" id="ehrgeiz"></div>
   <button class="topic badges-link" id="toBadges"><div class="row" style="gap:10px;flex-wrap:nowrap"><span id="badgeMini"></span><div><h3>Abzeichen</h3><p class="level" id="badgeCount"></p></div></div></button>
   <h2>Spielzimmer</h2>
@@ -1134,6 +1203,7 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <p id="resLevel"></p>
     <p class="res-ehr" id="resBest" hidden></p>
     <div class="res-fall" id="resFall" hidden></div>
+    <p class="res-og" id="resOg" hidden></p>
   </div>
   <div class="row" style="justify-content:center">
     <button class="btn" id="resAgain">Nochmal üben</button>
@@ -1291,6 +1361,17 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <div class="sheet fall-page" id="fallPage"></div>
 </section>
 
+<section id="v-story" hidden>
+  <div class="row" style="justify-content:space-between"><button class="back" data-go="home">← Zurück</button><span class="badge" id="storyStamps"></span></div>
+  <div class="fall-list" id="storyList" role="group" aria-label="Alle Kapitel"></div>
+  <div class="sheet fall-page" id="storyPage"></div>
+</section>
+<section id="v-fam" hidden>
+  <button class="back" id="famBack">← Zurück</button>
+  <div id="famHead"></div>
+  <div class="sheet" id="famBody"></div>
+</section>
+
 <section id="v-badges" hidden>
   <button class="back" data-go="home">← Zurück</button>
   <h2>Deine Abzeichen</h2>
@@ -1344,6 +1425,23 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <p class="muted">Neue Stufen bringen immer volle Sterne. Wiederholungen schon geschaffter Stufen bringen 1 ★ pro Aufgabe (Meister-Mix 2 ★), aber nur bei den ersten Runden am Tag. Danach rechnet Philian ohne Sterne weiter und bekommt den Hinweis, in welcher Stufe es wieder Sterne gibt. Es wird nichts abgezogen.</p>
     <div class="row"><label for="bremseIn">Wiederholungen mit Sternen pro Tag</label><select id="bremseIn"><option value="0">keine</option><option value="1">1 Runde</option><option value="2">2 Runden</option><option value="3">3 Runden (empfohlen)</option><option value="5">5 Runden</option><option value="99">unbegrenzt (Bremse aus)</option></select></div>
     <div id="bremseNow" class="muted"></div>
+  </div>
+  <div class="sheet" id="fzpSheet">
+    <h3>Familien-Ziel und Ballonreise</h3>
+    <p class="muted">Familien-Ziel: Jede Woche (Montag bis Sonntag) sammelt die ganze Familie gelöste Aufgaben. Philians Aufgaben aus den Runden zählen automatisch. Eltern und Geschwister machen in der Familien-Ecke mit: Philian stellt ihnen eine Aufgabe und prüft das Ergebnis, oder alle spielen eine Blitzrunde mit Rekorden. Ziel geschafft = 5 ★ für Philian und eure Familien-Belohnung.</p>
+    <div class="row"><input type="checkbox" id="fzpOn" style="width:24px;height:24px"><label for="fzpOn">Familien-Ziel auf der Startseite zeigen</label></div>
+    <div id="fzpMembers"></div>
+    <div class="row"><label for="fzpName">Mitspieler</label><input type="text" id="fzpName" maxlength="16" placeholder="z. B. Papa" style="width:150px"><button class="btn ghost" id="fzpAdd">Hinzufügen</button></div>
+    <div class="fz-icons" id="fzpIcons" role="group" aria-label="Bild für den Mitspieler"></div>
+    <div class="row"><label for="fzpGoal">Wochenziel</label><select id="fzpGoal"><option value="50">50 Aufgaben</option><option value="100">100 Aufgaben</option><option value="150">150 Aufgaben (Standard)</option><option value="200">200 Aufgaben</option><option value="250">250 Aufgaben</option><option value="300">300 Aufgaben</option><option value="400">400 Aufgaben</option></select></div>
+    <div class="row"><label for="fzpPrize">Familien-Belohnung</label><input type="text" id="fzpPrize" maxlength="60" placeholder="z. B. Pizza-Abend oder Spiele-Abend" style="flex:1;min-width:180px"><button class="btn ghost" id="fzpPrizeSave">Speichern</button></div>
+    <p id="fzpNow" class="muted"></p>
+    <h3>Olafs Ballonreise (Wochen-Geschichte)</h3>
+    <p class="muted">12 Kapitel. Pro Woche geht höchstens ein neues Kapitel auf, sobald Philian in dieser Woche genug Runden geschafft hat. Jedes Kapitel hat eine Reise-Frage (richtig = Stempel und 3 ★) und eine Frage zum Darüber-Reden in der Familie.</p>
+    <div class="row"><input type="checkbox" id="ogpOn" style="width:24px;height:24px"><label for="ogpOn">Ballonreise auf der Startseite zeigen</label></div>
+    <div class="row"><label for="ogpNeed">Runden pro Woche für ein Kapitel</label><select id="ogpNeed"><option value="1">1 Runde</option><option value="2">2 Runden</option><option value="3">3 Runden (Standard)</option><option value="4">4 Runden</option><option value="5">5 Runden</option></select></div>
+    <div class="row"><button class="btn ghost" id="ogpExtra">Nächstes Kapitel jetzt freigeben</button><span class="muted">z. B. in den Ferien oder als Belohnung</span></div>
+    <p id="ogpNow" class="muted"></p>
   </div>
   </div>
   <div class="ppane" data-pane="wache" hidden>
@@ -1427,6 +1525,7 @@ function ensure() {
   if (S.reward && S.reward.text && S.reward.ss == null) S.reward.ss = spentTotal(); // altes Sparziel: Ausgaben zählen ab jetzt
   if (!Array.isArray(S.manual)) S.manual = [];
   wEnsure(); dEnsure(); pfEnsure(); ehKeep();
+  fsEnsure(); ogEnsure(); fzEnsure(); fzPrune(); // Ballonreise und Familien-Ziel
 }
 function stars() { var t = 0; for (var k in S.dev) t += (S.dev[k].e || 0) - (S.dev[k].s || 0); return Math.max(0, t); }
 function addStars(n) { S.dev[DEV].e += n; }
@@ -1455,6 +1554,8 @@ function mergeState(L, R) {
   pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
   ehMerge(o, R); // Rekorde: kürzeste Bestzeit, beste Woche, längste Serie
   bkMerge(o, R); // Fahrrad-Rallye: Bestzeit, Pokale, Blumen
+  ogMerge(o, R); // Ballonreise: Wochen, Gelesenes, Stempel vereinigen; Einstellungen nach Zeitstempel
+  fzMerge(o, R); // Familien-Ziel: Mitglieder nach Zeitstempel, Punkte je Gerät, Rekorde
   mMerge(o, R); // Geschenkte Sterne: Protokoll vereinigen (die Sterne selbst stecken in den Gerätezählern)
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
@@ -1546,7 +1647,7 @@ function syncNow() {
     })
     .then(function (r) { if (!r.ok) throw new Error('Fehler ' + r.status); SYNC.state = 'ok'; SYNC.last = Date.now(); SYNC.merken = false; })
     .catch(function (e) { SYNC.state = 'error'; SYNC.err = String((e && e.message) || e); })
-    .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); if (!$('v-fall').hidden && !PF.busy) renderFall(); });
+    .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); if (!$('v-fall').hidden && !PF.busy) renderFall(); if (!$('v-story').hidden) renderStory(); if (!$('v-fam').hidden && !FZ.mode) renderFam(); });
 }
 /* Läuft die Seite nicht von der Synology (etwa von GitHub Pages), wird sync.php nicht ausgeführt.
    Dann statt eines JSON-Fehlers einen Hinweis mit Link zur Synology zeigen. */
@@ -2068,7 +2169,7 @@ var THEMES = {
 };
 
 /* ---------- Navigation ---------- */
-var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike'];
+var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike', 'story', 'fam'];
 function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); window.scrollTo(0, 0); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-go]'); if (t) { stopGame(); go(t.getAttribute('data-go')); } });
 
@@ -2087,7 +2188,7 @@ function renderHome() {
   var td = roundsToday(), sk = dayStreak(), dots = '';
   for (var di = 0; di < DAILY; di++) dots += '<i class="' + (di < td ? 'on' : '') + '">' + (di < td ? '★' : '') + '</i>';
   $('dayGoal').innerHTML = '<div class="dg-dots">' + dots + '</div><div><b>' + (td >= DAILY ? 'Tagesziel geschafft!' : 'Tagesziel: ' + DAILY + ' Runden') + '</b><span>' + (td >= DAILY ? (td >= PAUSE_AT ? 'Super fleißig! Jetzt ist Zeit für eine Pause.' : 'Du kannst weiterüben oder spielen.') : 'Heute ' + td + ' von ' + DAILY + ' · danach gibt es 2 Extra-Sterne') + (sk >= 2 ? ' · ' + sk + ' Tage in Folge geübt' : '') + '</span></div>';
-  renderReward(); pfHome(); ehHome();
+  renderReward(); pfHome(); ehHome(); ogHome(); fzHome();
   var gb = earnedBadges();
   $('badgeCount').textContent = gb.length + ' von ' + BADGES.length + ' gesammelt';
   $('badgeMini').innerHTML = gb.length ? '<span style="display:inline-block;width:52px">' + badgeSVG(gb[gb.length - 1]) + '</span>' : '<span style="display:inline-block;width:52px;opacity:.35;filter:grayscale(1)">' + badgeSVG(BADGES[0]) + '</span>';
@@ -2387,6 +2488,7 @@ function finish() {
   $('resBubble').textContent = resultLine(correct) + (today >= PAUSE_AT ? ' Du hast heute schon ' + today + ' Runden geschafft. Zeit für eine Pause? Dein Kopf merkt sich mehr, wenn du ausruhst.' : '');
   var rw = rewardState(); if (rw && rw.done && rw.have - got < rw.goal) $('resBubble').textContent += ' Und: Du hast deine Belohnung erreicht!';
   ehResult(correct, sec, ehPrev, ehW0); pfResult(pfR);
+  var ogNew = ogCheck(), fzWon = fzCheck(); ogFzResult(ogNew, fzWon);
   go('result');
   checkBadges();
   if (correct === ROUND) celebrate();
@@ -4527,6 +4629,7 @@ function renderParents() {
   $('parentBody').innerHTML = h;
   renderManual();
   renderWacheParent();
+  renderFamParent();
 }
 $('parentBody').addEventListener('change', function (e) { var k = e.target.getAttribute('data-lv'); if (k) { S.levels[k] = +e.target.value; S.mastered[k] = false; touch(k); save(); renderParents(); } });
 $('nameSave').addEventListener('click', function () { var n = $('nameIn').value.trim(); if (n) { S.name = n; S.at.name = Date.now(); save(); $('nameSave').textContent = 'Gespeichert'; setTimeout(function () { $('nameSave').textContent = 'Speichern'; }, 1200); } });
@@ -5715,7 +5818,9 @@ var D_TITLE = {
   schlaukopf: ['Schlaukopf', '#1f7a45', '#ffffff', '#135030'],
   superstar: ['Superstar', '#b8236a', '#ffffff', '#7e1648', 1],
   detektiv: ['Detektiv', '#6b4423', '#ffffff', '#472c15'],
-  meisterdetektiv: ['Meisterdetektiv', '#1f2a44', '#ffe27a', '#121a2e', 1]
+  meisterdetektiv: ['Meisterdetektiv', '#1f2a44', '#ffe27a', '#121a2e', 1],
+  ballon: ['Ballonfahrer', '#1d5fb0', '#ffffff', '#123e75'],
+  familie: ['Team Familie', '#1f7a45', '#ffffff', '#135030']
 };
 function dRibbon(T, y) {
   var w = T[0].length * 6.6, fit = w > 90 ? ' textLength="90" lengthAdjust="spacingAndGlyphs"' : '';
@@ -5775,7 +5880,10 @@ var D_NEW = [
   /* Belohnungen aus Pauls Fällen */
   { id: 't-detektiv', name: 'Titel „Detektiv“', figs: 'op', slots: ['titel'], reward: 'fall1', title: 'detektiv' },
   { id: 'spurcape', name: 'Spurensucher-Umhang', figs: 'op', slots: ['koerper'], reward: 'fall3', cape: '#8a5a2b' },
-  { id: 't-meisterdet', name: 'Titel „Meister­detektiv“', figs: 'op', slots: ['titel'], reward: 'fall6', rare: 1, title: 'meisterdetektiv' }
+  { id: 't-meisterdet', name: 'Titel „Meister­detektiv“', figs: 'op', slots: ['titel'], reward: 'fall6', rare: 1, title: 'meisterdetektiv' },
+  /* Belohnungen aus Ballonreise und Familien-Ziel */
+  { id: 't-ballon', name: 'Titel „Ballon­fahrer“', figs: 'op', slots: ['titel'], reward: 'og6', title: 'ballon' },
+  { id: 't-familie', name: 'Titel „Team Familie“', figs: 'op', slots: ['titel'], reward: 'fz3', title: 'familie' }
 ];
 D_NEW.forEach(function (it) { it.neu = 1; });
 /* Neue Teile vor den Jahreszeiten-Sachen einsortieren */
@@ -5810,7 +5918,9 @@ var D_REWARD = {
   rank60: ['Dienstgrad Polizeichef bei Paul', dCases, 60],
   fall1: ['Pauls ersten Fall lösen', pfSolvedCount, 1],
   fall3: ['3 Fälle mit Paul lösen', pfSolvedCount, 3],
-  fall6: ['Alle 6 Fälle mit Paul lösen', pfSolvedCount, 6]
+  fall6: ['Alle 6 Fälle mit Paul lösen', pfSolvedCount, 6],
+  og6: ['6 Reise-Stempel in Olafs Ballonreise sammeln', ogStamps, 6],
+  fz3: ['3-mal das Familien-Ziel schaffen', fzWins, 3]
 };
 function dRewOk(k) { var R = D_REWARD[k]; return R[1]() >= R[2]; }
 /* Text mit Fortschritt, z. B. „5 Runden mit 10 von 10 (schon 2)“ */
@@ -6419,6 +6529,397 @@ function ehResult(correct, sec, prev, w0) {
   else if (w.last && w0 <= w.last && w.now > w.last) t.push('🚀 <b>Jetzt bist du besser als letzte Woche!</b>');
   $('resBest').innerHTML = t.join('<br>'); $('resBest').hidden = !t.length;
 }
+
+/* ---------- Olafs Ballonreise (Wochen-Geschichte) ----------
+   Eine Fortsetzungsgeschichte: Olaf und Paul reisen mit einem alten Heißluftballon, das Kind fliegt mit.
+   Pro Woche (Montag bis Sonntag) geht höchstens EIN neues Kapitel auf, sobald in dieser Woche fs.need Runden geschafft sind
+   (jede fertige Runde zählt, auch Training ohne Sterne). So entsteht Vorfreude auf nächste Woche, Sterne-Farmen bringt nichts.
+   Verpasste Wochen schaden nicht: Es geht einfach mit dem nächsten Kapitel weiter. Eltern können zusätzlich ein Kapitel freigeben.
+   Jedes Kapitel hat eine Reise-Frage (3 Antworten, Tipp bei falsch): richtig = Reise-Stempel + OG_STAR Sterne (einmal)
+   und eine Familien-Frage zum Darüber-Reden (ohne Prüfung). Gewaltfrei, kurze Sätze, vorlesbar, Silbenfärbung wie überall.
+   Speicher: S.og = { w: { 'Montag der Woche': 1 } Wochen mit Kapitel, x: { id: 1 } von Eltern freigegeben, r: { k0: 1 } gelesen, q: { k0: 1 } Frage gelöst }.
+   Alles Objekte (keine Listen), beim Abgleich vereinigt. Einstellungen für Geschichte und Familien-Ziel: S.fset (Zeitstempel S.at.fset). */
+var OG_STAR = 3, OG_NEED = 3;
+var OG = { k: 0, tip: '', bad: -1, got: 0 };
+var OG_CH = [
+  { ico: '🎈', t: 'Der alte Ballon', x: 'Auf dem Dachboden der Schule ist es staubig. Olaf und Paul suchen nach der Weihnachts-Kiste. Da finden sie einen riesigen Korb und viel bunten Stoff. „Das ist ein Heißluft-Ballon!“, ruft Olaf. Hausmeister Herr Kunz lacht. „Der ist sehr alt. Aber er hat ein paar Löcher.“ {N} holt Nadel und Faden. Zusammen flicken sie den Ballon, Stück für Stück. Am Abend steht er im Schulhof. Paul wedelt mit dem Schwanz. „Morgen fliegen wir los!“',
+    q: { ask: 'Der Ballon hat 6 rote und 4 gelbe Streifen. Wie viele Streifen sind es zusammen?', opts: ['10', '64', '2'], ok: 0, tip: 'Fang bei 6 an und zähle 4 weiter: 7, 8, 9, …' },
+    f: 'Wohin würdest du mit einem Ballon fliegen? Frag auch deine Familie, wohin sie fliegen würde!' },
+  { ico: '🐄', t: 'Über dem Bauernhof', x: 'Der Brenner faucht. Langsam steigt der Ballon in den Himmel. Unten werden die Häuser ganz klein. Paul traut sich erst nicht, über den Rand zu schauen. Dann staunt er: Felder, Wiesen und ein roter Bauernhof! Sie landen sanft auf der Kuh-Weide. Bäuerin Berta winkt. „Ihr kommt genau richtig! Helft ihr mir, die Eier einzusammeln?“ Paul schnüffelt im Stroh und findet sogar ein verstecktes Nest.',
+    q: { ask: 'In einem Korb sind 12 Eier, im anderen 8. Wie viele Eier sind es zusammen?', opts: ['18', '20', '4'], ok: 1, tip: 'Rechne erst 12 + 8. Die 2 und die 8 ergeben zusammen 10.' },
+    f: 'Welches Tier vom Bauernhof magst du am liebsten? Und welches mag deine Familie?' },
+  { ico: '🌲', t: 'Im Wald der Eichhörnchen', x: 'Ein Wind-Stoß trägt den Ballon über einen großen Wald. Plötzlich ruckelt es. Das Seil hat sich in einer hohen Tanne verfangen! Da huscht ein Eichhörnchen herbei. „Ich bin Flitz“, sagt es. „Ich kann klettern.“ Flink löst Flitz den Knoten. Zum Dank hilft Paul beim Suchen. Flitz hat nämlich viele Nüsse versteckt und weiß nicht mehr, wo. Pauls gute Nase findet ein Versteck nach dem anderen.',
+    q: { ask: 'Flitz hat 25 Nüsse versteckt. 13 hat Paul schon gefunden. Wie viele fehlen noch?', opts: ['38', '13', '12'], ok: 2, tip: 'Rechne 25 − 10 = 15. Dann noch 3 weg.' },
+    f: 'Hast du schon einmal etwas versteckt und nicht mehr gefunden? Frag deine Familie, ob ihr das auch passiert ist!' },
+  { ico: '🏔️', t: 'In den Schnee-Bergen', x: 'Jetzt fliegen sie über hohe Berge. Alles ist weiß. Olaf plustert seine Federn auf, so kalt ist es. Neben einer Hütte landen sie im Schnee. Steinbock Stefan steht auf einem Felsen. „Kommt rein, ich mache euch einen heißen Kakao!“ In der Hütte knistert ein Feuer. Paul legt sich davor und wärmt seine Pfoten. Am Fenster hängt ein Thermometer. Olaf schaut immer wieder darauf.',
+    q: { ask: 'Am Morgen sind es 2 Grad. Am Mittag ist es 5 Grad wärmer. Wie warm ist es mittags?', opts: ['7 Grad', '3 Grad', '25 Grad'], ok: 0, tip: 'Wärmer heißt: mehr. Rechne 2 + 5.' },
+    f: 'Was ist dein liebstes Spiel im Winter? Und was spielte deine Familie im Schnee, als sie klein war?' },
+  { ico: '🐪', t: 'Das Kamel in der Wüste', x: 'Heiße Luft trägt den Ballon in die Wüste. Überall ist Sand, so weit man sehen kann. Paul hechelt. „Ich habe so Durst!“ Da kommt ein Kamel. „Ich bin Karla“, sagt es freundlich. „Ich kenne den Weg zur Oase.“ Langsam stapfen sie durch den Sand. Hinter einer Düne glitzert Wasser unter Palmen. Alle trinken und ruhen sich im Schatten aus. Dort warten auch Karlas Freunde.',
+    q: { ask: 'Jedes Kamel hat 2 Höcker. Wie viele Höcker haben 3 Kamele?', opts: ['5', '6', '32'], ok: 1, tip: 'Zähle in Zweier-Schritten: 2, 4, …' },
+    f: 'Was nimmst du mit, wenn es draußen ganz heiß ist? Überlegt zusammen, was in eine Ausflugs-Tasche gehört.' },
+  { ico: '🏙️', t: 'In der großen Stadt', x: 'Unter ihnen liegt eine große Stadt. Autos hupen, überall sind Menschen. Der Ballon landet auf einem Park-Platz. Olaf will eine Brezel kaufen, und plötzlich ist Paul weg! Olaf bleibt ganz ruhig stehen, genau so, wie sie es ausgemacht haben. Paul hält die Nase in die Luft. Er riecht den Brezel-Duft und findet Olaf wieder. Danach fahren alle zusammen mit dem Bus zum Turm mit der großen Uhr.',
+    q: { ask: 'Der Bus fährt um 3 Uhr los. Die Fahrt dauert eine halbe Stunde. Wann kommen sie an?', opts: ['4 Uhr', 'halb 4', '3 Uhr'], ok: 1, tip: 'Eine halbe Stunde sind 30 Minuten. 3 Uhr und 30 Minuten …' },
+    f: 'Was macht ihr aus, wenn ihr euch in einer großen Stadt verliert? Sprecht zusammen darüber.' },
+  { ico: '🎪', t: 'Das Dorf-Fest', x: 'In einem kleinen Dorf ist heute Fest. Es gibt Zucker-Watte und Musik. Olaf macht beim Sack-Hüpfen mit. Er hüpft und hüpft, aber er stolpert und wird nur Letzter. Olaf ist ein bisschen traurig. Paul stupst ihn an. „Du bist trotzdem gehüpft. Das war mutig!“ Da muss Olaf lachen. Danach kaufen sie Lose. Paul zieht einen Gewinn: einen kleinen Kompass für die Reise.',
+    q: { ask: 'Ein Los kostet 50 Cent. Paul kauft 2 Lose. Wie viel muss er bezahlen?', opts: ['52 Cent', '70 Cent', '1 Euro'], ok: 2, tip: '50 Cent und 50 Cent sind 100 Cent. 100 Cent sind 1 Euro.' },
+    f: 'Hast du schon einmal verloren und hattest trotzdem Spaß? Frag deine Familie nach ihrem lustigsten Spiel!' },
+  { ico: '⚓', t: 'Möwen am Hafen', x: 'Nun riecht die Luft nach Salz. Sie sind am Meer! Am Hafen schaukeln Boote, und viele Möwen kreischen. Olaf packt ein Brot aus. Schwupp, schnappt eine Möwe danach! Paul bellt nicht. Er sagt: „Die Möwe hat bestimmt Hunger.“ Fischer Fiete lacht. „Möwen sind frech, aber nett.“ Er zeigt ihnen sein Boot. Olaf teilt den Rest vom Brot mit allen, auch mit der Möwe.',
+    q: { ask: 'Auf dem Steg sitzen 34 Möwen. 20 fliegen weg. Wie viele bleiben sitzen?', opts: ['14', '41', '54'], ok: 0, tip: 'Nimm 2 Zehner weg: 3 Zehner minus 2 Zehner. Die 4 Einer bleiben.' },
+    f: 'Was teilst du gerne mit anderen? Und was teilt deine Familie gern?' },
+  { ico: '🐢', t: 'Die Schildkröten-Insel', x: 'Mitten im Meer liegt eine kleine Insel. Am Strand bewegt sich der Sand. Kleine Schildkröten schlüpfen aus ihren Eiern! Sie wollen zum Meer. Aber eine helle Lampe am Strand verwirrt sie. Sie laufen in die falsche Richtung. Olaf hat eine Idee: „Wir machen die Lampe aus!“ Paul drückt mit der Pfote auf den Schalter. Jetzt sehen die Kleinen das Mondlicht auf dem Wasser und krabbeln los.',
+    q: { ask: 'Zuerst schlüpfen 9 Schildkröten, dann noch 8. Wie viele sind es zusammen?', opts: ['18', '71', '17'], ok: 2, tip: 'Rechne 9 + 1 = 10. Dann fehlen noch 7.' },
+    f: 'Welches Tier würdest du gerne einmal in echt sehen? Und welches deine Familie?' },
+  { ico: '🔭', t: 'Die Sternen-Nacht', x: 'Heute Nacht ist der Himmel ganz klar. Der Ballon schwebt ruhig über den Wolken. Olaf holt sein Fernrohr heraus. „Schau, dort ist der Große Wagen!“ Paul staunt. So viele Sterne hat er noch nie gesehen. Plötzlich zischt ein Licht über den Himmel. „Eine Sternschnuppe!“, ruft {N}. Alle schließen die Augen und wünschen sich etwas. Was es ist, bleibt geheim.',
+    q: { ask: 'In jeder Stunde sehen sie 5 Sternschnuppen. Wie viele sind es in 3 Stunden?', opts: ['15', '8', '53'], ok: 0, tip: 'Zähle in Fünfer-Schritten: 5, 10, …' },
+    f: 'Was würdest du dir bei einer Sternschnuppe wünschen? Frag deine Familie, ob sie es verraten möchte!' },
+  { ico: '🌧️', t: 'Der Sturm', x: 'Am Morgen wird der Himmel dunkel. Es donnert. Paul zittert. „Ich habe Angst“, flüstert er. Olaf legt einen Flügel um ihn. „Wir landen jetzt sicher. Atme ganz ruhig.“ Sie landen bei einer alten Scheune. Dort wohnt Waschbär Rudi! Im Ballon ist ein langer Riss. Rudi hat flinke Pfoten. Er näht und näht, bis der Regen vorbei ist. Danach scheint die Sonne, und ein Regenbogen leuchtet.',
+    q: { ask: 'Der Riss ist 40 cm lang. Rudi hat schon 25 cm genäht. Wie viel fehlt noch?', opts: ['25 cm', '15 cm', '65 cm'], ok: 1, tip: 'Von 25 bis 30 sind es 5. Von 30 bis 40 sind es 10.' },
+    f: 'Was hilft dir, wenn du Angst hast? Frag deine Familie, was ihr hilft.' },
+  { ico: '🏫', t: 'Zurück nach Hause', x: 'Endlich sehen sie die Schule wieder! Alle Kinder stehen im Schulhof und winken. Herr Kunz hat Girlanden aufgehängt. Olaf landet den Ballon genau in der Mitte. Dann zeigen sie ihren Reise-Pass mit allen Stempeln. Bäuerin Berta, Flitz, Karla und Rudi haben Karten geschickt. Olaf sagt: „Das Schönste an der Reise waren nicht die Berge und nicht das Meer. Das Schönste wart ihr, meine Freunde.“',
+    q: { ask: 'Im Reise-Pass sind 12 Stempel. Auf jeder Seite sind 6. Wie viele Seiten sind voll?', opts: ['2', '6', '18'], ok: 0, tip: '6 + 6 = 12. Wie oft passt die 6 hinein?' },
+    f: 'Was war dein schönstes Erlebnis in diesem Jahr? Erzählt es euch gegenseitig!' }
+];
+function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+function ogWk(t) { return hKey(ehMon(t == null ? Date.now() : t)); }
+function fsEnsure() {
+  var o = S.fset; if (!isObj(o)) o = S.fset = {};
+  if (!(o.need >= 1 && o.need <= 7)) o.need = OG_NEED;
+  if (!(o.goal >= 10)) o.goal = FZ_GOAL;
+  if (typeof o.prize !== 'string') o.prize = '';
+  return o;
+}
+function fsSet(k, v) { fsEnsure()[k] = v; S.at.fset = Date.now(); save(); }
+function ogEnsure() {
+  if (!isObj(S.og)) S.og = {};
+  ['w', 'x', 'r', 'q'].forEach(function (k) { if (!isObj(S.og[k])) S.og[k] = {}; });
+  return S.og;
+}
+function ogMerge(o, R) {
+  var keep = S; S = o; var g = ogEnsure(); S = keep;
+  var r = R.og; if (isObj(r)) ['w', 'x', 'r', 'q'].forEach(function (k) { var s = r[k]; if (isObj(s)) for (var id in s) if (s[id]) g[k][id] = 1; });
+  var Ra = R.at || {}; if ((Ra.fset || 0) > (o.at.fset || 0) && isObj(R.fset)) { o.fset = R.fset; o.at.fset = Ra.fset; }
+}
+function ogRoundsWeek() { var ws = ehMon(Date.now()); return ehRounds().filter(function (h) { return ehMon(Date.parse(h.d)) === ws; }).length; }
+function ogOpen() { var g = ogEnsure(); return Math.min(OG_CH.length, Object.keys(g.w).length + Object.keys(g.x).length); }
+function ogStamps() { var g = ogEnsure(), n = 0; OG_CH.forEach(function (c, i) { if (g.q['k' + i]) n++; }); return n; }
+function ogReadCount() { var g = ogEnsure(), n = 0; OG_CH.forEach(function (c, i) { if (g.r['k' + i]) n++; }); return n; }
+/* Kapitel dieser Woche freischalten, sobald genug Runden geschafft sind. true = gerade neu aufgegangen */
+function ogCheck() {
+  var fs = fsEnsure(), g = ogEnsure(), wk = ogWk();
+  if (fs.ogOff || g.w[wk] || ogOpen() >= OG_CH.length || ogRoundsWeek() < fs.need) return false;
+  g.w[wk] = 1; save(); return true;
+}
+function ogState() {
+  var g = ogEnsure(), open = ogOpen(), unread = -1, i;
+  for (i = 0; i < open; i++) if (!g.r['k' + i]) { unread = i; break; }
+  return { open: open, unread: unread, thisWeek: !!g.w[ogWk()], need: Math.max(0, fsEnsure().need - ogRoundsWeek()), all: open >= OG_CH.length };
+}
+function ogHome() {
+  var card = $('toStory'), off = fsEnsure().ogOff; card.hidden = !!off; if (off) return;
+  ogCheck();
+  var s = ogState(), fs = fsEnsure(), dots = '', got = Math.min(fs.need, ogRoundsWeek());
+  $('storyIco').innerHTML = owlSVG('happy', null, true) + '<span class="og-balloon">🎈</span>';
+  if (s.unread >= 0) { $('storyInfo').textContent = 'Kapitel ' + (s.unread + 1) + ': ' + OG_CH[s.unread].t; $('storyBadge').textContent = '📖 Neues Kapitel wartet!'; }
+  else if (s.all) { $('storyInfo').textContent = 'Die ganze Reise ist geschafft: ' + ogStamps() + ' von ' + OG_CH.length + ' Stempeln.'; $('storyBadge').textContent = 'Lies sie gern nochmal'; }
+  else if (s.thisWeek) { $('storyInfo').textContent = 'Kapitel ' + (s.open + 1) + ' kommt nächste Woche.'; $('storyBadge').textContent = '🗓️ Ab Montag geht es weiter'; }
+  else { $('storyInfo').textContent = s.open ? 'Wie geht die Reise weiter? Kapitel ' + (s.open + 1) + ' wartet.' : 'Olaf und Paul haben einen alten Ballon gefunden …'; $('storyBadge').textContent = '🎈 Noch ' + s.need + (s.need === 1 ? ' Runde' : ' Runden') + ' diese Woche'; }
+  for (var i = 0; i < fs.need; i++) dots += '<i class="' + (i < got || s.thisWeek ? 'on' : '') + '"></i>';
+  $('storyDots').innerHTML = s.all ? '' : dots;
+  card.classList.toggle('neu', s.unread >= 0);
+}
+function openStory(k) {
+  var s = ogState();
+  if (k == null) k = s.unread >= 0 ? s.unread : Math.max(0, s.open - 1);
+  OG.k = k; OG.tip = ''; OG.bad = -1; OG.got = 0;
+  ogRead(k); stopSpeak(); if ($('v-story').hidden) go('story'); renderStory(); window.scrollTo(0, 0);
+}
+function ogRead(k) { var g = ogEnsure(); if (k < ogOpen() && !g.r['k' + k]) { g.r['k' + k] = 1; save(); } }
+function ogTxt(t) { return pfTxt(t); }
+function renderStory() {
+  var g = ogEnsure(), s = ogState(), k = OG.k, C = OG_CH[k], h = '', i;
+  $('storyStamps').textContent = '🛂 ' + ogStamps() + ' von ' + OG_CH.length + ' Stempeln';
+  for (i = 0; i < OG_CH.length; i++) {
+    var open = i < s.open, st = g.q['k' + i] ? ' stamp' : '';
+    h += '<button data-ogk="' + i + '" class="' + (open ? 'open' : '') + st + (i === k ? ' on' : '') + '"' + (open ? '' : ' disabled') + ' aria-label="Kapitel ' + (i + 1) + (open ? ': ' + OG_CH[i].t : ', noch zu') + '"><span class="fi">' + (open ? OG_CH[i].ico : '🔒') + '</span><span>' + (i + 1) + (g.q['k' + i] ? ' ✓' : '') + '</span></button>';
+  }
+  $('storyList').innerHTML = h;
+  if (k >= s.open) { // noch zu
+    $('storyPage').innerHTML = '<div class="fall-scene og-scene"><span class="fall-pic" aria-hidden="true">🔒</span></div><p class="fall-wait">' + (s.thisWeek ? 'Dieses Kapitel kommt nächste Woche. Olaf freut sich schon darauf!' : 'Noch <b>' + s.need + (s.need === 1 ? ' Runde' : ' Runden') + '</b> diese Woche, dann geht das Kapitel auf.') + '</p><div class="row fall-next"><button class="btn ghost" data-go="home">Aufgaben lösen</button></div>';
+    return;
+  }
+  var solved = !!g.q['k' + k];
+  h = '<div class="fall-head"><span class="badge">Kapitel ' + (k + 1) + ' von ' + OG_CH.length + '</span><h2>' + esc(C.t) + '</h2></div>';
+  h += '<div class="fall-scene og-scene"><span class="og-fig" aria-hidden="true">' + owlSVG('happy') + '</span><span class="fall-pic" aria-hidden="true">' + C.ico + '</span><span class="og-fig" aria-hidden="true">' + paulSVG('happy') + '</span></div>';
+  h += '<p class="fall-text">' + ogTxt(C.x) + '</p><div class="row"><button class="btn ghost small" id="storySpeak">🔊 Vorlesen</button></div>';
+  h += '<div class="fall-rz"><b>🧭 Reise-Frage</b><p>' + esc(C.q.ask) + '</p><div class="fall-opts">' + C.q.opts.map(function (o, j) { return '<button data-ogq="' + j + '"' + (solved && j === C.q.ok ? ' class="right"' : !solved && OG.tip && j === OG.bad ? ' class="wrong"' : '') + (solved ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
+    (solved ? '<p class="fall-ok">Richtig! Der Reise-Stempel kommt in deinen Pass. 🛂' + (OG.got ? ' <b>+' + OG.got + ' ★</b>' : '') + '</p>' : OG.tip ? '<p class="fall-tip">Fast! ' + esc(OG.tip) + '</p>' : '<p class="muted">Richtig gelöst gibt es einen Stempel und ' + OG_STAR + ' Sterne.</p>') + '</div>';
+  h += '<div class="og-fam"><b>👨‍👩‍👧 Frag deine Familie</b><p>' + ogTxt(C.f) + '</p></div>';
+  var nx = '';
+  if (k + 1 < s.open) nx = '<button class="btn" data-ogk="' + (k + 1) + '">Weiter: Kapitel ' + (k + 2) + ' →</button>';
+  else if (k + 1 >= OG_CH.length) nx = '<p class="fall-wait">Das war das letzte Kapitel. Danke, dass du mitgereist bist, ' + esc(S.name) + '!</p>';
+  else nx = '<p class="fall-wait">' + (s.thisWeek ? '🗓️ Das nächste Kapitel kommt <b>nächste Woche</b>. Was wohl passiert?' : '🎈 Noch <b>' + s.need + (s.need === 1 ? ' Runde' : ' Runden') + '</b> diese Woche, dann geht Kapitel ' + (k + 2) + ' auf.') + '</p><button class="btn ghost" data-go="home">Zur Startseite</button>';
+  h += '<div class="row fall-next">' + nx + '</div>';
+  $('storyPage').innerHTML = h;
+}
+$('toStory').addEventListener('click', function () { openStory(); });
+$('storyList').addEventListener('click', function (e) { var b = e.target.closest('[data-ogk]'); if (b && !b.disabled) openStory(+b.getAttribute('data-ogk')); });
+$('storyPage').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-ogk],[data-ogq],#storySpeak'); if (!b) return;
+  var C = OG_CH[OG.k];
+  if (b.id === 'storySpeak') { speak(pfSay(C.t + '. ' + C.x + ' Reise-Frage: ' + C.q.ask + ' Frag deine Familie: ' + C.f), true); return; }
+  stopSpeak();
+  if (b.hasAttribute('data-ogk')) { openStory(+b.getAttribute('data-ogk')); return; }
+  var j = +b.getAttribute('data-ogq'), g = ogEnsure();
+  if (g.q['k' + OG.k]) return;
+  if (j === C.q.ok) { g.q['k' + OG.k] = 1; addStars(OG_STAR); OG.got = OG_STAR; OG.tip = ''; dUnlock(); save(); }
+  else { OG.tip = C.q.tip; OG.bad = j; }
+  renderStory();
+});
+/* Ergebnis-Seite: kurzer Hinweis zur Geschichte und zum Familien-Ziel */
+function ogFzResult(ogNew, fzWon) {
+  var el = $('resOg'), t = [];
+  if (!fsEnsure().ogOff) {
+    var s = ogState();
+    if (ogNew) t.push('<b>🎈 Neues Kapitel der Ballonreise!</b> <button class="btn ghost small" id="resOgGo">📖 Lesen</button>');
+    else if (!s.all && !s.thisWeek && s.need) t.push('🎈 Noch ' + s.need + (s.need === 1 ? ' Runde' : ' Runden') + ' diese Woche bis zum nächsten Kapitel der Ballonreise.');
+  }
+  if (!fsEnsure().fzOff) {
+    var z = fzTotals();
+    t.push(fzWon ? '<b>🏆 Familien-Ziel geschafft! +' + FZ_STAR + ' ★</b>' + (fsEnsure().prize ? ' Jetzt gibt es: ' + esc(fsEnsure().prize) : '') : '👨‍👩‍👧 Familien-Ziel: ' + z.sum + ' von ' + fsEnsure().goal + ' Aufgaben');
+  }
+  el.innerHTML = t.join('<br>'); el.hidden = !t.length;
+  var b = $('resOgGo'); if (b) b.addEventListener('click', function () { openStory(); });
+}
+
+/* ---------- Familien-Ziel ----------
+   Ein gemeinsames Wochenziel (gelöste Aufgaben, Montag bis Sonntag), bei dem Eltern und Geschwister mitmachen.
+   Philians Anteil sind die gelösten Aufgaben aus den Runden (wie in der Ehrgeiz-Anzeige: richtig + mit Tipp).
+   Dazu kommen Punkte aus der Familien-Ecke:
+   - „Philian stellt eine Aufgabe“: Das Kind denkt sich eine Aufgabe aus, ein Familienmitglied rechnet, das Kind prüft.
+     Richtig gerechnet = 1 Punkt fürs Familienmitglied. Richtig geprüft = 1 Punkt fürs Kind und 1 ★ (höchstens FZ_JMAX ★ pro Tag).
+   - Blitzrunde: 10 Aufgaben (leicht/mittel/schwer) für jeden, jede richtige = 1 Punkt. Zeit + FZ_PEN Sekunden je Fehler = Rekord je Person und Stufe.
+   Ziel geschafft = FZ_STAR ★ für Philian (einmal pro Woche) und die Familien-Belohnung, die die Eltern eintragen.
+   Speicher: S.fz = { mem: { id: { n, i, t, x } }, p: { Woche: { Person: { Gerät: n } } }, won: { Woche: 1 }, rec: { 'Stufe|Person': s }, js: { Tag: { Gerät: n } } }
+   Abgleich: Mitglieder nach Zeitstempel t, Punkte je Gerät höchster Wert, won vereinigt, Rekord kleinster Wert. Alles Objekte. */
+var FZ_GOAL = 150, FZ_STAR = 5, FZ_JMAX = 5, FZ_PEN = 5, FZ_N = 10, FZ_KID = 'kind';
+var FZ_ICONS = ['👨', '👩', '🧔', '👱‍♀️', '👴', '👵', '👦', '👧', '🧒', '👶'];
+var FZ_COL = ['#2f9e5b', '#2a64d6', '#d9822b', '#a05bd6', '#c23b6e', '#1f9bb0', '#8a6d1f', '#5a6b8c', '#d64541'];
+var FZ_LV = [{ id: 'leicht', name: 'Leicht', info: 'Plus und Minus bis 20' }, { id: 'mittel', name: 'Mittel', info: 'Plus und Minus bis 100' }, { id: 'schwer', name: 'Schwer', info: 'Einmaleins, geteilt, bis 1000' }];
+var FZ = { who: FZ_KID, mode: '', lv: 'leicht' };
+function fzEnsure() {
+  if (!isObj(S.fz)) S.fz = {};
+  ['mem', 'p', 'won', 'rec', 'js'].forEach(function (k) { if (!isObj(S.fz[k])) S.fz[k] = {}; });
+  return S.fz;
+}
+function fzMerge(o, R) {
+  var keep = S; S = o; var z = fzEnsure(); S = keep;
+  var r = R.fz; if (!isObj(r)) return;
+  var id, a, b;
+  if (isObj(r.mem)) for (id in r.mem) { b = r.mem[id]; a = z.mem[id]; if (isObj(b) && (!a || (+b.t || 0) > (+a.t || 0))) z.mem[id] = b; }
+  ['p', 'js'].forEach(function (k) {
+    if (!isObj(r[k])) return;
+    for (var t in r[k]) { var rt = r[k][t]; if (!isObj(rt)) continue; if (!isObj(z[k][t])) z[k][t] = {};
+      if (k === 'js') { for (var d in rt) z.js[t][d] = Math.max(+z.js[t][d] || 0, +rt[d] || 0); continue; }
+      for (var m in rt) { if (!isObj(rt[m])) continue; if (!isObj(z.p[t][m])) z.p[t][m] = {}; for (var d2 in rt[m]) z.p[t][m][d2] = Math.max(+z.p[t][m][d2] || 0, +rt[m][d2] || 0); } }
+  });
+  if (isObj(r.won)) for (id in r.won) if (r.won[id]) z.won[id] = 1;
+  if (isObj(r.rec)) for (id in r.rec) { b = +r.rec[id] || 0; a = +z.rec[id] || 0; if (b && (!a || b < a)) z.rec[id] = b; }
+}
+/* Alte Wochen und Tage wegräumen, damit der Spielstand klein bleibt (Rekorde und gewonnene Wochen bleiben) */
+function fzPrune() {
+  var z = fzEnsure(), lim = Date.now() - 70 * 864e5, k;
+  for (k in z.p) if (Date.parse(k.replace(/-(\d)(?=-|$)/g, '-0$1')) < lim) delete z.p[k];
+  for (k in z.js) if (Date.parse(k.replace(/-(\d)(?=-|$)/g, '-0$1')) < lim) delete z.js[k];
+}
+function fzMembers() { var z = fzEnsure(), out = []; for (var id in z.mem) { var m = z.mem[id]; if (isObj(m) && !m.x && m.n) out.push({ id: id, n: m.n, i: m.i || '🙂', t: +m.t || 0 }); } out.sort(function (a, b) { return (a.id < b.id ? -1 : 1); }); return out; }
+function fzPeople() { return [{ id: FZ_KID, n: S.name, i: '🧒' }].concat(fzMembers()); }
+function fzName(id) { var p = fzPeople().filter(function (x) { return x.id === id; })[0]; return p ? p.n : 'Jemand'; }
+function fzAdd(id, n) { if (!(n > 0)) return; var z = fzEnsure(), wk = ogWk(); if (!isObj(z.p[wk])) z.p[wk] = {}; if (!isObj(z.p[wk][id])) z.p[wk][id] = {}; z.p[wk][id][DEV] = (+z.p[wk][id][DEV] || 0) + n; }
+function fzTotals() {
+  var z = fzEnsure(), wk = ogWk(), per = {}, sum = 0, w = z.p[wk] || {};
+  fzPeople().forEach(function (p) { per[p.id] = 0; });
+  per[FZ_KID] = ehWeek().now;
+  for (var m in w) if (per[m] != null) for (var d in w[m]) per[m] += +w[m][d] || 0;
+  for (var k in per) sum += per[k];
+  return { per: per, sum: sum, goal: fsEnsure().goal };
+}
+function fzCheck() {
+  var fs = fsEnsure(), z = fzEnsure(), wk = ogWk();
+  if (fs.fzOff || z.won[wk] || fzTotals().sum < fs.goal) return false;
+  z.won[wk] = 1; addStars(FZ_STAR); dUnlock(); save(); return true;
+}
+function fzWins() { return Object.keys(fzEnsure().won).length; }
+function fzBarHTML(T) {
+  var h = '', ppl = fzPeople();
+  ppl.forEach(function (p, i) { var v = T.per[p.id] || 0; if (v > 0) h += '<i style="width:' + Math.min(100, v / T.goal * 100).toFixed(2) + '%;background:' + FZ_COL[i % FZ_COL.length] + '" title="' + esc(p.n) + '"></i>'; });
+  return '<div class="fz-bar" role="img" aria-label="' + T.sum + ' von ' + T.goal + ' Aufgaben">' + h + '</div>';
+}
+function fzLegendHTML(T) {
+  return '<div class="fz-legend">' + fzPeople().map(function (p, i) { return '<span><i style="background:' + FZ_COL[i % FZ_COL.length] + '"></i>' + p.i + ' ' + esc(p.n) + ' <b>' + (T.per[p.id] || 0) + '</b></span>'; }).join('') + '</div>';
+}
+function fzHome() {
+  var card = $('toFam'), fs = fsEnsure(); card.hidden = !!fs.fzOff; if (fs.fzOff) return false;
+  var won = fzCheck(), T = fzTotals(), z = fzEnsure(), done = !!z.won[ogWk()], left = Math.max(0, T.goal - T.sum);
+  $('famInfo').textContent = done ? 'Geschafft! ' + T.sum + ' Aufgaben zusammen.' + (fs.prize ? ' Belohnung: ' + fs.prize : '') : 'Diese Woche zusammen: ' + T.sum + ' von ' + T.goal + ' Aufgaben' + (fs.prize ? ' · Belohnung: ' + fs.prize : '');
+  $('famBar').innerHTML = fzBarHTML(T);
+  $('famBadge').textContent = done ? '🏆 Familien-Ziel geschafft!' : fzMembers().length ? 'Noch ' + left + ' · Stell Papa oder Mama eine Aufgabe!' : 'Noch ' + left + ' · Holt die Familie dazu!';
+  card.classList.toggle('neu', done);
+  if (won) { $('homeBubble').textContent = 'Juhu! Eure Familie hat das Wochenziel geschafft! Du bekommst ' + FZ_STAR + ' Sterne' + (fs.prize ? ' und es gibt: ' + fs.prize : '') + '!'; chime(); }
+  return won;
+}
+/* Aufgaben für die Blitzrunde */
+function fzTask(lv) {
+  var a, b, op;
+  if (lv === 'leicht') { if (Math.random() < .5) { a = rnd(2, 15); b = rnd(1, 20 - a); op = '+'; } else { a = rnd(6, 20); b = rnd(1, a - 1); op = '−'; } }
+  else if (lv === 'mittel') { if (Math.random() < .5) { a = rnd(12, 79); b = rnd(5, 100 - a); op = '+'; } else { a = rnd(30, 100); b = rnd(5, a - 5); op = '−'; } }
+  else { var r = Math.random(); if (r < .4) { a = rnd(3, 10); b = rnd(3, 10); op = '·'; } else if (r < .6) { b = rnd(3, 10); a = b * rnd(2, 10); op = ':'; } else if (r < .8) { a = rnd(120, 780); b = rnd(15, 99); op = '+'; } else { a = rnd(200, 1000); b = rnd(15, 99); op = '−'; } }
+  return { a: a, b: b, op: op, r: fzCalc(a, op, b) };
+}
+function fzCalc(a, op, b) { return op === '+' ? a + b : op === '−' ? a - b : op === '·' ? a * b : a / b; }
+function fzPadHTML() {
+  var h = '<div class="pad fz-pad" id="fzPad">';
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (n) { h += '<button data-fk="' + n + '">' + n + '</button>'; });
+  return h + '<button class="del" data-fk="del" aria-label="Löschen">⌫</button><button data-fk="0">0</button><button class="ok" data-fk="ok" aria-label="Fertig">✓</button></div>';
+}
+function fzKidName() { return esc(S.name); }
+function openFam() { FZ.mode = ''; var ids = fzPeople().map(function (p) { return p.id; }); if (ids.indexOf(FZ.who) < 0) FZ.who = FZ_KID; stopSpeak(); go('fam'); renderFam(); }
+function renderFam() {
+  var T = fzTotals(), fs = fsEnsure(), z = fzEnsure(), h = '', who = fzPeople().filter(function (p) { return p.id === FZ.who; })[0] || fzPeople()[0];
+  $('famHead').innerHTML = '<div class="fz-goal"><div class="fz-top"><span class="fz-cup" aria-hidden="true">' + (z.won[ogWk()] ? '🏆' : '👨‍👩‍👧') + '</span><div><span class="eh-kick">Familien-Ziel dieser Woche</span><b>' + T.sum + ' von ' + T.goal + ' Aufgaben</b>' + (fs.prize ? '<span>Belohnung: ' + esc(fs.prize) + '</span>' : '') + '</div></div>' + fzBarHTML(T) + fzLegendHTML(T) + (fzWins() ? '<p class="muted">Schon ' + fzWins() + (fzWins() === 1 ? ' Woche' : ' Wochen') + ' als Familie geschafft.</p>' : '') + '</div>';
+  var m = FZ.mode;
+  if (!m) {
+    h += '<h3>Wer spielt?</h3><div class="fz-who" role="group" aria-label="Wer spielt">' + fzPeople().map(function (p) { return '<button data-fzwho="' + esc(p.id) + '" class="' + (p.id === who.id ? 'on' : '') + '" aria-pressed="' + (p.id === who.id) + '"><span>' + p.i + '</span>' + esc(p.n) + '</button>'; }).join('') + '</div>';
+    if (!fzMembers().length) h += '<p class="fz-note">Noch niemand aus der Familie dabei. Mama oder Papa tragen die Familie im Elternbereich ein (Reiter Rechenheft → Familien-Ziel).</p>';
+    h += '<div class="fz-acts">';
+    if (who.id !== FZ_KID) h += '<button class="fz-act" data-fzgo="ask"><span>🧑‍🏫</span><b>' + fzKidName() + ' stellt ' + esc(who.n) + ' eine Aufgabe</b><small>' + fzKidName() + ' denkt sich eine Aufgabe aus und prüft, ob ' + esc(who.n) + ' richtig rechnet.</small></button>';
+    else if (fzMembers().length) h += '<p class="fz-note">Tipp: Tippe oben auf Mama, Papa oder jemand anderen. Dann kannst du ihnen eine Aufgabe stellen!</p>';
+    h += '<button class="fz-act" data-fzgo="blitz"><span>⚡</span><b>Blitzrunde für ' + esc(who.n) + '</b><small>' + FZ_N + ' Aufgaben so schnell wie möglich. Jede richtige zählt fürs Familien-Ziel.</small></button></div>';
+    h += '<h3>Rekorde</h3><div class="fz-rec">' + FZ_LV.map(function (L) {
+      var rows = fzPeople().map(function (p) { return { p: p, s: +z.rec[L.id + '|' + p.id] || 0 }; }).filter(function (r) { return r.s; }).sort(function (a, b) { return a.s - b.s; });
+      return '<div><b>' + L.name + '</b><span class="muted">' + L.info + '</span>' + (rows.length ? rows.map(function (r, i) { return '<span>' + (i === 0 ? '🥇 ' : '') + r.p.i + ' ' + esc(r.p.n) + ': <b>' + r.s + ' s</b></span>'; }).join('') : '<span class="muted">noch kein Rekord</span>') + '</div>';
+    }).join('') + '</div>';
+  } else if (m === 'ask1') {
+    var A = FZ.ask;
+    h += '<h3>' + fzKidName() + ', denk dir eine Aufgabe für ' + esc(who.n) + ' aus!</h3><div class="fz-ops" role="group" aria-label="Rechenart">' + ['+', '−', '·'].map(function (o) { return '<button data-fzop="' + o + '" class="' + (A.op === o ? 'on' : '') + '">' + o + '</button>'; }).join('') + '</div>';
+    h += '<div class="fz-task"><button data-fzf="a" class="fz-num' + (A.f === 'a' ? ' on' : '') + '">' + (A.a || '?') + '</button> ' + A.op + ' <button data-fzf="b" class="fz-num' + (A.f === 'b' ? ' on' : '') + '">' + (A.b || '?') + '</button> = ?</div>';
+    h += (A.msg ? '<p class="fz-note">' + esc(A.msg) + '</p>' : '<p class="muted">Tippe die Zahlen ein. ✓ geht zur nächsten Zahl. Zahlen bis 1000' + (A.op === '·' ? ', beim Malnehmen bis 20' : '') + '.</p>') + fzPadHTML();
+  } else if (m === 'ask2') {
+    h += '<p class="fz-hand">📱 Gib das Tablet an <b>' + esc(who.n) + '</b>!</p><div class="fz-task">' + FZ.ask.a + ' ' + FZ.ask.op + ' ' + FZ.ask.b + ' = <span class="fz-in">' + (FZ.inp || '&nbsp;') + '</span></div>' + fzPadHTML() + '<p class="muted fz-small">Für Große: Ihr dürft auch mal absichtlich falsch rechnen. Merkt ' + fzKidName() + ' es?</p>';
+  } else if (m === 'ask3') {
+    h += '<p class="fz-hand">📱 Jetzt wieder <b>' + fzKidName() + '</b>!</p><div class="fz-task">' + FZ.ask.a + ' ' + FZ.ask.op + ' ' + FZ.ask.b + ' = <span class="fz-in">' + FZ.ask.g + '</span></div><h3>' + esc(who.n) + ' sagt ' + FZ.ask.g + '. Stimmt das?</h3><p class="muted">Rechne selbst nach, gern auch auf einem Zettel.</p><div class="row fz-yn"><button class="btn" data-fzyn="1">👍 Ja, stimmt</button><button class="btn ghost" data-fzyn="0">👎 Nein, falsch</button></div>';
+  } else if (m === 'ask4') {
+    var Q4 = FZ.ask, right = Q4.g === Q4.r;
+    h += '<div class="fz-task">' + Q4.a + ' ' + Q4.op + ' ' + Q4.b + ' = <b>' + Q4.r + '</b></div><div class="fz-res ' + (Q4.ok ? 'good' : 'bad') + '"><b>' + (Q4.ok ? (right ? 'Richtig geprüft! ' + esc(who.n) + ' hat richtig gerechnet.' : 'Gut aufgepasst! ' + esc(who.n) + ' hat ' + Q4.g + ' gesagt und sich verrechnet.') : (right ? 'Schau nochmal: ' + esc(who.n) + ' hatte recht.' : 'Hoppla: ' + Q4.g + ' war falsch. Richtig ist ' + Q4.r + '.')) + '</b><span>' + (right ? esc(who.n) + ' bekommt 1 Punkt fürs Familien-Ziel. ' : '') + (Q4.ok ? fzKidName() + ' bekommt 1 Punkt' + (Q4.star ? ' und 1 ★' : '') + '.' : 'Beim nächsten Mal klappt das Prüfen bestimmt!') + '</span></div><div class="row"><button class="btn" data-fzgo="ask">Noch eine Aufgabe</button><button class="btn ghost" data-fzgo="">Fertig</button></div>';
+  } else if (m === 'blitz0') {
+    h += '<h3>Blitzrunde für ' + esc(who.n) + '</h3><p>Wie schwer?</p><div class="fz-lv" role="group" aria-label="Stufe">' + FZ_LV.map(function (L) { var r = +z.rec[L.id + '|' + who.id] || 0; return '<button data-fzlv="' + L.id + '"><b>' + L.name + '</b><small>' + L.info + '</small><small>' + (r ? 'Dein Rekord: ' + r + ' s' : 'Noch kein Rekord') + '</small></button>'; }).join('') + '</div><p class="muted">Jeder Fehler kostet ' + FZ_PEN + ' Sekunden extra. Die Uhr läuft erst ab der ersten Aufgabe.</p><div class="row"><button class="btn ghost" data-fzgo="">Zurück</button></div>';
+  } else if (m === 'blitz') {
+    var B = FZ.bl, t = B.list[B.i];
+    h += '<div class="fz-blhead"><span>Aufgabe ' + (B.i + 1) + ' von ' + FZ_N + '</span><span class="fz-clock" id="fzClock">⏱ ' + fzSec() + ' s</span></div><div class="progress">' + B.list.map(function (x, i) { return '<i class="' + (x.ok === true ? 'ok' : x.ok === false ? 'no' : i === B.i ? 'now' : '') + '"></i>'; }).join('') + '</div>' +
+      '<div class="fz-task">' + t.a + ' ' + t.op + ' ' + t.b + ' = <span class="fz-in">' + (FZ.inp || '&nbsp;') + '</span></div><div id="fzFb">' + (B.fb || '') + '</div>' + fzPadHTML();
+  } else if (m === 'blitzEnd') {
+    var E = FZ.end;
+    h += '<div class="fz-res good"><b>' + (E.rec ? '🎉 Neuer Rekord, ' + esc(who.n) + '!' : 'Geschafft, ' + esc(who.n) + '!') + '</b><span>' + E.ok + ' von ' + FZ_N + ' richtig · Zeit ' + E.sec + ' s' + (E.pen ? ' (mit ' + E.pen + ' s für Fehler)' : '') + '</span><span>' + (E.rec ? (E.old ? 'Vorher: ' + E.old + ' s. Du hast dich selbst geschlagen!' : 'Das ist der erste Rekord auf dieser Stufe.') : 'Dein Rekord: ' + E.old + ' s. Noch ' + (E.sec - E.old) + ' s schneller, dann schlägst du dich selbst!') + '</span><span>+' + E.ok + ' fürs Familien-Ziel</span></div><div class="row"><button class="btn" data-fzlv="' + FZ.lv + '">Nochmal</button><button class="btn ghost" data-fzgo="">Fertig</button></div>';
+  }
+  $('famBody').innerHTML = h;
+}
+function fzSec() { var B = FZ.bl; if (!B || !B.t0) return 0; return Math.round(((B.t1 || Date.now()) - B.t0) / 1000) + B.pen; }
+var FZ_TICK = setInterval(function () { var c = $('fzClock'); if (c && FZ.mode === 'blitz' && !$('v-fam').hidden) c.textContent = '⏱ ' + fzSec() + ' s'; }, 500);
+function fzKey(k) {
+  var m = FZ.mode;
+  if (m === 'ask1') {
+    var A = FZ.ask; A.msg = '';
+    if (k === 'del') A[A.f] = String(A[A.f] || '').slice(0, -1);
+    else if (k === 'ok') {
+      if (A.f === 'a' && A.a !== '') A.f = 'b';
+      else if (A.a === '' || A.b === '') { A.msg = 'Es fehlt noch eine Zahl.'; A.f = A.a === '' ? 'a' : 'b'; }
+      else {
+        var a = +A.a, b = +A.b;
+        if (a > 1000 || b > 1000) A.msg = 'Bitte nur Zahlen bis 1000.';
+        else if (A.op === '−' && b > a) A.msg = 'Die erste Zahl muss größer sein, sonst geht Minus nicht.';
+        else if (A.op === '·' && (a > 20 || b > 20)) A.msg = 'Beim Malnehmen bitte nur Zahlen bis 20.';
+        else { FZ.ask = { a: a, b: b, op: A.op, r: fzCalc(a, A.op, b) }; FZ.inp = ''; FZ.mode = 'ask2'; }
+      }
+    } else if (String(A[A.f] || '').length < 4) A[A.f] = (String(A[A.f] || '') === '0' ? '' : String(A[A.f] || '')) + k;
+  } else if (m === 'ask2' || m === 'blitz') {
+    if (k === 'del') FZ.inp = FZ.inp.slice(0, -1);
+    else if (k === 'ok') { if (FZ.inp === '') return; if (m === 'ask2') { FZ.ask.g = +FZ.inp; FZ.mode = 'ask3'; } else return fzBlitzAnswer(); }
+    else if (FZ.inp.length < 5) { FZ.inp = (FZ.inp === '0' ? '' : FZ.inp) + k; if (m === 'blitz' && !FZ.bl.t0) FZ.bl.t0 = Date.now(); }
+  } else return;
+  renderFam();
+}
+function fzBlitzStart(lv) { FZ.lv = lv; var list = []; for (var i = 0; i < FZ_N; i++) list.push(fzTask(lv)); FZ.bl = { list: list, i: 0, t0: Date.now(), pen: 0, fb: '' }; FZ.inp = ''; FZ.mode = 'blitz'; }
+function fzBlitzAnswer() {
+  var B = FZ.bl, t = B.list[B.i], ok = +FZ.inp === t.r;
+  t.ok = ok; if (!ok) B.pen += FZ_PEN;
+  B.fb = ok ? '<div class="feedback good"><strong>Richtig!</strong></div>' : '<div class="feedback bad"><strong>' + t.a + ' ' + t.op + ' ' + t.b + ' = ' + t.r + ' (+' + FZ_PEN + ' s)</strong></div>';
+  FZ.inp = ''; B.i++;
+  if (B.i < FZ_N) { renderFam(); return; }
+  B.t1 = Date.now();
+  var z = fzEnsure(), sec = fzSec(), key = FZ.lv + '|' + FZ.who, old = +z.rec[key] || 0, nok = B.list.filter(function (x) { return x.ok; }).length, rec = !old || sec < old;
+  if (rec) z.rec[key] = sec;
+  fzAdd(FZ.who, nok); save();
+  FZ.end = { ok: nok, sec: sec, pen: B.pen, old: old, rec: rec }; FZ.mode = 'blitzEnd';
+  renderFam(); if (rec && old) chime();
+  if (fzCheck()) $('famBody').insertAdjacentHTML('afterbegin', '<div class="fz-res good"><b>🏆 Familien-Ziel geschafft! +' + FZ_STAR + ' ★ für ' + fzKidName() + '</b></div>');
+}
+function fzJudge(yes) {
+  var A = FZ.ask, z = fzEnsure(), right = A.g === A.r, day = hKey(Date.now());
+  A.ok = (yes === 1) === right;
+  if (right) fzAdd(FZ.who, 1);
+  if (A.ok) {
+    fzAdd(FZ_KID, 1);
+    if (!isObj(z.js[day])) z.js[day] = {};
+    var n = 0; for (var d in z.js[day]) n += +z.js[day][d] || 0;
+    A.star = n < FZ_JMAX; if (A.star) { z.js[day][DEV] = (+z.js[day][DEV] || 0) + 1; addStars(1); }
+  }
+  save(); FZ.mode = 'ask4'; renderFam();
+  if (fzCheck()) $('famBody').insertAdjacentHTML('afterbegin', '<div class="fz-res good"><b>🏆 Familien-Ziel geschafft! +' + FZ_STAR + ' ★ für ' + fzKidName() + '</b></div>');
+}
+$('toFam').addEventListener('click', openFam);
+$('famBody').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-fzwho],[data-fzgo],[data-fzop],[data-fzf],[data-fk],[data-fzyn],[data-fzlv]'); if (!b) return;
+  if (b.hasAttribute('data-fzwho')) { FZ.who = b.getAttribute('data-fzwho'); renderFam(); return; }
+  if (b.hasAttribute('data-fzgo')) { var g = b.getAttribute('data-fzgo'); if (g === 'ask') { FZ.ask = { a: '', b: '', op: (FZ.ask && FZ.ask.op) || '+', f: 'a' }; FZ.mode = 'ask1'; } else if (g === 'blitz') FZ.mode = 'blitz0'; else FZ.mode = ''; renderFam(); window.scrollTo(0, 0); return; }
+  if (b.hasAttribute('data-fzop')) { FZ.ask.op = b.getAttribute('data-fzop'); FZ.ask.msg = ''; renderFam(); return; }
+  if (b.hasAttribute('data-fzf')) { FZ.ask.f = b.getAttribute('data-fzf'); renderFam(); return; }
+  if (b.hasAttribute('data-fk')) { fzKey(b.getAttribute('data-fk')); return; }
+  if (b.hasAttribute('data-fzyn')) { fzJudge(+b.getAttribute('data-fzyn')); return; }
+  if (b.hasAttribute('data-fzlv')) { fzBlitzStart(b.getAttribute('data-fzlv')); renderFam(); }
+});
+document.addEventListener('keydown', function (e) {
+  if ($('v-fam').hidden || ['ask1', 'ask2', 'blitz'].indexOf(FZ.mode) < 0 || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
+  if (/^[0-9]$/.test(e.key)) fzKey(e.key); else if (e.key === 'Backspace') fzKey('del'); else if (e.key === 'Enter') fzKey('ok'); else return;
+  e.preventDefault();
+});
+$('famBack').addEventListener('click', function () { if (FZ.mode) { FZ.mode = ''; renderFam(); } else go('home'); });
+
+/* Elternbereich: Familie, Wochenziel, Belohnung, Geschichte */
+function renderFamParent() {
+  var fs = fsEnsure(), T = fzTotals(), s = ogState(), h = '';
+  h += '<div class="fz-plist">' + (fzMembers().length ? fzMembers().map(function (m) { return '<span class="fz-pm">' + m.i + ' ' + esc(m.n) + ' <button class="btn ghost small" data-fzdel="' + esc(m.id) + '">Entfernen</button></span>'; }).join('') : '<span class="muted">Noch niemand eingetragen.</span>') + '</div>';
+  $('fzpMembers').innerHTML = h;
+  $('fzpGoal').value = String(fs.goal); if ($('fzpGoal').value !== String(fs.goal)) { var op = document.createElement('option'); op.value = op.textContent = String(fs.goal); $('fzpGoal').appendChild(op); $('fzpGoal').value = String(fs.goal); }
+  $('fzpPrize').value = fs.prize; $('fzpOn').checked = !fs.fzOff; $('ogpOn').checked = !fs.ogOff; $('ogpNeed').value = String(fs.need);
+  $('fzpNow').textContent = 'Diese Woche: ' + T.sum + ' von ' + T.goal + ' Aufgaben (' + fzPeople().map(function (p) { return p.n + ' ' + (T.per[p.id] || 0); }).join(', ') + '). Geschaffte Wochen: ' + fzWins() + '.';
+  $('ogpNow').textContent = 'Freigeschaltet: ' + s.open + ' von ' + OG_CH.length + ' Kapiteln, gelesen ' + ogReadCount() + ', Stempel ' + ogStamps() + '. Diese Woche ' + ogRoundsWeek() + (ogRoundsWeek() === 1 ? ' Runde' : ' Runden') + (s.thisWeek ? ', das Kapitel dieser Woche ist schon offen.' : '.');
+  $('ogpExtra').disabled = s.all;
+}
+$('fzpIcons').innerHTML = FZ_ICONS.map(function (ic, i) { return '<button class="' + (i ? '' : 'on') + '" data-fzic="' + ic + '" aria-label="Bild ' + (i + 1) + '">' + ic + '</button>'; }).join('');
+$('fzpIcons').addEventListener('click', function (e) { var b = e.target.closest('[data-fzic]'); if (!b) return; $('fzpIcons').querySelectorAll('button').forEach(function (x) { x.className = x === b ? 'on' : ''; }); });
+$('fzpAdd').addEventListener('click', function () {
+  var n = $('fzpName').value.trim(), ic = ($('fzpIcons').querySelector('.on') || {}).getAttribute ? $('fzpIcons').querySelector('.on').getAttribute('data-fzic') : '🙂';
+  if (!n) { $('fzpName').focus(); return; }
+  if (fzMembers().length >= 8) { $('fzpNow').textContent = 'Höchstens 8 Familienmitglieder.'; return; }
+  fzEnsure().mem['m' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)] = { n: n.slice(0, 16), i: ic, t: Date.now() };
+  $('fzpName').value = ''; save(); renderFamParent();
+});
+$('fzpMembers').addEventListener('click', function (e) { var b = e.target.closest('[data-fzdel]'); if (!b) return; var m = fzEnsure().mem[b.getAttribute('data-fzdel')]; if (m) { m.x = 1; m.t = Date.now(); save(); renderFamParent(); } });
+$('fzpGoal').addEventListener('change', function () { fsSet('goal', parseInt($('fzpGoal').value, 10) || FZ_GOAL); renderFamParent(); });
+$('fzpPrizeSave').addEventListener('click', function () { fsSet('prize', $('fzpPrize').value.trim().slice(0, 60)); $('fzpPrizeSave').textContent = 'Gespeichert'; setTimeout(function () { $('fzpPrizeSave').textContent = 'Speichern'; }, 1200); renderFamParent(); });
+$('fzpOn').addEventListener('change', function () { fsSet('fzOff', !$('fzpOn').checked); });
+$('ogpOn').addEventListener('change', function () { fsSet('ogOff', !$('ogpOn').checked); });
+$('ogpNeed').addEventListener('change', function () { fsSet('need', parseInt($('ogpNeed').value, 10) || OG_NEED); renderFamParent(); });
+$('ogpExtra').addEventListener('click', function () { var g = ogEnsure(); if (ogOpen() < OG_CH.length) { g.x['e' + Date.now().toString(36)] = 1; save(); } renderFamParent(); });
 
 var LISTS = { history: 1, wrong: 1, photos: 1, done: 1, cases: 1, fehler: 1, sessions: 1, manual: 1 };
 function fixShapes(x, key) {
