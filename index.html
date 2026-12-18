@@ -237,6 +237,37 @@ button.brick.hole { cursor: pointer; }
 .brick.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); }
 .brick.shown { border-style: solid; color: var(--accent); }
 .wallhelp { text-align: center; }
+/* Neue Themen (nt): Zahlenstrahl, Vergleichen, Längen und Gewichte, Rätsel, Lesen und Schreiben */
+.topic[data-topic="strahl"] { background: linear-gradient(160deg, #f3f1ff, #dfdafb); border-color: #cbc4f2; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #7a6ad8; }
+.topic[data-topic="vergl"] { background: linear-gradient(160deg, #effbfa, #cfeeea); border-color: #b5e0da; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #3fa39a; }
+.topic[data-topic="mess"] { background: linear-gradient(160deg, #fffbe9, #f7ecbd); border-color: #ecdca0; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #c9a83a; }
+.topic[data-topic="logik"] { background: linear-gradient(160deg, #fff1f8, #f9d6ea); border-color: #efc0db; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #cf6aa6; }
+.topic[data-topic="deutsch"] { background: linear-gradient(160deg, #f2f8ec, #dcebcb); border-color: #c8ddb1; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #6f9c45; }
+.pk-l { display: flex; flex-direction: column; gap: 12px; }
+.ntline, .ntruler { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.ntdots { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; background: var(--card); border-radius: 14px; border: 2px solid var(--line); }
+.ntscale { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+.ntcmp .ntq { display: inline-block; min-width: 1.1em; border: 3px dashed var(--accent); border-radius: 12px; color: var(--accent); padding: 0 .15em; }
+.ntseq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.ntseq span { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 54px; padding: 0 6px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-family: var(--f-display); font-weight: 800; font-size: 1.8rem; color: var(--ink); }
+.ntseq span.ntgap { border: 3px dashed var(--accent); color: var(--accent); }
+.ntsym { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--accent-soft); border-radius: 16px; padding: 10px 18px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 6vw, 2.4rem); color: var(--ink); }
+.ntpic { font-size: clamp(3rem, 11vw, 4.4rem); line-height: 1.1; text-align: center; }
+.ntname { text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; }
+.ntemo { font-size: 2.4rem; line-height: 1.1; }
+.choices.pick .dig.txt { font-size: clamp(1.35rem, 4.4vw, 1.8rem); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+@media (orientation: landscape) and (max-height: 760px) and (min-width: 700px) {
+  .ntline, .ntruler { max-width: 560px; }
+  .ntdots { width: min(100%, 340px); }
+  .q-pick .ntpic, .q-num .ntpic { font-size: 3rem; }
+  #quizBody.q-pick.pk2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 40%); grid-template-rows: auto auto auto 1fr; column-gap: 24px; row-gap: 10px; align-items: start; }
+  #quizBody.pk2 > p.muted { grid-column: 1 / -1; grid-row: 1; }
+  #quizBody.pk2 > .pk-l { grid-column: 1; grid-row: 2 / span 3; display: flex; flex-direction: column; gap: 12px; }
+  #quizBody.pk2 > h3 { grid-column: 2; grid-row: 2; }
+  #quizBody.pk2 > .choices { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; }
+  #quizBody.pk2 > #fb { grid-column: 2; grid-row: 4; }
+  #quizBody.pk2 .story { font-size: 1.2rem; line-height: 1.45; padding: 12px 16px; gap: 8px; }
+}
 @media (orientation: landscape) and (max-height: 760px) and (min-width: 700px) {
   #quizBody.q-wall .brick { height: 44px; }
 }
@@ -1040,37 +1071,6 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
 @media (prefers-reduced-motion: reduce) {
   section:not([hidden]) > *, .cards > *, .stars b, .dg-dots i.on, .feedback, .choices button.right, .progress i.now { animation: none !important; }
   .topic, .btn, .ico, .pad button, .choices button, .dcard, .back { transition: none !important; }
-}
-/* Neue Themen (nt): Zahlenstrahl, Vergleichen, Längen und Gewichte, Rätsel, Lesen und Schreiben */
-.topic[data-topic="strahl"] { background: linear-gradient(160deg, #f3f1ff, #dfdafb); border-color: #cbc4f2; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #7a6ad8; }
-.topic[data-topic="vergl"] { background: linear-gradient(160deg, #effbfa, #cfeeea); border-color: #b5e0da; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #3fa39a; }
-.topic[data-topic="mess"] { background: linear-gradient(160deg, #fffbe9, #f7ecbd); border-color: #ecdca0; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #c9a83a; }
-.topic[data-topic="logik"] { background: linear-gradient(160deg, #fff1f8, #f9d6ea); border-color: #efc0db; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #cf6aa6; }
-.topic[data-topic="deutsch"] { background: linear-gradient(160deg, #f2f8ec, #dcebcb); border-color: #c8ddb1; box-shadow: 0 1px 0 #fff inset, 0 10px 22px -10px #6f9c45; }
-.pk-l { display: flex; flex-direction: column; gap: 12px; }
-.ntline, .ntruler { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
-.ntdots { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; background: var(--card); border-radius: 14px; border: 2px solid var(--line); }
-.ntscale { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
-.ntcmp .ntq { display: inline-block; min-width: 1.1em; border: 3px dashed var(--accent); border-radius: 12px; color: var(--accent); padding: 0 .15em; }
-.ntseq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
-.ntseq span { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 54px; padding: 0 6px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-family: var(--f-display); font-weight: 800; font-size: 1.8rem; color: var(--ink); }
-.ntseq span.ntgap { border: 3px dashed var(--accent); color: var(--accent); }
-.ntsym { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--accent-soft); border-radius: 16px; padding: 10px 18px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 6vw, 2.4rem); color: var(--ink); }
-.ntpic { font-size: clamp(3rem, 11vw, 4.4rem); line-height: 1.1; text-align: center; }
-.ntname { text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; }
-.ntemo { font-size: 2.4rem; line-height: 1.1; }
-.choices.pick .dig.txt { font-size: clamp(1.35rem, 4.4vw, 1.8rem); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
-@media (orientation: landscape) and (max-height: 760px) and (min-width: 700px) {
-  .ntline, .ntruler { max-width: 560px; }
-  .ntdots { width: min(100%, 340px); }
-  .q-pick .ntpic, .q-num .ntpic { font-size: 3rem; }
-  #quizBody.q-pick.pk2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 40%); grid-template-rows: auto auto auto 1fr; column-gap: 24px; row-gap: 10px; align-items: start; }
-  #quizBody.pk2 > p.muted { grid-column: 1 / -1; grid-row: 1; }
-  #quizBody.pk2 > .pk-l { grid-column: 1; grid-row: 2 / span 3; display: flex; flex-direction: column; gap: 12px; }
-  #quizBody.pk2 > h3 { grid-column: 2; grid-row: 2; }
-  #quizBody.pk2 > .choices { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; }
-  #quizBody.pk2 > #fb { grid-column: 2; grid-row: 4; }
-  #quizBody.pk2 .story { font-size: 1.2rem; line-height: 1.45; padding: 12px 16px; gap: 8px; }
 }
 </style>
 
