@@ -1072,6 +1072,86 @@ select:focus, input[type=text]:focus, input[type=number]:focus, .wask input:focu
   section:not([hidden]) > *, .cards > *, .stars b, .dg-dots i.on, .feedback, .choices button.right, .progress i.now { animation: none !important; }
   .topic, .btn, .ico, .pad button, .choices button, .dcard, .back { transition: none !important; }
 }
+/* ===== Sammelalbum "Das kann ich jetzt" (ka-) und eigenes Tagesziel "Heute will ich …" (wl-) ===== */
+.wl-card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--sh-2); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.wl-head { display: flex; align-items: center; gap: 12px; }
+.wl-head .wl-ico { width: 52px; flex: none; }
+.wl-head .wl-ico svg { width: 100%; height: auto; display: block; }
+.wl-head b { display: block; font-family: var(--f-display); font-size: 1.25rem; line-height: 1.2; }
+.wl-head span { color: var(--muted); font-size: 1rem; }
+.wl-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.wl-pick button, .wl-n button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 6px; border-radius: 14px; border: 2px solid #cfd9e6; color: #1f2a44; font: inherit; font-size: .95rem; font-weight: 700; line-height: 1.15; cursor: pointer; transition: transform .15s var(--ease-bounce); }
+.wl-pick button:active, .wl-n button:active { transform: scale(.96); }
+.wl-pick button .ico { width: 40px; height: 40px; }
+.wl-pick button[aria-pressed="true"] { outline: 4px solid var(--accent); outline-offset: 1px; }
+.wl-tip { position: absolute; top: -9px; right: -4px; background: #fff1c2; color: #3a2a00; border: 1px solid #d9a400; border-radius: 999px; font-size: .72rem; padding: 0 7px; }
+.wl-n { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wl-n > span { color: var(--muted); }
+.wl-n button { flex-direction: row; background: var(--card); color: var(--ink); border-color: var(--line); padding: 6px 14px; }
+.wl-n button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.wl-dots { display: flex; gap: 6px; flex: none; margin-left: auto; }
+.wl-dots i { width: 30px; height: 30px; border-radius: 50%; border: 3px dashed var(--line); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 1rem; }
+.wl-dots i.on { background: var(--good); border: 3px solid var(--good-dark); color: var(--paper); }
+.wl-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.wl-row .btn { flex: 1 1 auto; }
+.wl-done { background: var(--good-soft); border-color: var(--good); }
+.ka-link { flex-direction: row; text-align: left; background: linear-gradient(120deg, #eaf6ee, var(--card) 70%); }
+:root[data-theme="dark"] .ka-link { background: var(--card); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ka-link { background: var(--card); } }
+.ka-link .ka-book { width: 58px; flex: none; }
+.ka-link > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ka-bar { height: 14px; border-radius: 10px; background: var(--grid); border: 1px solid var(--line); overflow: hidden; display: flex; }
+.ka-bar i { display: block; height: 100%; background: var(--good); }
+.ka-bar i.fest { background: var(--star); }
+.ka-new { background: var(--margin); color: #fff; border-radius: 999px; padding: 0 8px; font-size: .8rem; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+:root[data-theme="dark"] .ka-new { color: #1a0d10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ka-new { color: #1a0d10; } }
+.ka-sum { display: flex; flex-direction: column; gap: 8px; }
+.ka-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .95rem; color: var(--muted); }
+.ka-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; background: var(--good); }
+.ka-legend i.fest { background: var(--star); }
+.ka-legend i.zu { background: var(--grid); border: 1px solid var(--line); }
+.ka-theme { display: flex; flex-direction: column; gap: 8px; }
+.ka-theme h3 { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; font-family: var(--f-display); font-size: 1.3rem; }
+.ka-theme h3 .ico { width: 40px; height: 40px; flex: none; }
+.ka-theme h3 small { font-family: var(--f-body); font-size: .95rem; color: var(--muted); font-weight: 700; margin-left: auto; }
+.ka-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 420px) { .ka-grid { grid-template-columns: minmax(0, 1fr); } }
+.ka-st { position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px 12px 10px; border-radius: 16px; border: 2px solid #cfd9e6; background: #ffffff; color: #1f2a44; font: inherit; cursor: pointer; box-shadow: 0 3px 0 rgba(31,42,68,.12); transition: transform .15s var(--ease-bounce); }
+.ka-st:active { transform: scale(.98); }
+.ka-st b { font-family: var(--f-display); font-size: 1.1rem; line-height: 1.2; }
+.ka-st .ka-ex { font-size: 1rem; color: #2e3a52; }
+.ka-st .ka-tag { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: #ffffff; border: 1px solid rgba(31,42,68,.2); color: #1f2a44; }
+.ka-st.ok b { padding-right: 30px; }
+.ka-st.ok .ka-tag { background: #23874c; border-color: #155130; color: #fff; }
+.ka-st.fest { border-color: #d9a400; box-shadow: 0 3px 0 #d9a400, 0 0 0 3px #fff1c2 inset; }
+.ka-st.fest .ka-tag { background: #fff1c2; border-color: #d9a400; color: #3a2a00; }
+.ka-st.jetzt { border-style: dashed; border-color: #1d72b0; }
+.ka-st.zu { background: #eef1f5; border-style: dashed; border-color: #aab4c3; box-shadow: none; }
+.ka-st.zu b, .ka-st.zu .ka-ex { color: #4a5568; }
+.ka-st .ka-seal { position: absolute; top: 8px; right: 8px; font-size: 1.4rem; line-height: 1; }
+.ka-st.neu { animation: ka-pop .6s var(--ease-bounce) both; }
+@keyframes ka-pop { 0% { transform: scale(.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.ka-goals { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.ka-goals b { font-family: var(--f-display); font-size: 1.2rem; }
+.ka-goals .ka-days { display: flex; gap: 6px; flex-wrap: wrap; }
+.ka-goals .ka-days span { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line); font-size: .8rem; font-weight: 700; color: var(--muted); }
+.ka-goals .ka-days span.on { background: var(--good); border-color: var(--good-dark); color: var(--paper); }
+.res-ka { display: flex; flex-direction: column; gap: 6px; background: var(--good-soft); border: 2px solid var(--good); border-radius: 16px; padding: 10px 14px; text-align: left; max-width: 520px; }
+.res-ka button { align-self: flex-start; }
+.ka-st[data-k="plus"]:not(.zu) { background: #e3effa; }
+.ka-st[data-k="stelle"]:not(.zu) { background: #e2f3fb; }
+.ka-st[data-k="mauer"]:not(.zu) { background: #fbe9e1; }
+.ka-st[data-k="mal"]:not(.zu) { background: #e3f5e8; }
+.ka-st[data-k="uhr"]:not(.zu) { background: #fde9e9; }
+.ka-st[data-k="geld"]:not(.zu) { background: #fdf3d6; }
+.ka-st[data-k="sach"]:not(.zu) { background: #f4ebe0; }
+.wl-pick button[data-wl="plus"] { background: #e3effa; } .wl-pick button[data-wl="stelle"] { background: #e2f3fb; } .wl-pick button[data-wl="mauer"] { background: #fbe9e1; } .wl-pick button[data-wl="mal"] { background: #e3f5e8; }
+.wl-pick button[data-wl="uhr"] { background: #fde9e9; } .wl-pick button[data-wl="geld"] { background: #fdf3d6; } .wl-pick button[data-wl="sach"] { background: #f4ebe0; }
+.wl-pick button .ico { --ink: #1f2a44; --card: #ffffff; --accent: #1d72b0; --accent-soft: #ffffff; --margin: #c22b26; --hour: #c73d3d; }
+.ka-theme h3 .ico { --accent-soft: transparent; }
+@media (orientation: landscape) and (min-width: 900px) { .ka-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .ka-st.neu { animation: none; } .ka-st, .wl-pick button, .wl-n button { transition: none; } }
 </style>
 
 <div id="errbox" hidden style="margin:16px;padding:16px;border:3px solid #c73d3d;background:#fff;color:#1f2a44;border-radius:12px;font:16px/1.4 sans-serif"></div>
@@ -1089,11 +1169,13 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   </div>
   <div class="mascot-row"><div class="mascot" id="homeMascot"></div><p class="bubble" id="homeBubble">Was möchtest du heute üben? Für jede richtige Aufgabe bekommst du Sterne, für schwere sogar mehr.</p></div>
   <div class="daygoal" id="dayGoal"></div>
+  <div class="wl-card" id="wlCard"></div>
   <button class="reward" id="rewardCard" hidden></button>
   <button class="topic wache-card" id="toWache"><span class="wpaul-ico" id="wacheIco"></span><div><h3>Hausaufgaben-Wache</h3><p class="level">Foto vom Heft machen: Polizeihund Paul hilft dir oder kontrolliert.</p><span class="badge" id="wacheBadge">Polizeischüler</span></div></button>
   <div class="cards" id="topicCards"></div>
   <button class="topic play fall-card" id="toFall"><span class="fall-ico" id="fallIco" aria-hidden="true"></span><div><h3>Pauls Fälle</h3><p class="level" id="fallInfo">Löse Aufgaben, sammle Spuren und hilf Paul beim nächsten Fall.</p><div class="fall-bar" aria-hidden="true"><i id="fallBar"></i></div><span class="badge" id="fallBadge"></span></div></button>
   <div class="ehrgeiz" id="ehrgeiz"></div>
+  <button class="topic ka-link" id="toKann"></button>
   <button class="topic badges-link" id="toBadges"><div class="row" style="gap:10px;flex-wrap:nowrap"><span id="badgeMini"></span><div><h3>Abzeichen</h3><p class="level" id="badgeCount"></p></div></div></button>
   <h2>Spielzimmer</h2>
   <div class="cards">
@@ -1165,6 +1247,7 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
     <p id="resLevel"></p>
     <p class="res-ehr" id="resBest" hidden></p>
     <div class="res-fall" id="resFall" hidden></div>
+    <div class="res-ka" id="resKa" hidden></div>
   </div>
   <div class="row" style="justify-content:center">
     <button class="btn" id="resAgain">Nochmal üben</button>
@@ -1322,6 +1405,16 @@ window.onerror = function (msg, src, line) { var b = document.getElementById('er
   <div class="sheet fall-page" id="fallPage"></div>
 </section>
 
+<!-- SAMMELALBUM "DAS KANN ICH JETZT" -->
+<section id="v-kann" hidden>
+  <button class="back" data-go="home">← Zurück</button>
+  <div class="mascot-row"><div class="mascot" id="kaMascot"></div><p class="bubble" id="kaBubble"></p></div>
+  <h2>Das kann ich jetzt</h2>
+  <div class="ka-sum" id="kaSum"></div>
+  <div id="kaList"></div>
+  <div class="ka-goals" id="kaGoals"></div>
+</section>
+
 <section id="v-badges" hidden>
   <button class="back" data-go="home">← Zurück</button>
   <h2>Deine Abzeichen</h2>
@@ -1458,7 +1551,7 @@ function ensure() {
   if (!S.history) S.history = [];
   if (S.reward && S.reward.text && S.reward.ss == null) S.reward.ss = spentTotal(); // altes Sparziel: Ausgaben zählen ab jetzt
   if (!Array.isArray(S.manual)) S.manual = [];
-  wEnsure(); dEnsure(); pfEnsure(); ehKeep();
+  wEnsure(); dEnsure(); pfEnsure(); ehKeep(); kaEnsure();
 }
 function stars() { var t = 0; for (var k in S.dev) t += (S.dev[k].e || 0) - (S.dev[k].s || 0); return Math.max(0, t); }
 function addStars(n) { S.dev[DEV].e += n; }
@@ -1487,6 +1580,7 @@ function mergeState(L, R) {
   pfMerge(o, R); // Pauls Fälle: Spuren je Gerät, Gelesenes und Gelöstes wird vereinigt
   ehMerge(o, R); // Rekorde: kürzeste Bestzeit, beste Woche, längste Serie
   bkMerge(o, R); // Fahrrad-Rallye: Bestzeit, Pokale, Blumen
+  kaMerge(o, R); // Sammelalbum: Geschafftes vereinigen, eigenes Tagesziel nach Zeitstempel
   mMerge(o, R); // Geschenkte Sterne: Protokoll vereinigen (die Sterne selbst stecken in den Gerätezählern)
   var seen = {}, all = [];
   o.history.concat(R.history || []).forEach(function (h) { var id = h.d + h.theme; if (!seen[id]) { seen[id] = 1; all.push(h); } });
@@ -1578,7 +1672,7 @@ function syncNow() {
     })
     .then(function (r) { if (!r.ok) throw new Error('Fehler ' + r.status); SYNC.state = 'ok'; SYNC.last = Date.now(); SYNC.merken = false; })
     .catch(function (e) { SYNC.state = 'error'; SYNC.err = String((e && e.message) || e); })
-    .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); if (!$('v-fall').hidden && !PF.busy) renderFall(); });
+    .then(function () { SYNC.busy = false; showSync(); if (!$('v-home').hidden) renderHome(); if (!$('v-build').hidden && !BV.busy) renderBuild(); if (!$('v-island').hidden) renderIsland(); if (!$('v-sky').hidden && !SV.con) renderSky(); if (!$('v-dress').hidden) renderDress(); else skApply(); if (!$('v-fall').hidden && !PF.busy) renderFall(); if (!$('v-kann').hidden) renderKann(false); });
 }
 /* Läuft die Seite nicht von der Synology (etwa von GitHub Pages), wird sync.php nicht ausgeführt.
    Dann statt eines JSON-Fehlers einen Hinweis mit Link zur Synology zeigen. */
@@ -2396,7 +2490,7 @@ THEMES.logik = { name: 'Rätsel', sub: 'Knobeln und Muster', levels: LOGIK, icon
 THEMES.deutsch = { name: 'Lesen und Schreiben', sub: 'Deutsch', levels: DEUTSCH, icon: '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)"/><text x="32" y="42" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="24"><tspan fill="#1d72b0">A</tspan><tspan fill="#c22b26">b</tspan><tspan fill="#1d72b0">c</tspan></text><path d="M14 50h36" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg>' };
 
 /* ---------- Navigation ---------- */
-var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike'];
+var VIEWS = ['home', 'learn', 'quiz', 'result', 'chase', 'build', 'island', 'sky', 'wache', 'dress', 'badges', 'gate', 'parents', 'fall', 'bike', 'kann'];
 function go(v) { if (v !== 'wache' && !$('v-wache').hidden) wLeave(); if (v !== 'dress' && typeof skApply === 'function' && document.documentElement.getAttribute('data-skin') !== (skCur() === 'std' ? null : skCur())) skApply(); VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; }); if (v === 'home') { renderHome(); UPD.home(); } if (v === 'parents') renderParents(); window.scrollTo(0, 0); }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-go]'); if (t) { stopGame(); go(t.getAttribute('data-go')); } });
 
@@ -2415,7 +2509,7 @@ function renderHome() {
   var td = roundsToday(), sk = dayStreak(), dots = '';
   for (var di = 0; di < DAILY; di++) dots += '<i class="' + (di < td ? 'on' : '') + '">' + (di < td ? '★' : '') + '</i>';
   $('dayGoal').innerHTML = '<div class="dg-dots">' + dots + '</div><div><b>' + (td >= DAILY ? 'Tagesziel geschafft!' : 'Tagesziel: ' + DAILY + ' Runden') + '</b><span>' + (td >= DAILY ? (td >= PAUSE_AT ? 'Super fleißig! Jetzt ist Zeit für eine Pause.' : 'Du kannst weiterüben oder spielen.') : 'Heute ' + td + ' von ' + DAILY + ' · danach gibt es 2 Extra-Sterne') + (sk >= 2 ? ' · ' + sk + ' Tage in Folge geübt' : '') + '</span></div>';
-  renderReward(); pfHome(); ehHome();
+  renderReward(); pfHome(); ehHome(); renderWahl(); kaUpdate(); kaHome();
   var gb = earnedBadges();
   $('badgeCount').textContent = gb.length + ' von ' + BADGES.length + ' gesammelt';
   $('badgeMini').innerHTML = gb.length ? '<span style="display:inline-block;width:52px">' + badgeSVG(gb[gb.length - 1]) + '</span>' : '<span style="display:inline-block;width:52px;opacity:.35;filter:grayscale(1)">' + badgeSVG(BADGES[0]) + '</span>';
@@ -2698,7 +2792,7 @@ function finish() {
   } else msg = 'Für die nächste Stufe brauchst du ' + PASS + ' richtige Aufgaben. Du schaffst das!';
   var sec = Q.t0 ? Math.round((Date.now() - Q.t0) / 1000) : 0, ehPrev = ehBestTime(Q.theme, Q.mix ? 'Mix' : Q.level), ehW0 = ehWeek().now;
   S.history.push({ d: new Date().toISOString(), theme: Q.theme, level: Q.mix ? 'Mix' : Q.level, score: correct, help: helped || undefined, rep: Q.rep ? 1 : undefined, free: Q.free ? 1 : undefined, sec: sec > 0 && sec <= EH_MAXSEC ? sec : undefined, wrong: Q.wrong });
-  var pfR = pfAdd(correct + helped);
+  var pfR = pfAdd(correct + helped), kaNeu = kaUpdate(), wlNeu = wlCheck();
   var today = roundsToday(), dayBonus = today === DAILY ? 2 : 0; if (dayBonus) { addStars(dayBonus); got += dayBonus; }
   ehKeep(); // Rekorde sichern, bevor alte Runden aus dem Verlauf fallen
   if (S.history.length > 200) S.history = S.history.slice(-200);
@@ -2716,7 +2810,7 @@ function finish() {
   $('resMascot').innerHTML = owlSVG(correct >= PASS ? 'cheer' : correct >= 5 ? 'wink' : 'happy');
   $('resBubble').textContent = resultLine(correct) + (today >= PAUSE_AT ? ' Du hast heute schon ' + today + ' Runden geschafft. Zeit für eine Pause? Dein Kopf merkt sich mehr, wenn du ausruhst.' : '');
   var rw = rewardState(); if (rw && rw.done && rw.have - got < rw.goal) $('resBubble').textContent += ' Und: Du hast deine Belohnung erreicht!';
-  ehResult(correct, sec, ehPrev, ehW0); pfResult(pfR);
+  ehResult(correct, sec, ehPrev, ehW0); pfResult(pfR); kaResult(kaNeu, wlNeu);
   go('result');
   checkBadges();
   if (correct === ROUND) celebrate();
@@ -6748,6 +6842,178 @@ function ehResult(correct, sec, prev, w0) {
   if (w.best && w0 <= w.best && w.now > w.best) t.push('🏆 <b>Deine beste Woche bisher!</b> Schon ' + w.now + ' gelöste Aufgaben.');
   else if (w.last && w0 <= w.last && w.now > w.last) t.push('🚀 <b>Jetzt bist du besser als letzte Woche!</b>');
   $('resBest').innerHTML = t.join('<br>'); $('resBest').hidden = !t.length;
+}
+
+/* ---------- Sammelalbum "Das kann ich jetzt" (ka…) und eigenes Tagesziel "Heute will ich …" (wl…) ----------
+   Album: Für jede Stufe ein Kann-Satz. Er wird bunt, sobald die Stufe geschafft ist (S.kann.ok), und golden
+   ("sitzt sicher"), wenn die Stufe an zwei verschiedenen Tagen mit mindestens PASS richtig geklappt hat oder der
+   Meister-Mix geschafft ist (S.kann.fest). Einmal geschafft bleibt geschafft, auch wenn die Stufe später zurückgeht.
+   Speicher: S.kann = { ok: {'Thema|Stufe': Zeit}, fest: {…}, ziel: {'Tag': 'Thema'} } – nur Objekte, Abgleich als Vereinigung.
+   Eigenes Ziel: S.wahl = { d: Tag, t: Thema, n: Runden }, Abgleich nach S.at.wahl. Keine Sterne: Es geht ums Können. */
+var KA_SAY = {
+  plus: [['Ich rechne mit ganzen Zehnern.', '30 + 40 = 70'], ['Ich rechne Einer dazu und weg.', '34 + 5 = 39'], ['Ich rechne über den Zehner.', '38 + 5 = 43'], ['Ich rechne zwei Zahlen mit Zehnern zusammen.', '45 + 32 = 77']],
+  stelle: [['Ich zähle Zehnerstangen und Einerwürfel.', '3 Stangen und 4 Würfel sind 34'], ['Ich lege Zahlen mit Zehnern und Einern.', '52 = 5 Zehner und 2 Einer'], ['Ich höre eine Zahl und schreibe sie richtig.', 'siebenundvierzig = 47'], ['Zahlendreher legen mich nicht rein.', '34 ist nicht 43']],
+  mauer: [['Ich löse kleine Zahlenmauern.', 'Zwei Steine zusammen ergeben den oberen'], ['Ich löse Mauern mit sechs Steinen.', 'Drei Reihen übereinander'], ['Ich finde die Lücken unten in der Mauer.', 'Oben minus Nachbar'], ['Ich schaffe große Zahlenmauern.', 'Vier Reihen bis zur Spitze']],
+  mal: [['Ich erkenne gleich große Gruppen.', '3 + 3 + 3 = 3 · 3'], ['Ich kann die Reihen 1, 2, 5 und 10.', '5 · 4 = 20'], ['Ich kann die Reihen 3 und 4.', '4 · 3 = 12'], ['Ich kann alle Reihen bis 10.', '7 · 8 = 56']],
+  uhr: [['Ich lese volle Stunden ab.', '3 Uhr'], ['Ich lese halbe Stunden ab.', 'halb 5'], ['Ich lese Viertelstunden ab.', 'Viertel nach 2'], ['Ich lese die Uhr auf 5 Minuten genau.', '10:25 Uhr']],
+  geld: [['Ich zähle Cent-Münzen.', '50 ct + 20 ct = 70 ct'], ['Ich zähle Euro-Scheine und Münzen.', '10 € + 5 € = 15 €'], ['Ich rechne Preise zusammen.', '3 € + 4 € = 7 €'], ['Ich rechne Wechselgeld aus.', '10 € − 7 € = 3 €']],
+  strahl: [['Ich finde Zahlen am Zahlenstrahl bis 20.', '13 liegt zwischen 10 und 20'], ['Ich kenne Zehnerschritte bis 100.', '10, 20, 30 … 100'], ['Ich finde Zahlen in einem Ausschnitt.', '47 liegt kurz vor 50'], ['Ich kenne Nachbarzehner und Sprünge.', '63 liegt zwischen 60 und 70']],
+  vergl: [['Ich vergleiche Zahlen mit <, > und =.', '38 < 83'], ['Ich vergleiche Rechnungen mit Zahlen.', '20 + 5 > 24'], ['Ich schätze, wie viele es sind.', 'ungefähr 30 Punkte'], ['Ich überschlage Rechnungen.', '39 + 21 ist ungefähr 60']],
+  mess: [['Ich weiß, welche Einheit passt.', 'Ein Stift ist 15 cm lang'], ['Ich messe mit dem Lineal.', 'Nicht bei 0 anfangen? Dann abziehen!'], ['Ich rechne mit Metern und Zentimetern.', '1 m = 100 cm'], ['Ich kenne Gramm und Kilogramm.', '1 kg = 1000 g']],
+  logik: [['Ich setze Zahlenfolgen fort.', '2, 4, 6, 8 …'], ['Ich setze Muster fort.', '🔴🟦🔴🟦 …'], ['Ich löse Olafs Zahlenrätsel.', 'Meine Zahl ist 3 mehr als 7'], ['Ich löse Bilder-Rätsel.', 'Was ist das Bild wert?']],
+  deutsch: [['Ich klatsche Silben.', 'Ba-na-ne hat 3 Silben'], ['Ich weiß: Nomen schreibt man groß.', 'der Hund, die Katze'], ['Ich finde den richtigen Begleiter.', 'der, die oder das?'], ['Ich lese und verstehe kurze Texte.', 'Lesen, dann antworten']],
+  sach: [['Ich löse kleine Rechengeschichten.', 'Lesen, rechnen, antworten'], ['Ich löse Rechengeschichten bis 100.', 'Mit großen Zahlen'], ['Ich löse Geschichten mit zwei Schritten.', 'Erst das eine, dann das andere'], ['Ich löse Mal-Geschichten.', '4 Tüten mit je 5 Äpfeln']]
+};
+var KA_SEEN = KEY + '-kann-seen'; // pro Gerät: welche Kann-Sätze das Kind im Album schon gesehen hat (für "Neu")
+function kaKey(k, i) { return k + '|' + i; }
+function kaSay(k, i) { var a = KA_SAY[k] && KA_SAY[k][i - 1]; return a || [THEMES[k].levels[i - 1].title, '']; }
+function kaObj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+function kaEnsure(x) {
+  x = x || S;
+  var K = x.kann = kaObj(x.kann); K.ok = kaObj(K.ok); K.fest = kaObj(K.fest); K.ziel = kaObj(K.ziel);
+  var W = x.wahl; if (W && (typeof W !== 'object' || !THEMES[W.t])) x.wahl = null;
+  return K;
+}
+/* Aus Lernstand und Verlauf nachtragen. Gibt neu Geschafftes zurück: { ok: [Schlüssel], fest: [Schlüssel] } */
+function kaUpdate() {
+  var K = kaEnsure(), neu = { ok: [], fest: [] }, now = Date.now(), days = {};
+  function add(set, key, t, list) { if (!set[key]) { set[key] = t || now; list.push(key); } }
+  Object.keys(THEMES).forEach(function (k) {
+    var n = THEMES[k].levels.length, cur = S.levels[k] || 1;
+    for (var i = 1; i <= n; i++) if (i < cur || S.mastered[k]) add(K.ok, kaKey(k, i), 0, neu.ok);
+  });
+  S.history.forEach(function (h) {
+    if (!h || !THEMES[h.theme] || h.level === 'test' || !(h.score >= PASS)) return;
+    var t = Date.parse(h.d) || now, n = THEMES[h.theme].levels.length;
+    if (h.level === 'Mix') { for (var i = 1; i <= n; i++) { add(K.ok, kaKey(h.theme, i), t, neu.ok); add(K.fest, kaKey(h.theme, i), t, neu.fest); } return; }
+    var key = kaKey(h.theme, h.level); if (!(h.level >= 1 && h.level <= n)) return;
+    add(K.ok, key, t, neu.ok);
+    var dk = hKey(h.d); days[key] = days[key] || {}; days[key][dk] = 1;
+    if (Object.keys(days[key]).length >= 2) add(K.fest, key, t, neu.fest);
+  });
+  return neu;
+}
+function kaCount() {
+  var K = kaEnsure(), all = 0, ok = 0, fest = 0;
+  Object.keys(THEMES).forEach(function (k) { for (var i = 1; i <= THEMES[k].levels.length; i++) { all++; if (K.ok[kaKey(k, i)]) ok++; if (K.fest[kaKey(k, i)]) fest++; } });
+  return { all: all, ok: ok, fest: fest };
+}
+function kaSeen() { try { var o = JSON.parse(lsGet(KA_SEEN) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+function kaUnseen() {
+  var seen = kaSeen(), K = kaEnsure(), out = [];
+  if (!seen) { kaMarkSeen(); return out; } // erstes Öffnen auf diesem Gerät: alles Bisherige gilt als gesehen
+  for (var key in K.ok) if (!seen[key] || (K.fest[key] && seen[key] !== 2)) out.push(key);
+  return out;
+}
+function kaMarkSeen() { var K = kaEnsure(), o = {}; for (var key in K.ok) o[key] = K.fest[key] ? 2 : 1; lsSet(KA_SEEN, JSON.stringify(o)); }
+function kaMerge(o, R) {
+  var A = kaEnsure(o), B = kaObj(R.kann), nm;
+  ['ok', 'fest'].forEach(function (f) { var b = kaObj(B[f]); for (var key in b) if (!A[f][key] || (b[key] && b[key] < A[f][key])) A[f][key] = b[key]; });
+  var bz = kaObj(B.ziel); for (nm in bz) if (!A.ziel[nm]) A.ziel[nm] = bz[nm];
+  var Ra = R.at || {}; if ((Ra.wahl || 0) > (o.at.wahl || 0)) { o.wahl = R.wahl || null; o.at.wahl = Ra.wahl; }
+}
+function kaHome() {
+  var c = kaCount(), nu = kaUnseen().length, el = $('toKann');
+  el.innerHTML = '<span class="ka-book" aria-hidden="true">' + kaBookSVG() + '</span><div><h3>Das kann ich jetzt' + (nu ? '<span class="ka-new">' + (nu === 1 ? '1 neu' : nu + ' neu') + '</span>' : '') + '</h3>' +
+    '<div class="ka-bar" aria-hidden="true"><i class="fest" style="width:' + (c.fest / c.all * 100) + '%"></i><i style="width:' + ((c.ok - c.fest) / c.all * 100) + '%"></i></div>' +
+    '<p class="level">' + (c.ok ? c.ok + ' von ' + c.all + ' Sachen kann ich schon' + (c.fest ? ' · ' + c.fest + ' sitzen sicher' : '') : 'Dein Sammelalbum: Jede geschaffte Stufe kommt hinein') + '</p></div>';
+  el.setAttribute('aria-label', 'Das kann ich jetzt. ' + c.ok + ' von ' + c.all + ' geschafft.');
+}
+function kaBookSVG() {
+  return '<svg viewBox="0 0 64 64"><rect x="8" y="6" width="46" height="54" rx="6" fill="#2f9e5b"/><rect x="12" y="6" width="42" height="50" rx="5" fill="#59c27a"/><rect x="18" y="14" width="30" height="20" rx="4" fill="#fff"/>' +
+    '<path d="M24 24l4 4 9-9" stroke="#23874c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="45" r="5" fill="#ffd23f"/><circle cx="38" cy="45" r="5" fill="#fff" opacity=".7"/><rect x="8" y="54" width="46" height="6" rx="3" fill="#1e6b3c"/></svg>';
+}
+function renderKann(fresh) {
+  var K = kaEnsure(), c = kaCount(), seen = kaSeen() || {}, h = '';
+  $('kaMascot').innerHTML = owlSVG(c.ok ? 'cheer' : 'happy');
+  $('kaBubble').textContent = c.ok === c.all ? 'Wow, ' + S.name + '! Du kannst alles aus deinem Rechenheft!' : c.ok ? 'Schau mal, ' + S.name + ', was du schon alles kannst! Tipp auf einen Satz, dann lese ich ihn vor.' : 'Hier sammelst du alles, was du lernst. Schaff eine Stufe, dann kommt der erste Satz hinein!';
+  $('kaSum').innerHTML = '<div class="ka-bar" role="img" aria-label="' + c.ok + ' von ' + c.all + ' geschafft"><i class="fest" style="width:' + (c.fest / c.all * 100) + '%"></i><i style="width:' + ((c.ok - c.fest) / c.all * 100) + '%"></i></div>' +
+    '<p><b>' + c.ok + ' von ' + c.all + '</b> Sachen kannst du schon.' + (c.fest ? ' <b>' + c.fest + '</b> davon sitzen ganz sicher.' : '') + '</p>' +
+    '<div class="ka-legend"><span><i></i>geschafft</span><span><i class="fest"></i>sitzt sicher (an 2 Tagen gut geübt)</span><span><i class="zu"></i>lernst du noch</span></div>';
+  Object.keys(THEMES).forEach(function (k) {
+    var T = THEMES[k], n = T.levels.length, cur = S.levels[k] || 1, got = 0, g = '';
+    for (var i = 1; i <= n; i++) {
+      var key = kaKey(k, i), ok = !!K.ok[key], fest = !!K.fest[key], now = !ok && i === cur, sy = kaSay(k, i), isNew = fresh && ok && (!seen[key] || (fest && seen[key] !== 2));
+      if (ok) got++;
+      var tag = fest ? '★ Sitzt sicher' : ok ? '✓ Geschafft' : now ? 'Daran übst du gerade' : '🔒 Kommt in Stufe ' + i;
+      g += '<button class="ka-st ' + (fest ? 'ok fest' : ok ? 'ok' : now ? 'jetzt' : 'zu') + (isNew ? ' neu' : '') + '" data-k="' + k + '" data-i="' + i + '">' +
+        (ok ? '<span class="ka-seal" aria-hidden="true">' + (fest ? '🏅' : '✅') + '</span>' : '') +
+        '<b>' + esc(sy[0]) + '</b>' + (sy[1] ? '<span class="ka-ex">' + esc(sy[1]) + '</span>' : '') + '<span class="ka-tag">' + tag + (isNew ? ' · Neu!' : '') + '</span></button>';
+    }
+    h += '<div class="ka-theme"><h3>' + T.icon + T.name + '<small>' + got + ' von ' + n + '</small></h3><div class="ka-grid">' + g + '</div></div>';
+  });
+  $('kaList').innerHTML = h;
+  var zd = Object.keys(K.ziel).length, d = new Date(), dd = '';
+  for (var j = 13; j >= 0; j--) { var x = new Date(d); x.setDate(d.getDate() - j); dd += '<span class="' + (K.ziel[hKey(x)] ? 'on' : '') + '" title="' + x.toLocaleDateString('de-DE') + '">' + x.getDate() + '</span>'; }
+  $('kaGoals').innerHTML = '<b>Eigene Ziele geschafft: ' + zd + (zd === 1 ? ' Tag' : ' Tage') + '</b><span class="muted">Auf der Startseite suchst du dir aus, was du heute üben willst. Die letzten 14 Tage:</span><div class="ka-days">' + dd + '</div>';
+  kaMarkSeen();
+}
+function openKann() { kaUpdate(); save(); renderKann(true); go('kann'); }
+$('toKann').addEventListener('click', openKann);
+$('kaList').addEventListener('click', function (e) {
+  var b = e.target.closest('.ka-st'); if (!b) return;
+  var k = b.getAttribute('data-k'), i = +b.getAttribute('data-i'), sy = kaSay(k, i), K = kaEnsure(), key = kaKey(k, i);
+  if (K.ok[key]) speak(sy[0] + (K.fest[key] ? ' Das sitzt ganz sicher!' : ' Geschafft!'), true);
+  else if (i === (S.levels[k] || 1)) openLearn(k, i);
+  else speak('Das lernst du in Stufe ' + i + ' bei ' + THEMES[k].name + '.', true);
+});
+/* Ergebnis-Seite: Neues im Album und eigenes Ziel zeigen */
+function kaResult(neu, zielNeu) {
+  var t = [];
+  neu.ok.forEach(function (key) { var p = key.split('|'); t.push('📒 <b>Neu in deinem Album:</b> „' + esc(kaSay(p[0], +p[1])[0]) + '“'); });
+  neu.fest.forEach(function (key) { var p = key.split('|'); t.push('🏅 <b>Das sitzt jetzt sicher:</b> „' + esc(kaSay(p[0], +p[1])[0]) + '“'); });
+  if (t.length > 3) t = t.slice(0, 2).concat(['… und noch ' + (t.length - 2) + ' mehr!']);
+  if (zielNeu) t.unshift('🎯 <b>Dein eigenes Ziel ist geschafft!</b> Du wolltest heute ' + esc(THEMES[zielNeu.t].name) + ' üben, und das hast du gemacht.');
+  $('resKa').innerHTML = t.length ? '<p>' + t.join('<br>') + '</p>' + (neu.ok.length || neu.fest.length ? '<button class="btn ghost small" id="resKaGo">Album ansehen</button>' : '') : '';
+  $('resKa').hidden = !t.length;
+}
+$('resKa').addEventListener('click', function (e) { if (e.target.closest('#resKaGo')) openKann(); });
+
+/* Eigenes Tagesziel */
+function wlToday() { var W = S.wahl; return W && W.d === hKey(Date.now()) && THEMES[W.t] ? W : null; }
+function wlRounds(t) { var k = hKey(Date.now()), n = 0; S.history.forEach(function (h) { if (h.theme === t && h.level !== 'test' && hKey(h.d) === k) n++; }); return n; }
+function wlTip() { // Olaf-Tipp: ein Thema, das zuletzt schwer war, sonst das am längsten nicht geübte
+  var last = {}, low = null; S.history.forEach(function (h) { if (THEMES[h.theme]) last[h.theme] = h; });
+  var ks = Object.keys(THEMES), wk = Date.now() - 7 * 864e5;
+  ks.forEach(function (k) { var h = last[k]; if (!low && h && Date.parse(h.d) > wk && h.score < PASS && !S.mastered[k]) low = k; });
+  if (low) return low;
+  var best = null, bt = Infinity;
+  ks.forEach(function (k) { if (S.mastered[k]) return; var t = last[k] ? Date.parse(last[k].d) : 0; if (t < bt) { bt = t; best = k; } });
+  return best || ks[0];
+}
+var WL = { edit: false, n: 0 };
+function wlSet(t, n) { S.wahl = { d: hKey(Date.now()), t: t, n: n }; S.at.wahl = Date.now(); WL.edit = false; save(); renderWahl(); }
+function renderWahl() {
+  var el = $('wlCard'), W = wlToday(), h;
+  if (W && !WL.edit) {
+    var r = wlRounds(W.t), done = r >= W.n, dots = '';
+    for (var i = 0; i < W.n; i++) dots += '<i class="' + (i < r ? 'on' : '') + '">' + (i < r ? '✓' : '') + '</i>';
+    h = '<div class="wl-head"><span class="wl-ico" aria-hidden="true">' + THEMES[W.t].icon + '</span><div><b>' + (done ? 'Eigenes Ziel geschafft!' : 'Heute will ich: ' + esc(THEMES[W.t].name)) + '</b><span>' +
+      (done ? 'Du wolltest ' + esc(THEMES[W.t].name) + ' üben und hast es gemacht. Stark!' : r + ' von ' + W.n + (W.n === 1 ? ' Runde' : ' Runden') + ' · Du hast es dir selbst ausgesucht.') + '</span></div><div class="wl-dots" aria-hidden="true">' + dots + '</div></div>' +
+      '<div class="wl-row">' + (done ? '' : '<button class="btn" data-wlgo="1">Jetzt üben</button>') + '<button class="btn ghost small" data-wledit="1">' + (done ? 'Noch ein Ziel aussuchen' : 'Anders entscheiden') + '</button></div>';
+    el.className = 'wl-card' + (done ? ' wl-done' : '');
+  } else {
+    var tip = wlTip(), sel = W ? W.t : '', n = WL.n || (W && W.n) || (S.wahl && S.wahl.n) || 1;
+    h = '<div class="wl-head"><div><b>Was willst du heute üben?</b><span>Such dir selbst ein Thema aus. Olaf hat einen Tipp für dich.</span></div></div><div class="wl-pick" role="group" aria-label="Thema aussuchen">';
+    Object.keys(THEMES).forEach(function (k) { h += '<button data-wl="' + k + '" aria-pressed="' + (k === sel) + '">' + (k === tip ? '<span class="wl-tip">Olaf-Tipp</span>' : '') + THEMES[k].icon + '<span>' + esc(THEMES[k].name) + '</span></button>'; });
+    h += '</div><div class="wl-n" role="group" aria-label="Wie viele Runden?"><span>Wie viele Runden?</span>';
+    [1, 2, 3].forEach(function (x) { h += '<button data-wln="' + x + '" aria-pressed="' + (x === n) + '">' + x + (x === 1 ? ' Runde' : ' Runden') + '</button>'; });
+    h += (W ? '<button data-wledit="0">Abbrechen</button>' : '') + '</div>';
+    el.className = 'wl-card';
+  }
+  el.innerHTML = h;
+}
+$('wlCard').addEventListener('click', function (e) {
+  var b;
+  if ((b = e.target.closest('[data-wl]'))) { var n = WL.n || (wlToday() && wlToday().n) || (S.wahl && S.wahl.n) || 1; WL.n = 0; wlSet(b.getAttribute('data-wl'), n); speak('Super! Heute übst du ' + THEMES[S.wahl.t].name + '.', true); return; }
+  if ((b = e.target.closest('[data-wln]'))) { WL.n = +b.getAttribute('data-wln'); var W = wlToday(); if (W && !WL.edit) wlSet(W.t, WL.n); else renderWahl(); return; }
+  if ((b = e.target.closest('[data-wledit]'))) { WL.edit = b.getAttribute('data-wledit') === '1'; WL.n = 0; renderWahl(); return; }
+  if (e.target.closest('[data-wlgo]')) { var w = wlToday(); if (w) openLearn(w.t); }
+});
+/* Nach jeder Runde aufrufen (in finish, nach dem Eintrag in den Verlauf). Gibt das gerade erreichte Ziel zurück. */
+function wlCheck() {
+  var W = wlToday(), K = kaEnsure(); if (!W || K.ziel[W.d] || wlRounds(W.t) < W.n) return null;
+  K.ziel[W.d] = W.t; return W;
 }
 
 var LISTS = { history: 1, wrong: 1, photos: 1, done: 1, cases: 1, fehler: 1, sessions: 1, manual: 1 };
